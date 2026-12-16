@@ -289,8 +289,8 @@ extract_function() {
   set -uo pipefail
   source "$REPO/src/runtime.sh"
   source "$REPO/src/events.sh"
-  # Load the real core header index alongside the mocked panel rendering.
-  source <(sed -n '/^STICKY_AWK=/,/^}$/p' "$REPO/kdash")
+  # Load the real header index and row filter alongside the mocked panel rendering.
+  source <(awk '/^STICKY_AWK=/ { on = 1 } on { print } on && /^rowf_index\(\) \{/ { r = 1 } r && /^}$/ { exit }' "$REPO/kdash")
   TMPD="$TEST_ROOT/panel"; mkdir -p "$TMPD"
   HDRF="$TMPD/hdr"; BODYF="$TMPD/body"; FTRF="$TMPD/ftr"; STICKYF="$TMPD/sticky"
   TOOLKIT_DIR="$TMPD/toolkit"; mkdir -p "$TOOLKIT_DIR"

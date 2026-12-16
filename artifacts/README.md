@@ -15,9 +15,13 @@ Run `live-e2e-v4390` records **324 passed live checks**, **33 passed browser che
 
 
 
-The current **4.39.0** validation uses the installed utility against the local
-WSL Kubernetes cluster in the dedicated `kdash-e2e` namespace.
+The latest live validation, of **4.39.0**, uses the installed utility against the
+local WSL Kubernetes cluster in the dedicated `kdash-e2e` namespace.
 [Run pointer](latest-e2e.txt) · [Feature checklist](../docs/VALIDATION-4.39.0.md)
+
+The source is now **4.40.1**. Its fixture checks are recorded in the
+[4.40.1 checklist](../docs/VALIDATION-4.40.1.md); its live run is added here, and
+`latest-e2e.txt` moves to it, before `v4.40.1` is tagged.
 
 | File | Evidence |
 |---|---|

@@ -43,7 +43,7 @@ set -uo pipefail
 # A damaged PATH from an earlier shell start-up must not stop the repair.
 PATH="${PATH:+$PATH:}/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"; export PATH
 
-VERSION="4.39.0"
+VERSION="4.40.1"
 PREFIX=""; DO_SHELL=1; UNINSTALL=0; KEEP_OLD=0; CHECK_ONLY=0; DRY_RUN=0
 BEGIN_MARK="# >>> kdash setup >>>"
 END_MARK="# <<< kdash setup <<<"
@@ -399,7 +399,7 @@ cat > "$tmp" <<'KDASH_PAYLOAD_EOF'
 #===============================================================================
 set -uo pipefail
 
-KDASH_VERSION="4.39.0"
+KDASH_VERSION="4.40.1"
 
 for _cf in /etc/kdash.conf "${XDG_CONFIG_HOME:-$HOME/.config}/kdash.conf"; do
   [ -r "$_cf" ] && . "$_cf"
@@ -917,7 +917,8 @@ KEYS WHILE RUNNING
   E / e         events view        ^E        HTML menu: all-tabs report, current view, views 1-6, or the bundle
   j k / arrows  scroll            space b   page down / up
   h l / arrows  pan left / right  0         back to column 1
-  g G           top / bottom      /         search box: find in the view, case-insensitive (n/N), Tab = pod filter
+  g G           top / bottom      /         search box: only the matching rows of every view, case-insensitive,
+                                            kept until Esc (n/N matches; Tab = find only, Tab Tab = pod filter)
   >             quick export: the screen + the whole view (or pane, or list) to a log file
   p             pods-only         d         toggle detail lines
   s             cycle sort key    o         reverse sort order
@@ -2004,6 +2005,8 @@ function band(s, w,   p) { s = plain(s); p = w - vlen(s); return C("1;7", s (p >
 function lw() { return (LINEW + 0 > 0) ? LINEW + 0 : W + 0 }
 function thead(s, w, tail) { print (stk ? "\034" : "") band(s, (tail != "" ? 0 : w)) tail > bodyf }
 function thgrp(s) { print (stk ? "\034" : "") s > bodyf }
+# a line under a table that belongs to no row (time axis, totals, a legend): the row filter of the search box keeps it
+function KM() { return stk ? "\036" : "" }
 # section title: name in bold, what it shows in grey, a rule to the edge
 function sect2(t, d, w,   r) { if (w + 0 < 1) w = W + 0; r = w - vlen(t) - vlen(d) - 4
   printf "%s%s %s%s%s\n", (stk ? "\035" : ""), C("1;94", ARW), C("1", t), C("90", d), (r > 2 ? " " C("90", rule(HR, r - 1)) : "") > bodyf }
@@ -2671,8 +2674,8 @@ function heatmap(LW,   ln, a, n, i, j, k, R, ht0, ht1, nb, nol, NW_, CW_, cv, cc
     printf "  %s %s%s %s %s\n", padr(a[1], NW_), C("90", VB), s, C("90", VB), fpct(a[3] + 0, 5) C("90", " now") (a[4] + 0 > 0 ? C("1;31", sprintf(" %3d", a[4])) C("90", " rst") : "") > bodyf
   }
   # the time axis again under the cells
-  printf "  %s  %s\n", sprintf("%" NW_ "s", ""), C("90", HAX) > bodyf
-  printf "  %s  %s %s  %s %s  %s %s  %s %s  %s %s%s\n", sprintf("%" NW_ "s", ""), C("32", EMPTY), C("90", "< 50%"), C("94", MID), C("90", "< 75%"), C("35", OTH), C("90", "< 90%"), C("1;31", FILL), C("90", ">= 90% of limit"),
+  printf "%s  %s  %s\n", KM(), sprintf("%" NW_ "s", ""), C("90", HAX) > bodyf
+  printf "%s  %s  %s %s  %s %s  %s %s  %s %s  %s %s%s\n", KM(), sprintf("%" NW_ "s", ""), C("32", EMPTY), C("90", "< 50%"), C("94", MID), C("90", "< 75%"), C("35", OTH), C("90", "< 90%"), C("1;31", FILL), C("90", ">= 90% of limit"),
     C("1;31", "!"), C("90", "restart"), C("90", (n > nshow ? "   " (n - nshow) " more pod(s) (--top N)" : "") (nol ? "   " nol " pod(s) without memory limit not shown" : "")) > bodyf
 }
 # newest session events in the chart window (EVT.. from evload), host clock
@@ -3139,9 +3142,9 @@ END {
     for (c = 1; c <= shown; c++) { v = MX[g "\034" HN[c]] + 0; x = x (v ? C(v >= 2 && f[1] != "DaemonSet" && f[6] + 0 == 1 ? "1;31" : "1", sprintf("%" (CW) "s" "", v)) : C("90", sprintf("%" (CW) "s" "", "."))) }
     print x "  " vrd(f[8]) > bodyf
   }
-  x = sprintf("  %-11s %-" (WN) "s" " ", "", "pods on node"); for (c = 1; c <= shown; c++) x = x C("1;94", sprintf("%" (CW) "s" "", HC[HN[c]])); print x > bodyf
-  if (nh > shown) printf "  %s\n", C("35", (nh - shown) " more node(s) not shown - widen the terminal or use the HTML report") > bodyf
-  for (c = 1; c <= nh; c++) printf "  %s %s %s\n", C("1;94", sprintf("%-4s", "N" c)), sprintf("%-40s", HN[c]), C("90", "pool " HP[HN[c]] "   pods " HC[HN[c]]) > bodyf
+  x = sprintf("%s  %-11s %-" (WN) "s" " ", KM(), "", "pods on node"); for (c = 1; c <= shown; c++) x = x C("1;94", sprintf("%" (CW) "s" "", HC[HN[c]])); print x > bodyf
+  if (nh > shown) printf "%s  %s\n", KM(), C("35", (nh - shown) " more node(s) not shown - widen the terminal or use the HTML report") > bodyf
+  for (c = 1; c <= nh; c++) printf "%s  %s %s %s\n", KM(), C("1;94", sprintf("%-4s", "N" c)), sprintf("%-40s", HN[c]), C("90", "pool " HP[HN[c]] "   pods " HC[HN[c]]) > bodyf
   close(bodyf)
   print C("90", rule(HR, LINEW)) > ftrf
   printf " %s DEGRADED = fewer ready than desired.  ROLLING = new spec rolling out.  HA_RISK = 2+ replicas on one node.  SKEWED = uneven spread.  PER_NODE = DaemonSet.  d = hide pods.\n", C("90", "legend") > ftrf
@@ -3433,11 +3436,86 @@ STICKY_AWK='
            K[nb]++; print substr($0, (h == 2 ? 5 : 2)); next }
   inh = 0
   if (s_) { if (nb && !(nb in E)) E[nb] = NR - 1; print substr($0, (s_ == 2 ? 5 : 2)); next }
+  if (c == "\036") { print substr($0, 2); next }
   print }
 END { for (i = 1; i <= nb; i++) printf "%d %d %d\n", S[i], K[i], ((i in E) ? E[i] : NR) > sf }'
 sticky_index() {
+  mv -f -- "$BODYF" "$BODYF.marked" && rowf_index
+}
+# ---- the row filter of the search box (/): only the matching rows of every view -------
+# Runs on the view body while the header marks are still in it: rows of a table are the
+# lines after its column header up to the next section, the frame's bottom border (boxed
+# tables) or a rule (plain tables); the NEXT COMMANDS list under findings too. Everything
+# else - titles, charts, notes, totals, lines marked \036 (axis, legend), the DATA SOURCES
+# tables - stays. A table is a tree by indentation (workload > pod > its
+# detail line and containers; a boxed row with an empty first cell belongs to the row
+# above): a matching line keeps the lines it belongs to and the lines that belong to it,
+# so a pod that matches keeps its workload line and its containers. The pattern is the
+# search box's (extended regular expression, lowercase = any case), matched against the
+# text without colours. KD_PAT, ic, bv (frame glyph), rff (counts out: matching hidden rows).
+ROWF_AWK='
+function strip(s) { gsub(/\033\[[0-9;?]*[A-Za-z]/, "", s); return s }
+function mark(l) { c_ = substr(l, 1, 1); if (c_ == "\034") return "H"; if (c_ == "\035") return "S"; if (c_ == "\036") return "K"
+  if (substr(l, 1, 4) == "~{H}") return "H"; if (substr(l, 1, 4) == "~{S}") return "S"; return "" }
+function unmark(l) { c_ = substr(l, 1, 1); if (c_ == "\034" || c_ == "\035" || c_ == "\036") return substr(l, 2); if (substr(l, 1, 2) == "~{") return substr(l, 5); return l }
+function isrule(t,   u) { if (t ~ /^ *$/) return 0; u = t; gsub(/\342\224[\200-\277]|\342\225[\200-\277]|[-+|= ]/, "", u); return u == "" }
+function hit(t) { if (ic == "1") t = tolower(t); return t ~ pat }
+function framed(t) { return substr(t, 1, length(bv)) == bv || substr(t, 1, 1) == "|" }
+function level(t,   c1, p) {
+  if (boxed) { c1 = (substr(t, 1, length(bv)) == bv) ? substr(t, length(bv) + 1) : substr(t, 2)
+    p = index(c1, bv); if (!p) p = index(c1, "|"); if (p) c1 = substr(c1, 1, p - 1)
+    if (c1 ~ /^ *$/) return 1000
+    match(c1, /[^ ]/); return RSTART }
+  match(t, /[^ ]/); return RSTART }
+function endtab(endl,   i, j, sp, n, kept) {
+  sp = 0; n = 0; kept = 0
+  for (i = 1; i <= nb; i++) if (T[i] == "R") {
+    while (sp && LV[ST[sp]] >= LV[i]) sp--
+    PAR[i] = sp ? ST[sp] : 0; ST[++sp] = i; M[i] = hit(X[i]); AM[i] = M[i] || (PAR[i] && AM[PAR[i]]); UP[i] = 0; n++; if (M[i]) nm++ }
+  for (i = 1; i <= nb; i++) if (T[i] == "R" && M[i]) { j = PAR[i]; while (j && !UP[j]) { UP[j] = 1; j = PAR[j] } }
+  for (i = 1; i <= nb; i++) if (T[i] == "R" && !(AM[i] || UP[i])) hid++; else if (T[i] == "R") kept++
+  # no row left: a note where the rows were (before the lines kept under the table)
+  note = (n > 0 && kept == 0); done_ = 0; bl = 0
+  for (i = 1; i <= nb; i++) {
+    if (note && !done_ && T[i] == "K") { print NOTE; done_ = 1 }
+    if (T[i] == "B") { if (!bl) print L[i]; bl = 1; continue }      # blank lines left by hidden rows: one at most
+    if (T[i] != "R") { print L[i]; bl = 0 }
+    else if (AM[i] || UP[i]) { print L[i]; bl = 0 } }
+  if (note && !done_ && !boxed) { print NOTE; done_ = 1 }
+  if (endl != "") print endl
+  if (note && !done_) print NOTE
+  nb = 0; intab = 0; split("", T); split("", L); split("", X); split("", LV); split("", PAR); split("", M); split("", AM); split("", UP); split("", ST) }
+BEGIN { pat = ENVIRON["KD_PAT"]; if (ic == "1") pat = tolower(pat); nb = 0; nm = 0; hid = 0
+  NOTE = (color == "1" ? "\033[90m" : "") "  no row of this table matches /" ENVIRON["KD_PAT"] (color == "1" ? "\033[0m" : "") }
+{ m = mark($0); t = strip(unmark($0)) }
+m == "H" { if (intab) endtab(""); print; inh = !whole; boxed = framed(t); next }
+m == "S" { if (intab) endtab(""); inh = 0; print; whole = (t ~ /^DATA SOURCES/); next }
+inh { inh = 0; intab = 1; nb = 0 }
+# the read / CHANGE commands under the findings: one entry per finding, its commands under it
+t ~ /^NEXT COMMANDS/ { if (intab) endtab(""); print; intab = 1; boxed = 0; nb = 0; next }
+!intab { print; next }
+m == "K" { T[++nb] = "K"; L[nb] = $0; next }
+t ~ /^ *$/ { T[++nb] = "B"; L[nb] = $0; next }
+boxed && isrule(t) { if (substr(t, 1, 3) == "\342\224\224") { endtab($0); next }; T[++nb] = "P"; L[nb] = $0; next }
+boxed && !framed(t) { endtab(""); print; next }
+!boxed && isrule(t) { endtab($0); next }
+{ T[++nb] = "R"; L[nb] = $0; X[nb] = t; LV[nb] = level(t) }
+END { if (intab) endtab(""); printf "%d %d\n", nm, hid > rff }'
+# the body as drawn (with its marks) -> the row filter, when it is on -> the header index
+rowf_index() {
+  local ic=0 bv=$'\342\224\202'
+  DS_RM=0; DS_RH=0
+  [ "${BARCHR:-unicode}" != ascii ] || bv="|"
   : > "$STICKYF"
-  LC_ALL=C awk -v sf="$STICKYF" "$STICKY_AWK" "$BODYF" > "$BODYF.s" && mv -f -- "$BODYF.s" "$BODYF"
+  if [ "${DS_ON:-0}" = 1 ] && [ "${DS_MODE:-}" = rows ] && [ -n "${DS_PAT:-}" ] && { inspector_pattern_ok "$DS_PAT" || { DS_BAD=1; false; }; }; then
+    DS_BAD=0; ic=1
+    KD_PAT="$DS_PAT" LC_ALL=C awk -v ic="$ic" -v bv="$bv" -v rff="$BODYF.rf" -v color="${COLOR:-1}" "$ROWF_AWK" "$BODYF.marked" \
+      | LC_ALL=C awk -v sf="$STICKYF" "$STICKY_AWK" > "$BODYF.s"
+    read -r DS_RM DS_RH < "$BODYF.rf" 2>/dev/null || { DS_RM=0; DS_RH=0; }
+  else
+    LC_ALL=C awk -v sf="$STICKYF" "$STICKY_AWK" "$BODYF.marked" > "$BODYF.s"
+  fi
+  mv -f -- "$BODYF.s" "$BODYF"
 }
 
 #---- 7 ALERTS: one live page of every critical / warning signal with its action ----
@@ -5853,18 +5931,19 @@ BEGIN { E = sprintf("%c", 27) }
 }'
 SCROLL=0; HSCROLL=0; FLASH=""; FLASH_UNTIL=0; FLASH_BG=""
 # ---- the search box (/) of every dashboard view ---------------------------------------
-# Find: every line of the view that matches is highlighted (the current one underlined),
-# the view jumps to the first match, the box counts the matching lines of the WHOLE view
-# (not only the visible part); n / N step through them. The search ignores case for every
-# pattern, including capitalised resource names; the pattern is an extended regular
-# expression. Tab: filter pods by name instead (the filter of every pod view and report,
-# applied with Enter). The search stays on while you switch views - each view is searched
-# as it is drawn.
-DS_PAT=""; DS_ON=0; DS_TYPING=0; DS_MODE="find"; DS_N=0; DS_I=0; DS_CUR=0; DS_MSG=""; DS_BAD=0
+# Rows (the default, as / was up to 4.33 - now for every view): only the rows that match
+# stay, in every table of every view (pods with their workload line and containers,
+# nodes, workloads, services, PVCs, events, certificates, secrets, findings ...); the
+# filter stays on while the data refreshes and while you switch views, until Esc. The
+# matches are highlighted; n / N step through them. Tab: find (highlight and jump only,
+# every row stays), Tab again: filter pods by name (the model filter of every pod view,
+# total and report, applied with Enter). The search ignores case for every pattern,
+# including capitalised resource names; the pattern is an extended regular expression.
+DS_PAT=""; DS_ON=0; DS_TYPING=0; DS_MODE="rows"; DS_N=0; DS_I=0; DS_CUR=0; DS_MSG=""; DS_BAD=0; DS_RM=0; DS_RH=0
 declare -a DS_M=()
 ds_match() { # matching line numbers of the whole view body -> DS_M, DS_N
   DS_M=(); DS_N=0; DS_BAD=0
-  [ -n "$DS_PAT" ] && [ "$DS_MODE" = find ] || return 0
+  [ -n "$DS_PAT" ] && { [ "$DS_MODE" = find ] || [ "$DS_MODE" = rows ]; } || return 0
   if ! inspector_pattern_ok "$DS_PAT"; then DS_BAD=1; return 0; fi
   mapfile -t DS_M < <(KD_PAT="$DS_PAT" LC_ALL=C awk -v ic=1 '
     BEGIN { pat = ENVIRON["KD_PAT"]; if (ic == "1") pat = tolower(pat) }
@@ -5886,10 +5965,18 @@ ds_box() { # width -> DS_BOX (three rows)
   local w="$1" t ri ks cc=-1 tx
   picker_colors
   if [ "$DS_MODE" = filter ]; then
-    t="FILTER PODS BY NAME"; ri="regex, empty = all pods - applies to every pod view and report"
-    ks="Enter apply   Tab back to find   Esc close"
+    t="FILTER PODS BY NAME"; ri="regex, empty = all pods - applies to every pod view, total and report"
+    ks="Enter apply   Tab only matching rows   Esc close"
+  elif [ "$DS_MODE" = rows ]; then
+    t="SEARCH"; ri="${DS_RM} matching row$([ "$DS_RM" = 1 ] || printf s), ${DS_RH} hidden - only matching rows, every view, kept while data refreshes"
+    [ "${DS_I:--1}" -lt 0 ] || [ "${DS_N:-0}" = 0 ] || ri="match $(( DS_I + 1 )) of ${DS_N} - $ri"
+    [ "${DS_RM:-0}" != 0 ] || ri="no matching row in this view - every view keeps the filter, Esc clears it"
+    [ "$DS_BAD" = 0 ] || ri="not a valid pattern yet - every row shown"
+    [ -n "$DS_PAT" ] || ri="type to show only the matching rows of every view (case-insensitive)"
+    if [ "$DS_TYPING" = 1 ]; then ks="Enter keep   Tab highlight only   Up/Down earlier   Esc clear"
+    else ks="/ edit   n/N next/prev   Esc clear   > export what you see${DS_MSG:+   - $DS_MSG}"; fi
   else
-    t="SEARCH"; ri="${DS_N} matching line$([ "$DS_N" = 1 ] || printf s) in this view"
+    t="FIND (every row stays)"; ri="${DS_N} matching line$([ "$DS_N" = 1 ] || printf s) in this view"
     [ "$DS_N" = 0 ] || ri="match $(( DS_I + 1 )) of $ri"
     [ "$DS_BAD" = 0 ] || ri="not a valid pattern yet"
     [ -n "$DS_PAT" ] || ri="type to search the whole view (case-insensitive)"
@@ -5915,7 +6002,9 @@ qx_dashboard() {
   local vn t
   vn="$(qx_view_name)"
   t="dashboard, view $vn | pod filter $(filter_desc) | sort ${SORT:-?}$([ "${SORT_REV:-0}" != 1 ] || printf ' reversed')"
-  [ "${DS_ON:-0}" != 1 ] || [ -z "${DS_PAT:-}" ] || t+=" | search /$DS_PAT"
+  if [ "${DS_ON:-0}" = 1 ] && [ -n "${DS_PAT:-}" ]; then
+    if [ "${DS_MODE:-}" = rows ] && [ "${DS_BAD:-0}" = 0 ]; then t+=" | only rows matching /$DS_PAT ($DS_RM matching, $DS_RH hidden)"; else t+=" | search /$DS_PAT"; fi
+  fi
   [ "${PAUSED:-0}" != 1 ] || t+=" | PAUSED"
   if quick_export "view-${VIEW}_${NS:-ns}" "$t" "$BODYF" "THE WHOLE ${vn% (*} VIEW"; then flash "$QX_MSG" 10
   else flash "$QX_MSG" 8; FLASH_BG="41;97"; fi
@@ -5923,6 +6012,7 @@ qx_dashboard() {
 dash_search() { # the box is open: type, Enter keeps the search, Esc closes it
   local old_int intr=0
   ue_begin dsearch "$DS_PAT"
+  [ "${DS_ON:-0}" = 1 ] || DS_MODE="rows"
   DS_ON=1; DS_TYPING=1; DS_MSG=""; DS_ORIG=$SCROLL
   old_int="$(trap -p INT)"; trap 'intr=1' INT
   ds_match; [ "$DS_N" = 0 ] || ds_jump first
@@ -5938,18 +6028,25 @@ dash_search() { # the box is open: type, Enter keeps the search, Esc closes it
           if [ $? -le 1 ]; then ue_remember; FILTER="$nf"; : > "$HIST"; : > "$NHIST"; rm -f "$TMPD/forecast.tsv"; build_model; session_reset_state; NPODS=1; SCROLL=0
             audit FILTER "filter=$FILTER"; flash "filter: $FILTER" 3
           else flash "invalid regex: $nf" 4; continue; fi
-          DS_MODE="find"; DS_PAT=""; DS_ON=0
+          DS_MODE="rows"; DS_PAT=""; DS_ON=0
         else
           ue_remember; DS_PAT="$UE_T"; [ -n "$DS_PAT" ] || DS_ON=0
-          [ -z "$DS_PAT" ] || audit SEARCH "view=$VIEW pattern=$(printf '%s' "$DS_PAT" | head -c 120) matches=$DS_N"
+          if [ "$DS_MODE" = rows ]; then rowf_index; SCROLL=0; ds_match; DS_I=-1; DS_CUR=0
+            [ -z "$DS_PAT" ] || audit SEARCH "view=$VIEW rows pattern=$(printf '%s' "$DS_PAT" | head -c 120) matching=$DS_RM hidden=$DS_RH"
+          else [ -z "$DS_PAT" ] || audit SEARCH "view=$VIEW pattern=$(printf '%s' "$DS_PAT" | head -c 120) matches=$DS_N"; fi
         fi
         break ;;
-      cancel) DS_PAT=""; DS_ON=0; DS_MODE="find"; DS_N=0; DS_M=(); break ;;
-      tab) if [ "$DS_MODE" = find ]; then DS_MODE="filter"; DS_N=0; DS_M=()
-             [ -n "$UE_T" ] || { ue_begin dashfilter "${FILTER#.\*}"; [ "$FILTER" != '.*' ] || ue_begin dashfilter ""; }
-           else DS_MODE="find"; DS_PAT="$UE_T"; ds_match; ds_jump first; fi ;;
+      cancel) DS_PAT=""; DS_ON=0; DS_MODE="rows"; DS_N=0; DS_M=(); rowf_index; SCROLL=$DS_ORIG; break ;;
+      tab) case "$DS_MODE" in
+             rows) DS_MODE="find"; DS_PAT="$UE_T"; rowf_index; SCROLL=$DS_ORIG; ds_match; ds_jump first ;;
+             find) DS_MODE="filter"; DS_N=0; DS_M=()
+                   [ -n "$UE_T" ] || { ue_begin dashfilter "${FILTER#.\*}"; [ "$FILTER" != '.*' ] || ue_begin dashfilter ""; } ;;
+             *) DS_MODE="rows"; DS_PAT="$UE_T"; rowf_index; SCROLL=0; ds_match; DS_I=-1; DS_CUR=0 ;;
+           esac ;;
       edit) if [ "$DS_MODE" = find ]; then DS_PAT="$UE_T"; DS_MSG=""
-              if ! read -t 0 </dev/tty 2>/dev/null; then ds_match; ds_jump first; fi; fi ;;
+              if ! read -t 0 </dev/tty 2>/dev/null; then ds_match; ds_jump first; fi
+            elif [ "$DS_MODE" = rows ]; then DS_PAT="$UE_T"; DS_MSG=""
+              if ! read -t 0 </dev/tty 2>/dev/null; then rowf_index; SCROLL=0; ds_match; DS_I=-1; DS_CUR=0; fi; fi ;;
     esac
   done
   if [ -n "$old_int" ]; then eval "$old_int"; else trap - INT; fi
@@ -6016,7 +6113,7 @@ paint() {
   if [ "$bn" -gt "$budget" ]; then view_seg="$VIEW | rows $((bs+1))-$((bs+shown))/$bn$hs"; else view_seg="$VIEW$hs"; fi
   local srev=""; [ "$SORT_REV" != 1 ] || srev=" rev"
   local kn="n ns"; [ "${DS_ON:-0}" != 1 ] || [ -z "$DS_PAT" ] || kn="n/N match"
-  keys=("? help" "1-9 view" "$kn" "s sort($SORT$srev)" "/ search" "> export" "P pause" "x html" "q/Q quit" "j/k scroll" "o order" "+/- poll" "z window" "Z zoom" "e menu" "T theme" "8/9 svc" "E events" "! why" "i inspect" ": commands" "S/U/D attach")
+  keys=("? help" "1-9 view" "$kn" "s sort($SORT$srev)" "/ search" "> export" "P pause" "x html" "q/Q quit" "j/k scroll" "o order" "+/- poll" "z window" "Z zoom" "^E menu" "T theme" "8/9 svc" "E events" "! why" "i inspect" ": commands" "S/U/D attach")
   if [ -n "$FLASH" ] && [ "$now" -le "$FLASH_UNTIL" ]; then
     status=" $FLASH | $live"; [ -n "$FLASH_BG" ] && bg="$FLASH_BG"
   else FLASH_BG=""; status=" $live"; fi
@@ -6032,7 +6129,7 @@ paint() {
   # sends the whole frame, or - after a scroll key or a clock tick - only what changed
   local frame
   local hp="" hic=0
-  if [ "${DS_ON:-0}" = 1 ] && [ "$DS_MODE" = find ] && [ -n "$DS_PAT" ] && [ "${DS_BAD:-0}" = 0 ]; then hp="$DS_PAT"; hic="$(inspector_icase "$DS_PAT")"; fi
+  if [ "${DS_ON:-0}" = 1 ] && { [ "$DS_MODE" = find ] || [ "$DS_MODE" = rows ]; } && [ -n "$DS_PAT" ] && [ "${DS_BAD:-0}" = 0 ]; then hp="$DS_PAT"; hic=1; fi
   frame=$(KD_HP="$hp" KD_SBOX="$dsb" LC_ALL=C awk -v w="$cols" -v off=0 -v hoff="$HSCROLL" -v ml="$ML" -v mr="$MR" -v bf="$BODYF" -v ff="$FTRF" \
       -v b1="$((bs + 1))" -v b2="$((bs + budget))" -v p1="$p1" -v p2="$p2" -v npad="$((budget - shown))" -v hic="$hic" -v hcur="${DS_CUR:-0}" \
       "$CLIP_PRE_AWK$CLIP_AWK" "$HDRF" "$BODYF" "$FTRF"; printf x)
@@ -6262,7 +6359,7 @@ H
   cat <<'H'
 
  KEYS
-   1-9 / Tab  switch view          n  pick another namespace     /  search box (case-insensitive, n/N, Tab: pod filter)
+   1-9 / Tab  switch view          n  pick another namespace     /  only matching rows, every view, any case (Esc clears, Tab: find / pod filter)
    s          next sort key        o  reverse the sort order     w  PODS grouped / flat
    j k arrows scroll               h l arrows  pan left / right   g G  top / bottom
    d          detail lines         a  NODE POOLS: other nodes    p  PODS: pods only
@@ -6895,13 +6992,13 @@ toolkit_panel() {
 # other key (sort, filter, zoom, ...) make every copy old. KDASH_VIEW_CACHE=0 turns it off.
 declare -A RC_SIG=(); RC_GEN=0; RC_USE=0
 render_cached() {
-    local sig="$RENDER_GEN|$MODEL_GEN|$RC_GEN|${PAINT_SZ:-}|$THEME|$COLOR|${KDASH_COLUMNS:-}" d="$TMPD/rc/$VIEW"
+    local sig="$RENDER_GEN|$MODEL_GEN|$RC_GEN|${PAINT_SZ:-}|$THEME|$COLOR|${KDASH_COLUMNS:-}|${DS_ON:-0}${DS_MODE:-}|${DS_PAT:-}" d="$TMPD/rc/$VIEW"
     case "$VIEW" in pods|nodes|workloads|ip|mem|io|alerts) ;; *) render; return ;; esac
     if [ "$RC_USE" = 1 ] && [ "${KDASH_VIEW_CACHE:-1}" != 0 ] && [ "${RC_SIG[$VIEW]:-}" = "$sig" ] && [ -f "$d/${BODYF##*/}" ]; then
-        cp -f -- "$d/${HDRF##*/}" "$d/${BODYF##*/}" "$d/${FTRF##*/}" "$d/${STICKYF##*/}" "${BODYF%/*}/" && return 0
+        cp -f -- "$d/${HDRF##*/}" "$d/${BODYF##*/}" "$d/${BODYF##*/}.marked" "$d/${FTRF##*/}" "$d/${STICKYF##*/}" "${BODYF%/*}/" && return 0
     fi
     render
-    mkdir -p -- "$d" && cp -f -- "$HDRF" "$BODYF" "$FTRF" "$STICKYF" "$d/" && RC_SIG[$VIEW]="$sig"
+    mkdir -p -- "$d" && cp -f -- "$HDRF" "$BODYF" "$BODYF.marked" "$FTRF" "$STICKYF" "$d/" && RC_SIG[$VIEW]="$sig"
 }
 render() {
     case "$VIEW" in services|storage|events|explain|doctor|certs|runbook|check|fmea|access|secrets) toolkit_panel "$VIEW" ;;
@@ -15463,7 +15560,7 @@ while :; do
            else flash "snapshot: $(printf '%s\n' "$out" | tail -1)" 10; fi
          else flash "snapshot failed: $(printf '%s' "$out" | tail -1)" 8; fi
        fi ;;
-    /) dash_search; printf '\033[?25l' ;;                     # the search box (Tab in it: filter pods)
+    /) dash_search; printf '\033[?25l' ;;                     # the search box: only matching rows (Tab: find, pod filter)
     '>') qx_dashboard ;;                                        # quick export: screen + whole view to a log file
     N) if [ "${DS_ON:-0}" = 1 ] && [ -n "$DS_PAT" ]; then ds_match; DS_MSG=""; ds_jump prev; DASH_FAST=1
        else flash "N steps back through the matches of a search - / opens the search box" 4; fi ;;
@@ -15494,7 +15591,9 @@ while :; do
              case "$seq" in '['|O) IFS= read -rsn1 -t 0.15 _k2 || _k2=""; seq="[$_k2" ;; esac
              case "$seq" in '[5'|'[6') IFS= read -rsn1 -t 0.15 _k2 || true ;; esac      # the closing ~
              # Esc alone closes the search box
-             if [ -z "$seq" ] || [ "$seq" = '[' ]; then [ "${DS_ON:-0}" = 1 ] && { DS_ON=0; DS_PAT=""; DS_CUR=0; DS_N=0; flash "search closed" 2; }; fi
+             if [ -z "$seq" ] || [ "$seq" = '[' ]; then [ "${DS_ON:-0}" = 1 ] && { [ "$DS_MODE" != rows ] || [ -z "$DS_PAT" ] || SCROLL=0
+               if [ "$DS_MODE" = rows ] && [ -n "$DS_PAT" ]; then flash "filter /$DS_PAT cleared - every row again" 3; else flash "search closed" 2; fi
+               DS_ON=0; DS_PAT=""; DS_CUR=0; DS_N=0; DS_MODE="rows"; }; fi
              case "$seq" in '[A') SCROLL=$((SCROLL-1)); DASH_FAST=1 ;; '[B') SCROLL=$((SCROLL+1)); DASH_FAST=1 ;;
                             '[C') HSCROLL=$((HSCROLL+20)); DASH_FAST=1 ;; '[D') HSCROLL=$((HSCROLL-20)); DASH_FAST=1 ;;
                             '[5') SCROLL=$((SCROLL-10)); DASH_FAST=1 ;; '[6') SCROLL=$((SCROLL+10)); DASH_FAST=1 ;; esac ;;

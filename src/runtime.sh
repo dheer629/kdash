@@ -335,13 +335,13 @@ toolkit_panel() {
 # other key (sort, filter, zoom, ...) make every copy old. KDASH_VIEW_CACHE=0 turns it off.
 declare -A RC_SIG=(); RC_GEN=0; RC_USE=0
 render_cached() {
-    local sig="$RENDER_GEN|$MODEL_GEN|$RC_GEN|${PAINT_SZ:-}|$THEME|$COLOR|${KDASH_COLUMNS:-}" d="$TMPD/rc/$VIEW"
+    local sig="$RENDER_GEN|$MODEL_GEN|$RC_GEN|${PAINT_SZ:-}|$THEME|$COLOR|${KDASH_COLUMNS:-}|${DS_ON:-0}${DS_MODE:-}|${DS_PAT:-}" d="$TMPD/rc/$VIEW"
     case "$VIEW" in pods|nodes|workloads|ip|mem|io|alerts) ;; *) render; return ;; esac
     if [ "$RC_USE" = 1 ] && [ "${KDASH_VIEW_CACHE:-1}" != 0 ] && [ "${RC_SIG[$VIEW]:-}" = "$sig" ] && [ -f "$d/${BODYF##*/}" ]; then
-        cp -f -- "$d/${HDRF##*/}" "$d/${BODYF##*/}" "$d/${FTRF##*/}" "$d/${STICKYF##*/}" "${BODYF%/*}/" && return 0
+        cp -f -- "$d/${HDRF##*/}" "$d/${BODYF##*/}" "$d/${BODYF##*/}.marked" "$d/${FTRF##*/}" "$d/${STICKYF##*/}" "${BODYF%/*}/" && return 0
     fi
     render
-    mkdir -p -- "$d" && cp -f -- "$HDRF" "$BODYF" "$FTRF" "$STICKYF" "$d/" && RC_SIG[$VIEW]="$sig"
+    mkdir -p -- "$d" && cp -f -- "$HDRF" "$BODYF" "$BODYF.marked" "$FTRF" "$STICKYF" "$d/" && RC_SIG[$VIEW]="$sig"
 }
 render() {
     case "$VIEW" in services|storage|events|explain|doctor|certs|runbook|check|fmea|access|secrets) toolkit_panel "$VIEW" ;;

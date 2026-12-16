@@ -1,9 +1,16 @@
 # Releases and downloads
 
-The current source version is **4.39.0**. It keeps table column headers visible
-while scrolling, makes pod detail easier to scan with aligned tables and log
-colours, and pages help on short terminals. Audit verification batches SHA-256
-work. Kubelet I/O detection retries when the first node inventory is pending.
+The current source version is **4.40.1**. Its search box (`/`) keeps only the
+matching rows of every table in every view until Esc, the search ignores case,
+`e` opens the Events view and the HTML menu is on Ctrl-E. 4.40.0 was a bundle
+build that was not published; 4.40.1 contains it together with the fixes made
+in this repository after 4.39.0.
+
+The `v4.40.1` tag and its GitHub Release are created after the live run of
+4.40.1 is recorded under `artifacts/` and `artifacts/latest-e2e.txt` points at
+it; the release workflow runs `scripts/validate-all.sh`, which requires live
+evidence for the exact `kdash` it publishes. Until then the latest live evidence
+is the 4.39.0 run below.
 
 Current validation is indexed by
 [`artifacts/latest-e2e.txt`](artifacts/latest-e2e.txt), with versioned terminal
@@ -22,6 +29,7 @@ an exact historical release at any time. [All GitHub Releases](https://github.co
 
 | Version | Tag / commit | What it adds | Download |
 |---|---|---|---|
+| 4.40.1 | `v4.40.1` (after live validation) | search box keeps only the matching rows of every view, case-insensitive search, `e` for Events and Ctrl-E for the HTML menu | branch `release/4.40.1` until tagged |
 | 4.39.0 | `v4.39.0` | pinned table headers, structured pod detail, coloured logs and paged help, batched audit verification | [release](https://github.com/dheer629/kdash/releases/tag/v4.39.0) |
 | 4.37.0 | [`c739a9f`](https://github.com/dheer629/kdash/tree/c739a9fe27ac6330fc1a4f6b46b05910ad4f78c3) | whole-view search, cross-container and rotated logs, quick exports, terminal performance and certificate coverage | [source archive](https://github.com/dheer629/kdash/archive/c739a9fe27ac6330fc1a4f6b46b05910ad4f78c3.tar.gz) |
 | 4.32.0 | [`195a0f1`](https://github.com/dheer629/kdash/tree/195a0f107ab9f26400ef0ef064df99f571488efa) | secrets map (`Y`, `--secrets`): certificates, keys, expiry, usage and rotation restart paths, never reads secrets | [source commit](https://github.com/dheer629/kdash/tree/195a0f107ab9f26400ef0ef064df99f571488efa) · [source archive](https://github.com/dheer629/kdash/archive/195a0f107ab9f26400ef0ef064df99f571488efa.tar.gz) |

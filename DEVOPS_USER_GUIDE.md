@@ -1,6 +1,6 @@
 # kdash DevOps user guide
 
-This guide describes the kdash 4.39.0 source in this repository. kdash is a Bash terminal dashboard that reads Kubernetes objects and metrics through `kubectl`. Its reports preserve observations so an operator can investigate and decide what to do next. Container shells and file transfers are explicit exceptions to the default read-only guard (`-X` / `--allow-interactive`, `--shell-picker`, or the `X` key). They run with your permissions, are counted as writes and keep their output out of automatic reports. They can change files and application state inside a container.
+This guide describes the kdash 4.40.1 source in this repository. kdash is a Bash terminal dashboard that reads Kubernetes objects and metrics through `kubectl`. Its reports preserve observations so an operator can investigate and decide what to do next. Container shells and file transfers are explicit exceptions to the default read-only guard (`-X` / `--allow-interactive`, `--shell-picker`, or the `X` key). They run with your permissions, are counted as writes and keep their output out of automatic reports. They can change files and application state inside a container.
 
 The current source can be installed with `git clone https://github.com/dheer629/kdash.git`,
 `cd kdash`, `sha256sum -c SHA256SUMS`, then `bash kdash-bundle.sh`.
@@ -122,8 +122,19 @@ rows outside the visible window. Every pattern ignores case - `node`, `Node` and
 syntax. Enter keeps the search, `n` / `N` move
 through matching lines, and Esc clears it. While a search is active, `n` moves to
 the next match; close it with Esc before using `n` for the namespace picker.
-Tab inside the search box switches to **FILTER PODS BY NAME**; Enter applies
-that filter to the pod views and reports. Tab again returns to finding text.
+
+Since 4.40.1 the search box keeps only the matching rows. As you type, every
+table in every view shows just the rows that match, and the filter stays while
+you switch views and while data refreshes, until Esc. A matching pod keeps its
+workload line, its detail line and its containers, and a matching workload keeps
+all of its pods. Titles, column headers, legends, charts and totals stay; the
+DATA SOURCES tables are never filtered. A table without a match shows
+`no row of this table matches /pattern`, and the box counts the matching and
+hidden rows. An incomplete pattern, such as `a[`, hides nothing.
+
+Tab inside the search box switches to find only: matches are highlighted and
+every row stays. Tab again switches to **FILTER PODS BY NAME**; Enter applies
+that filter to the pod views and reports. A third Tab returns to row filtering.
 The CLI pod regex argument and structured `F` filters remain available.
 
 In pod detail, `/` searches the pane and `&` keeps matching lines; Tab in its
@@ -374,14 +385,14 @@ CPU values such as `250m` mean 250 millicores, or 0.25 of a CPU core. Memory use
 
 | Key | Action |
 |---|---|
-| `1`-`9`, `E`, `!`, `C`, `R`, `K`, `M`, `Y`, `Tab` | Choose or cycle the CLI view (certificates, runbook, instant check, FMEA, Secrets) |
+| `1`-`9`, `E` / `e`, `!`, `C`, `R`, `K`, `M`, `Y`, `Tab` | Choose or cycle the CLI view (certificates, runbook, instant check, FMEA, Secrets) |
 | `: access` | Show the current user's read permissions and the FMEA checks they enable |
 | `L` | OIDC login for the current context: shows the URL and continues afterwards |
 | `?` | Explain the current view |
 | `j` / `k`, arrows; `space` / `b`; `g` / `G` | Scroll, page down/up, jump to top/bottom |
 | `h` / `l`, left/right arrows; `0` | Pan horizontally; return to the first column |
 | `s`, `o` | Cycle sort key; reverse sort order |
-| `/` | Search the whole view; Tab in the box switches to the pod-name regex filter |
+| `/` | Keep only the matching rows of every view until Esc; Tab in the box: find only, Tab again: pod-name regex filter |
 | `n`, `N` | Next / previous match while searching; Esc closes search |
 | `>` | Save the screen and complete view, pane or list to a plain log |
 | `F`, `:` | Structured filters; fixed-command palette (`shell [FILTER]` opens shell mode) |
@@ -391,7 +402,7 @@ CPU values such as `250m` mean 250 millicores, or 0.25 of a CPU core. Memory use
 | `a`, `Z` | In Node Pools: all/hosting nodes; auto zoom/true scale |
 | `P`, `+`, `-` | Pause/resume data refresh; adjust the poll interval |
 | `T`, `z` | Cycle theme; select chart time window |
-| `x`, `e` | Export an all-tabs namespace report; open the export menu |
+| `x`, Ctrl-E | Export an all-tabs namespace report; open the export menu |
 | `X` | Enable interactive mode with `y` / `yes` then Enter, or disable immediately; also in inspector summary/log panes |
 | `S`, `U`, `D` | In interactive mode: shell, upload, download |
 | `q`, `Q` | `q` quits the dashboard or returns from a picker; `Q` quits kdash from navigation screens and finalizes session/audit records |

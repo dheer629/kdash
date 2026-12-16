@@ -57,7 +57,7 @@ ds_case 'node' 1
 ds_case 'nope' 0
 pass 'dashboard search ignores case for lowercase, capitalised and upper-case patterns'
 
-grep -Fq 'search box: find in the view, case-insensitive' "$ROOT/kdash" \
+grep -Fq 'search box: only the matching rows of every view, case-insensitive' "$ROOT/kdash" \
     || fail 'the help text does not document the case-insensitive search'
 grep -Fq 'Every pattern ignores case' "$ROOT/README.md" \
     || fail 'the README does not document the case-insensitive search'

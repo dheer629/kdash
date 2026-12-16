@@ -1,4 +1,4 @@
-# kdash 4.39.0
+# kdash 4.40.1
 
 [![ci](https://github.com/dheer629/kdash/actions/workflows/ci.yml/badge.svg)](https://github.com/dheer629/kdash/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -59,13 +59,15 @@ self-contained worksheet and prints its path. The secrets map does the same with
 
 ## Releases and downloads
 
-The current source version is **4.39.0**. Dashboard tables keep their column
-labels visible as you scroll. The pod inspector presents conditions, resource
-requests and limits, and container states in tables. Log panes highlight
-timestamps, source labels, warnings and errors. Help pages fit shorter
-terminals, pickers use clearer column headers, and the command palette lists
-commands and their descriptions. The audit verifier batches SHA-256 checks, and
-I/O source detection retries when the first inventory is still loading.
+The current source version is **4.40.1**. The search box (`/`) now filters
+rows: every table in every view keeps only the rows that match, with the rows
+they belong to, until Esc clears it. The search ignores case, `e` opens the
+Events view and the HTML menu is on Ctrl-E. 4.39.0 added pinned column labels,
+tables in the pod inspector, coloured logs, paged help and batched audit
+verification.
+
+The live validation below was recorded with 4.39.0. The 4.40.1 fixture suites
+pass; its live run is recorded before the `v4.40.1` tag is created.
 
 Install the source checkout:
 
@@ -75,7 +77,7 @@ cd kdash
 sha256sum -c SHA256SUMS
 bash kdash-bundle.sh
 exec bash -l
-kdash --version                                    # kdash 4.39.0
+kdash --version                                    # kdash 4.40.1
 ```
 
 Versioned releases retain their own downloads, documentation and screenshots.
@@ -84,6 +86,7 @@ Older releases remain available alongside the current source.
 [how they are built](RELEASES.md).
 | Version | Date | Highlights | Download |
 |---|---|---|---|
+| **4.40.1** | 2026-12-16 | search box keeps only the matching rows of every view, case-insensitive search, `e` for Events and Ctrl-E for the HTML menu | tagged after its live validation |
 | **4.39.0** | 2026-11-26 | pinned table headers, structured pod detail, coloured logs and paged help, batched audit verification | [release](https://github.com/dheer629/kdash/releases/tag/v4.39.0) |
 | **4.37.0** | 2026-11-19 | whole-view search, cross-container and rotated logs, quick exports, terminal performance and certificate coverage | [source commit](https://github.com/dheer629/kdash/tree/c739a9fe27ac6330fc1a4f6b46b05910ad4f78c3) · [source archive](https://github.com/dheer629/kdash/archive/c739a9fe27ac6330fc1a4f6b46b05910ad4f78c3.tar.gz) |
 | **4.32.0** | 2026-11-13 | secrets map (`Y`, `--secrets`): certificates, keys, expiry, usage and rotation restart paths, never reads secrets | [source commit](https://github.com/dheer629/kdash/tree/195a0f107ab9f26400ef0ef064df99f571488efa) · [source archive](https://github.com/dheer629/kdash/archive/195a0f107ab9f26400ef0ef064df99f571488efa.tar.gz) |
@@ -373,7 +376,7 @@ matching workload scaled to zero remains visible.
 |---|---|---|---|
 | `1`-`9`, `E` / `e`, `!`, `C`, `R`, `K`, `M`, `Y`, `Tab` | switch view; `: access` opens access review | `x` | HTML report: all tabs + history since start |
 | `^E` (Ctrl-E) | HTML menu (all-tabs report, current view, views 1-6, all, bundle) | `>` | export screen and whole view/list/pane to a log |
-| `j` `k`, arrows | scroll | `/` | search whole view; Tab in box switches to pod regex filter |
+| `j` `k`, arrows | scroll | `/` | only the matching rows of every view, until Esc; Tab in the box: find only, Tab again: pod regex filter |
 | `h` `l`, arrows | pan left / right | `0` | back to column 1 |
 | `space` `b` | page | `g` `G` | top / bottom |
 | `d` | detail lines (pod names in WORKLOADS) | `p` | pods-only (PODS) |
@@ -407,8 +410,19 @@ rows outside the visible window. Every pattern ignores case - `node`, `Node` and
 syntax. Enter keeps the search, `n` / `N` move
 through matching lines, and Esc clears it. While a search is active, `n` moves to
 the next match; close it with Esc before using `n` for the namespace picker.
-Tab inside the search box switches to **FILTER PODS BY NAME**; Enter applies
-that filter to the pod views and reports. Tab again returns to finding text.
+
+Since 4.40.1 the search box keeps only the matching rows. As you type, every
+table in every view shows just the rows that match, and the filter stays while
+you switch views and while data refreshes. A matching pod keeps its workload
+line, its detail line and its containers, and a matching workload keeps all of
+its pods. Titles, column headers, legends, charts and totals stay; the DATA
+SOURCES tables are never filtered. A table without a match shows
+`no row of this table matches /pattern`, and the box counts the matching and
+hidden rows. An incomplete pattern, such as `a[`, hides nothing.
+
+Tab inside the search box switches to find only: matches are highlighted and
+every row stays. Tab again switches to **FILTER PODS BY NAME**; Enter applies
+that filter to the pod views and reports. A third Tab returns to row filtering.
 The CLI pod regex argument and structured `F` filters remain available.
 
 In pod detail, `/` searches the pane and `&` keeps matching lines; Tab in its
@@ -1146,6 +1160,14 @@ are available. The default lookback is 30 days and retention is 90 days;
 manual rows. The `kdash.io/criticality` label and site criticality entries adjust
 severity. See the [operating guide](DEVOPS_USER_GUIDE.md#review-failure-modes-and-access)
 for configuration and exact gate exit codes.
+
+## Changes in 4.40.1
+
+- The search box (`/`) keeps only the matching rows of every table in every
+  view, with the workload, pod and container rows they belong to, until Esc.
+  Tab switches to find only, then to the pod-name filter.
+- The search ignores case for every pattern. `e` opens the Events view, and
+  Ctrl-E opens the HTML menu (the status bar shows `^E menu`).
 
 ## Changes in 4.39.0
 

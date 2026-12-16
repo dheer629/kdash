@@ -1,4 +1,4 @@
-KDASH 4.39.0 - EXPLAINER: THE DASHBOARD AND ITS RECORDED EVIDENCE
+KDASH 4.40.1 - EXPLAINER: THE DASHBOARD AND ITS RECORDED EVIDENCE
 =========================================================================
 
 WHAT THIS FILE IS
@@ -8,10 +8,12 @@ exercise in this repository produced. It explains what every view answers, how t
 read the numbers without over-claiming, where the proof of each statement lives,
 and which limitations must be stated whenever this output is shared. It is
 deliberately plain text: it can be read in the same terminal as the dashboard.
-The source version is 4.39.0. Recorded WSL validation is indexed by
+The source version is 4.40.1. Recorded WSL validation is indexed by
 artifacts/latest-e2e.txt, with the live screen manifest, results and cluster
-inventory in that run. The 4.39.0 screens are in samples/cli_4390/ and the reports
-are in samples/html4390/. See docs/VALIDATION-4.39.0.md for feature coverage.
+inventory in that run. The latest live run used 4.39.0: its screens are in
+samples/cli_4390/ and the reports are in samples/html4390/. See
+docs/VALIDATION-4.39.0.md for feature coverage and docs/VALIDATION-4.40.1.md for
+the 4.40.1 checks and its pending live run.
 The 4.37.0 and 4.32.0 galleries are indexed in samples/README.md.
 The release-time 4.27.4 captures remain in
 samples/cli_4274/ and samples/html4274/, with their original results in
@@ -28,16 +30,24 @@ CURRENT SOURCE: INSTALL AND NAVIGATE
   sha256sum -c SHA256SUMS
   bash kdash-bundle.sh
   exec bash -l
-  kdash --version                         # kdash 4.39.0
+  kdash --version                         # kdash 4.40.1
 
 The bundle installs without a build or a cluster connection. Published historical
 releases and the separate release-publishing workflow are described in RELEASES.md;
 committing source alone does not publish a Release; see the versioned download links.
 
 The current CLI has nine resource views: 1 Pods, 2 Node Pools, 3 Workloads, 4 IP,
-5 Memory, 6 Network/Disk IO, 7 Alerts, 8 Services and 9 Storage. E opens Kubernetes
-Events, ! gives evidence-backed hypotheses and --doctor checks connection and
-capabilities. Services and storage show object relationships and coverage gaps;
+5 Memory, 6 Network/Disk IO, 7 Alerts, 8 Services and 9 Storage. E or e opens
+Kubernetes Events, ! gives evidence-backed hypotheses and --doctor checks connection
+and capabilities. x writes the all-tabs HTML report and Ctrl-E opens the HTML menu.
+
+/ opens the search box. As you type, every table in every view keeps only its
+matching rows (any case, extended regular expression) until Esc clears it. A
+matching pod keeps its workload line, detail line and containers; titles, column
+headers, legends, charts and totals stay, and DATA SOURCES tables are never
+filtered. A hidden row is not gone: the box counts matching and hidden rows, and
+a table without a match says so. Tab switches to find only (highlight, every row
+kept), and Tab again to the pod-name filter. Services and storage show object relationships and coverage gaps;
 they do not prove application reachability or measured disk usage without data.
 
 Three further screens answer "what is due" and "what do I do next". C lists
@@ -468,7 +478,7 @@ Two practical findings are baked into it:
     its own. Without that, captures come back with a status line and the wrong height.
 12. LIMITATIONS - OF THIS VERSION AND OF THIS RUN
 --------------------------------------------------
-Current behavior (4.39.0, including FMEA and access review, the diagnostic features added in 4.13.0, the
+Current behavior (4.40.1, including FMEA and access review, the diagnostic features added in 4.13.0, the
 certificates and login view of 4.24.1 and the runbook, instant check and OIDC-login
 handling of 4.27.3):
   * the all-namespaces route (-A) is fixed: the flag now follows the resource
