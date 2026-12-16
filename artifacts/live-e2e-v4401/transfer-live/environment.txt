@@ -1,0 +1,8 @@
+context=kdash-local
+namespace=kdash-e2e
+pod=app-server-678fc869dd-5klc9
+container=app
+started_utc=2026-12-16T12:03:17Z
+remote_bin_seconds=1.276
+local_bin_seconds=0.555 path=/tmp/kdash-transfer-live.mDzZfgbA/bin-stage
+local_bin_seconds=0.428 path=/home/kdtest/kd/artifacts/live-e2e-v4401/transfer-live/.bin-stage.W33HUGtp

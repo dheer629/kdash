@@ -1,0 +1,15 @@
+# workloads
+KIND	WORKLOAD	PODS	PODS_READY	UNSCHEDULED	NODES	MAX_PER_NODE	VERDICT	CPU_USED_m	MEM_USED_Mi	MEM_REQ_Mi	MEM_LIM_Mi	DISTRIBUTION	DESIRED	READY_REPLICAS	UPDATED	AVAILABLE	ROLLOUT	CPU_REQ_m	RESTARTS	IMAGES	SCHEDULE	LAST_SCHEDULE
+Deployment	app-server	2	2	0	1	2	HA_RISK	4	0	24	192	kdash-node:2	2	2	2	2	complete	50	0	busybox:1.36 busybox:1.36	-	-
+Job	completed-check	1	1	0	1	1	N/A	-	-	4	32	kdash-node:1	-	-	-	-	-	5	0	-	-	-
+Pod	kdash-secrets-live-consumer	1	1	0	1	1	N/A	0	0	-	-	kdash-node:1	-	-	-	-	-	-	0	-	-	-
+Pod	z-crash	1	0	0	1	1	N/A	-	-	4	32	kdash-node:1	-	-	-	-	-	5	26	-	-	-
+Pod	z-pending	1	0	1	0	0	N/A+UNSCHEDULED+NOT_READY	-	-	4	32	-	-	-	-	-	-	5	0	-	-	-
+
+# wl_node
+NODE	POOL	KIND	WORKLOAD	PODS	PODS_READY	RESTARTS	CPU_USED_m	MEM_USED_Mi	MEM_REQ_Mi	POD_NAMES
+kdash-node	role:control-plane	Deployment	app-server	2	2	0	4	0	24	app-server-678fc869dd-5klc9,app-server-678fc869dd-vtr2x
+kdash-node	role:control-plane	Job	completed-check	1	1	0	-	-	4	completed-check-vxjp9
+kdash-node	role:control-plane	Pod	kdash-secrets-live-consumer	1	1	0	0	0	-	kdash-secrets-live-consumer
+kdash-node	role:control-plane	Pod	z-crash	1	0	26	-	-	4	z-crash
+(unscheduled)	(none)	Pod	z-pending	1	0	0	-	-	4	z-pending

@@ -1,0 +1,41 @@
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:45 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 0s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ POD / CONTAINER RESOURCES   actual usage vs requests and limits, grouped by workload (w = flat list)
+                                       │   ACTUAL (live)    │    ASSIGNED (req / limit)     │ UTILISATION (used vs req
+WORKLOAD / POD / CONTAINER     RDY RST │   CPUm T  MEM Mi T │ CPUreq CPUlim  MEMreq  MEMlim │ c%REQ c%LIM  m%REQ m%LIM
+► Deployment app-server  (2 p~ 2/2   0 │      4 ·       0 · │     50    500      24     192 │   8.0   0.8   0.0   0.0
+  app-server-678fc869dd-5klc9  2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8   0.0   0.0
+      node kdash-node   pool role:control-plane   ip 10.42.0.35   qos Burstable   status Running
+    ├─ app                     Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5   0.0   0.0
+    └─ sidecar                 Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0   0.0   0.0
+  app-server-678fc869dd-vtr2x  2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8   0.0   0.0
+      node kdash-node   pool role:control-plane   ip 10.42.0.34   qos Burstable   status Running
+    ├─ app                     Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5   0.0   0.0
+    └─ sidecar                 Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0   0.0   0.0
+................................................................................
+► Pod kdash-secrets-live-cons~ 1/1   0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+  kdash-secrets-live-consumer  1/1   0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+      node kdash-node   pool role:control-plane   ip 10.42.0.43   qos BestEffort   status Running
+    └─ consumer                Y     0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+................................................................................
+► Job completed-check  (1 pod) 0/1   0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+  completed-check-vxjp9        0/1   0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+      node kdash-node   pool role:control-plane   ip -   qos Burstable   status Succeeded
+    └─ check                   N     0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+................................................................................
+► Pod z-crash  (1 pod)         0/1  26 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+  z-crash                      0/1  26 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+      node kdash-node   pool role:control-plane   ip 10.42.0.36   qos Burstable   status NotReady   last-exit Error
+    └─ crash                   N    26 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+        last-exit Error
+................................................................................
+► Pod z-pending  (1 pod)       0/1   0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+  z-pending                    0/1   0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+      node (unscheduled)   pool (none)   ip -   qos Burstable   status Pending
+    └─ pending                 -     0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+────────────────────────────────────────────────────────────────────────────────
+TOTAL (6 pods, 5 workloads)         26 │      4 ·       - · │     65    650      36     288 │   6.2   0.6     -     -
+ legend cpu millicores, mem MiB.  T: ▲ up  ▼ down  · flat since last poll.  >=90%LIM = throttle / OOMKill risk.  s = sort key, o = order, w = group.

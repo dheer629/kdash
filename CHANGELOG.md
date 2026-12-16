@@ -7,6 +7,29 @@ the detailed per-release notes.
 
 ## [Unreleased]
 
+## [4.40.1] - 2026-12-16
+
+### Changed
+
+- The dashboard search box (`/`) filters rows. As you type, every table in
+  every view keeps only its matching rows, and the filter stays while you switch
+  views and while data refreshes, until Esc clears it. A matching pod keeps its
+  workload line, detail line and containers, and a matching workload keeps all
+  of its pods. Titles, column headers, legends, charts and totals stay, and the
+  DATA SOURCES tables are never filtered. A table with no matching row says so,
+  and the box counts matching and hidden rows. Tab switches to find only
+  (highlight matches and keep every row); Tab again switches to the pod-name
+  filter.
+- The status bar names the HTML menu as `^E menu`.
+
+### Fixed
+
+- Carry the changes made after 4.39.0 into the row filter: the search ignores
+  case for every pattern, `e` opens the Events view and the HTML menu is on
+  Ctrl-E.
+- An incomplete pattern, such as `a[`, hides no rows. The box says the pattern
+  is not valid yet.
+
 ## [4.39.0] - 2026-11-26
 
 ### Changed

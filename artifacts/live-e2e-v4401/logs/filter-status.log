@@ -1,0 +1,25 @@
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:34 IST
+ match .* status=Running   sort cpu ▼ high first
+ pods 3/3 ready rst 0 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 2
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ POD / CONTAINER RESOURCES   actual usage vs requests and limits, grouped by workload (w = flat list)
+                                       │   ACTUAL (live)    │    ASSIGNED (req / limit)     │ UTILISATION (used vs req
+WORKLOAD / POD / CONTAINER     RDY RST │   CPUm T  MEM Mi T │ CPUreq CPUlim  MEMreq  MEMlim │ c%REQ c%LIM  m%REQ m%LIM
+► Deployment app-server  (2 p~ 2/2   0 │      4 ·       0 · │     50    500      24     192 │   8.0   0.8   0.0   0.0
+  app-server-678fc869dd-5klc9  2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8   0.0   0.0
+      node kdash-node   pool role:control-plane   ip 10.42.0.35   qos Burstable   status Running
+    ├─ app                     Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5   0.0   0.0
+    └─ sidecar                 Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0   0.0   0.0
+  app-server-678fc869dd-vtr2x  2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8   0.0   0.0
+      node kdash-node   pool role:control-plane   ip 10.42.0.34   qos Burstable   status Running
+    ├─ app                     Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5   0.0   0.0
+    └─ sidecar                 Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0   0.0   0.0
+................................................................................
+► Pod kdash-secrets-live-cons~ 1/1   0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+  kdash-secrets-live-consumer  1/1   0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+      node kdash-node   pool role:control-plane   ip 10.42.0.43   qos BestEffort   status Running
+    └─ consumer                Y     0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+────────────────────────────────────────────────────────────────────────────────
+TOTAL (3 pods, 2 workloads)          0 │      4 ·       - · │     50    500      24     192 │   8.0   0.8     -     -
+ legend cpu millicores, mem MiB.  T: ▲ up  ▼ down  · flat since last poll.  >=90%LIM = throttle / OOMKill risk.  s = sort key, o = order, w = group.

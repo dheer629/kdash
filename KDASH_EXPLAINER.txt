@@ -1,4 +1,4 @@
-KDASH 4.39.0 - EXPLAINER: THE DASHBOARD AND ITS RECORDED EVIDENCE
+KDASH 4.40.1 - EXPLAINER: THE DASHBOARD AND ITS RECORDED EVIDENCE
 =========================================================================
 
 WHAT THIS FILE IS
@@ -8,11 +8,12 @@ exercise in this repository produced. It explains what every view answers, how t
 read the numbers without over-claiming, where the proof of each statement lives,
 and which limitations must be stated whenever this output is shared. It is
 deliberately plain text: it can be read in the same terminal as the dashboard.
-The source version is 4.39.0. Recorded WSL validation is indexed by
+The source version is 4.40.1. Recorded live validation is indexed by
 artifacts/latest-e2e.txt, with the live screen manifest, results and cluster
-inventory in that run. The 4.39.0 screens are in samples/cli_4390/ and the reports
-are in samples/html4390/. See docs/VALIDATION-4.39.0.md for feature coverage.
-The 4.37.0 and 4.32.0 galleries are indexed in samples/README.md.
+inventory in that run. The 4.40.1 screens are in samples/cli_4401/ and the
+reports are in samples/html4401/. See docs/VALIDATION-4.40.1.md for feature
+coverage. The 4.39.0, 4.37.0 and 4.32.0 galleries are indexed in
+samples/README.md.
 The release-time 4.27.4 captures remain in
 samples/cli_4274/ and samples/html4274/, with their original results in
 artifacts/live-e2e-20261107-083145/results.json. The earlier 4.27.3 samples
@@ -28,16 +29,24 @@ CURRENT SOURCE: INSTALL AND NAVIGATE
   sha256sum -c SHA256SUMS
   bash kdash-bundle.sh
   exec bash -l
-  kdash --version                         # kdash 4.39.0
+  kdash --version                         # kdash 4.40.1
 
 The bundle installs without a build or a cluster connection. Published historical
 releases and the separate release-publishing workflow are described in RELEASES.md;
 committing source alone does not publish a Release; see the versioned download links.
 
 The current CLI has nine resource views: 1 Pods, 2 Node Pools, 3 Workloads, 4 IP,
-5 Memory, 6 Network/Disk IO, 7 Alerts, 8 Services and 9 Storage. E opens Kubernetes
-Events, ! gives evidence-backed hypotheses and --doctor checks connection and
-capabilities. Services and storage show object relationships and coverage gaps;
+5 Memory, 6 Network/Disk IO, 7 Alerts, 8 Services and 9 Storage. E or e opens
+Kubernetes Events, ! gives evidence-backed hypotheses and --doctor checks connection
+and capabilities. x writes the all-tabs HTML report and Ctrl-E opens the HTML menu.
+
+/ opens the search box. As you type, every table in every view keeps only its
+matching rows (any case, extended regular expression) until Esc clears it. A
+matching pod keeps its workload line, detail line and containers; titles, column
+headers, legends, charts and totals stay, and DATA SOURCES tables are never
+filtered. A hidden row is not gone: the box counts matching and hidden rows, and
+a table without a match says so. Tab switches to find only (highlight, every row
+kept), and Tab again to the pod-name filter. Services and storage show object relationships and coverage gaps;
 they do not prove application reachability or measured disk usage without data.
 
 Three further screens answer "what is due" and "what do I do next". C lists
@@ -232,8 +241,8 @@ for both the installed copy and the repository file.
 artifacts/   the run itself: step logs, per-namespace live terminal capture, the
              recorded session, the reports and the audit log, plus run-metadata.json,
              controller-actions.json and RUN_INVENTORY.md
-samples/     the shareable result: the 4.39.0 screens in samples/cli_4390/
-             and reports in samples/html4390/; historical 4.19.2 screens and the
+samples/     the shareable result: the 4.40.1 screens in samples/cli_4401/
+             and reports in samples/html4401/; historical 4.19.2 screens and the
              views of the 4.12.0 run and the 4.13.1 views and inspector
              (samples/cli_413/), the 4.19.2 HTML reports (samples/html419/) and
              the older HTML reports with checksums (samples/html/)
@@ -355,8 +364,8 @@ capacity planning, for a weekly pattern, or for a memory-leak verdict. Say so.
   * The live terminal capture (tmux capture-pane, .ansi and .txt) is the exact
     screen at one moment, including colours and the pinned header/footer. It is
     viewport evidence: a long table continues below the visible 50 rows.
-  * samples/cli_4390/native/ contains native captures of the live xterm window.
-    The companion PNGs in samples/cli_4390/,
+  * samples/cli_4401/native/ contains native captures of the live xterm window.
+    The companion PNGs in samples/cli_4401/,
     samples/cli/ (4.12.0 run) and samples/cli_413/ (4.13.1: services, storage, events,
     explanations, doctor, inspector) replay those captures cell by cell. They are a
     faithful render of the captured screen. The capture manifests record the
@@ -468,7 +477,7 @@ Two practical findings are baked into it:
     its own. Without that, captures come back with a status line and the wrong height.
 12. LIMITATIONS - OF THIS VERSION AND OF THIS RUN
 --------------------------------------------------
-Current behavior (4.39.0, including FMEA and access review, the diagnostic features added in 4.13.0, the
+Current behavior (4.40.1, including FMEA and access review, the diagnostic features added in 4.13.0, the
 certificates and login view of 4.24.1 and the runbook, instant check and OIDC-login
 handling of 4.27.3):
   * the all-namespaces route (-A) is fixed: the flag now follows the resource

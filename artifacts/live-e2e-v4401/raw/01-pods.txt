@@ -1,0 +1,50 @@
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                       read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 17:40:12 IST
+┌─ SCOPE ────────────────────────────────────────┬─ POD HEALTH ────────────────────────────┬─ USAGE vs LIMITS ───────────────┬─ WORKLOADS · EVENTS ───┐
+│ match .*   sort cpu ▼ high first               │ ! pods 4/6 ready   restarts 27          │ cpu      4m ░░░░░░░░   1% lim   │ workloads 5            │
+│ poll 2s  spec 5s/30s   session 17:40:07 up 5s  │ OOM risk 0   OOMKilled 0   no-limit 1   │ mem     0Mi ░░░░░░░░   0% lim   │ events 15m ! 0  ^ 0    │
+└────────────────────────────────────────────────┴─────────────────────────────────────────┴─────────────────────────────────┴────────────────────────┘
+ DATA ● pods fresh 5s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ POD / CONTAINER RESOURCES   actual usage vs requests and limits, grouped by workload (w = flat list)
+► TIMELINE  17:40:07 -> 17:40:12 IST  (all since kdash started, z window, c hides graphs) ───────────────────────────────────────────────────────────
+   CPU used - namespace                                                        MEMORY used - namespace
+      5m┤               ·                ·              ·                        1Mi┤               ·                ·              ·
+        │               ·          ███████████████████████████████████████          │               ·                ·              ·
+        │               ·          ███████████████████████████████████████          │               ·                ·              ·
+      2m┤               ·          ███████████████████████████████████████       1Mi┤               ·                ·              ·
+        │               ·          ███████████████████████████████████████          │               ·                ·              ·
+        │               ·          ███████████████████████████████████████          │               ·                ·              ·
+      0m└┴──────────────┴────────────────┴──────────────┴────────────────┴       0Mi└┴──────────────┴────────────────┴──────────────┴────────────────┴
+         17:40:07                    17:40:09                     17:40:12           17:40:07                    17:40:09                     17:40:12
+  events                                                                      events
+  now 4m  min 4m  avg 4m  max 4m @ 17:40:12                                   now 0Mi  min 0Mi  avg 0Mi  max 0Mi @ 17:40:12
+  request 65m (above)  limit 650m (above)  1% of limit                        request 36Mi (above)  limit 288Mi (above)  0% of limit
+
+► PODS ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                      │   ACTUAL (live)    │    ASSIGNED (req / limit)     │      UTILISATION (used vs req / lim)
+WORKLOAD / POD / CONTAINER                    RDY RST │   CPUm T  MEM Mi T │ CPUreq CPUlim  MEMreq  MEMlim │ c%REQ c%LIM CPU/LIM  m%REQ m%LIM MEM/LIM
+► Deployment app-server  (2 pods)             2/2   0 │      4 ·       0 · │     50    500      24     192 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+  app-server-678fc869dd-5klc9                 2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.35   qos Burstable   status Running
+    ├─ app                                    Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+    └─ sidecar                                Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+  app-server-678fc869dd-vtr2x                 2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.34   qos Burstable   status Running
+    ├─ app                                    Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+    └─ sidecar                                Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+.......................................................................................................................................................
+► Pod kdash-secrets-live-consumer  (1 pod)    1/1   0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+  kdash-secrets-live-consumer                 1/1   0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.43   qos BestEffort   status Running
+    └─ consumer                               Y     0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+.......................................................................................................................................................
+► Job completed-check  (1 pod)                0/1   0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+  completed-check-vxjp9                       0/1   0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+      cpu                   mem                             node kdash-node   pool role:control-plane   ip -   qos Burstable   status Succeeded
+    └─ check                                  N     0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+.......................................................................................................................................................
+► Pod z-crash  (1 pod)                        0/1  27 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+TOTAL (6 pods, 5 workloads)                        27 │      4 ·       - · │     65    650      36     288 │   6.2   0.6 ░░░░░░░░     -     - n/a
+ legend cpu millicores, mem MiB.  T: ▲ up  ▼ down  · flat since last poll.  >=90%LIM = throttle / OOMKill risk.  s = sort key, o = order, w = group.
+ AUDITED session 20261216-174007-14441 - every action is logged; use is your responsibility (kdash --about) | ○ LIVE 17:40:15  next 2s  data 4s old  fetch 0.0s  AUDITED

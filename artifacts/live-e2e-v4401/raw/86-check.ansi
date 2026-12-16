@@ -1,0 +1,50 @@
+[1;7m KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+[0m [38;5;243m 1 PODS [39m [38;5;243m 2 NODE POOLS [39m [38;5;243m 3 WORKLOADS [39m [38;5;243m 4 IP POOL [39m [38;5;243m 5 MEMORY [39m [38;5;243m 6 NET & DISK IO [39m [38;5;243m 7 ALERTS [39m [38;5;243m 8 SVCS [39m [38;5;243m 9 STOR [39m [38;5;243m E EVENTS [39m [38;5;243m ! WHY [39m  [1m2026-12-16 17:49:15[0m[38;5;243m IST[39m
+[38;5;243m┌─ [1m[39mSCOPE[0m[38;5;243m ──────────────────────────────────────────────┬─ [1m[39mPOD HEALTH[0m[38;5;243m ────────────────────────────────┬─ [1m[39mUSAGE vs LIMITS[0m[38;5;243m ───────────────────┬─ [1m[39mWORKLOADS · EVENTS[0m[38;5;243m ────────┐
+│[39m [38;5;243mmatch [39m.*   [1m[38;5;63msort cpu ▼ high first[0m                     [38;5;243m│[39m [1m[38;5;196m! pods 4/6 ready[0m[38;5;243m   restarts [38;5;163m29[39m              [38;5;243m│[39m [38;5;243mcpu [39m     4m [38;5;29m░░░░░░░░[39m [38;5;29m  1%[38;5;243m lim[39m       [38;5;243m│[39m [38;5;243mworkloads [39m5                 [38;5;243m│
+│[39m [38;5;243mpoll 2s  spec 5s/30s   session [39m17:48:37[38;5;243m up [39m38s       [38;5;243m│[39m [38;5;243mOOM risk [38;5;29m0[38;5;243m   OOMKilled [38;5;29m0[38;5;243m   no-limit [38;5;163m1[39m       [38;5;243m│[39m [38;5;243mmem [39m    0Mi [38;5;29m░░░░░░░░[39m [38;5;29m  0%[38;5;243m lim[39m       [38;5;243m│[39m [38;5;243mevents 15m [1m[38;5;196m! 1[0m  [38;5;163m^ 1[39m         [38;5;243m│
+└──────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴─────────────────────────────┘
+[1m[38;5;231m[48;5;24m DATA [0m[38;5;29m●[39m pods [1m[38;5;29mfresh[0m [38;5;243m6s old[39m  metrics [1m[38;5;29mavailable[0m [38;5;243m│[39m [1m[38;5;63mC[0m certs (2 critical) [38;5;243m│[39m [1m[38;5;63m/[0m search [38;5;243m│[39m [1m[38;5;63mK[0m check [38;5;243m│[39m [1m[38;5;63mi[0m inspect [38;5;243m│[39m [1m[38;5;63m8[0m services  [1m[38;5;63m9[0m storage  [1m[38;5;63mE[0m events  [1m[38;5;63m![0m explain [38;5;243m│[39m [1m[38;5;63m:[0m commands
+[1m[38;5;231m[48;5;24m CHECK NOW [0m  [38;5;243meverything kdash can see that is wrong right now - most severe first, with the commands to check and fix it[39m
+
+ [1m[38;5;231m[48;5;160m 6 CRITICAL [0m [1m[38;5;231m[48;5;127m 3 WARNING [0m  [38;5;243mchecked 5s ago - r re-checks now[39m
+
+[1mAREAS[0m  [38;5;243m8 areas[39m
+[38;5;243m┌──────────────┬────────────┬──────────┬───────────────────────────────────────────────────────────────┐[39m
+[38;5;243m│[1m[38;5;231m[48;5;24m AREA         │ STATUS     │ FINDINGS │ DETAIL                                                        [0m[38;5;243m│[39m
+[38;5;243m├──────────────┼────────────┼──────────┼───────────────────────────────────────────────────────────────┤[39m
+[38;5;243m│[39m api          [38;5;243m│[39m [38;5;29m● OK      [39m [38;5;243m│[39m        0 [38;5;243m│[39m pods read 5s ago                                              [38;5;243m│[39m
+[38;5;243m│[39m nodes        [38;5;243m│[39m [38;5;29m● OK      [39m [38;5;243m│[39m        0 [38;5;243m│[39m 1 of 1 Ready                                                  [38;5;243m│[39m
+[38;5;243m│[39m pods         [38;5;243m│[39m [38;5;163m● WARNING [39m [38;5;243m│[39m        1 [38;5;243m│[39m 6 pods in the dashboard scope                                 [38;5;243m│[39m
+[38;5;243m│[39m services     [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m        1 [38;5;243m│[39m services ok, endpoints ok, ingresses ok                       [38;5;243m│[39m
+[38;5;243m│[39m storage      [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m        2 [38;5;243m│[39m claims ok, volumes ok                                         [38;5;243m│[39m
+[38;5;243m│[39m certificates [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m        2 [38;5;243m│[39m full check 28s ago                                            [38;5;243m│[39m
+[38;5;243m│[39m secrets      [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m        2 [38;5;243m│[39m 2 certificates in 3 Secrets - Y shows who uses them and where [38;5;243m│[39m
+[38;5;243m│[39m etcd         [38;5;243m│[39m [38;5;163m● WARNING [39m [38;5;243m│[39m        1 [38;5;243m│[39m 0 snapshots, 0 usable                                         [38;5;243m│[39m
+[38;5;243m└──────────────┴────────────┴──────────┴───────────────────────────────────────────────────────────────┘[39m
+
+[1mFINDINGS[0m  [38;5;243m9 findings   critical first - Enter runs the read commands of one now (CHANGE commands are never run)[39m
+[38;5;243m┌───┬────────────┬──────────────┬─────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│[1m[38;5;231m[48;5;24m # │ SEVERITY   │ AREA         │ OBJECT                              │ FINDING                                                                                          [0m[38;5;243m│
+├───┼────────────┼──────────────┼─────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────┤
+│[39m 1 [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m services     [38;5;243m│[39m missing-backend                     [38;5;243m│[39m selector app=does-not-exist matches no pod in this scope                                         [38;5;243m│
+│[39m 2 [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m storage      [38;5;243m│[39m z-unbound                           [38;5;243m│[39m claim is Pending - not bound to a volume                                                         [38;5;243m│
+│[39m 3 [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m certificates [38;5;243m│[39m kdash-secrets-live-mismatch tls.crt [38;5;243m│[39m CA kdash-secrets-live-match.example.invalid expires in 47 h (2026-12-18 11:47 UTC)               [38;5;243m│
+│[39m 4 [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m certificates [38;5;243m│[39m kdash-secrets-live-valid tls.crt    [38;5;243m│[39m CA kdash-secrets-live-match.example.invalid expires in 47 h (2026-12-18 11:47 UTC)               [38;5;243m│
+│[39m 5 [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m secrets      [38;5;243m│[39m kdash-secrets-live-mismatch         [38;5;243m│[39m CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed by     [38;5;243m│
+│[39m   [38;5;243m│[39m [1m[38;5;196m          [0m [38;5;243m│[39m              [38;5;243m│[39m                                     [38;5;243m│[39m hand                                                                                             [38;5;243m│
+│[39m 6 [38;5;243m│[39m [1m[38;5;196m● CRITICAL[0m [38;5;243m│[39m secrets      [38;5;243m│[39m kdash-secrets-live-valid            [38;5;243m│[39m CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed by     [38;5;243m│
+│[39m   [38;5;243m│[39m [1m[38;5;196m          [0m [38;5;243m│[39m              [38;5;243m│[39m                                     [38;5;243m│[39m hand                                                                                             [38;5;243m│
+│[39m 7 [38;5;243m│[39m [38;5;163m● WARNING [39m [38;5;243m│[39m pods         [38;5;243m│[39m z-pending                           [38;5;243m│[39m Pending                                                                                          [38;5;243m│
+│[39m 8 [38;5;243m│[39m [38;5;163m● WARNING [39m [38;5;243m│[39m etcd         [38;5;243m│[39m snapshots                           [38;5;243m│[39m no etcd snapshots exist                                                                          [38;5;243m│
+│[39m 9 [38;5;243m│[39m [38;5;163m● WARNING [39m [38;5;243m│[39m storage      [38;5;243m│[39m z-unbound                           [38;5;243m│[39m storage class kdash-e2e-intentionally-missing does not exist                                     [38;5;243m│
+└───┴────────────┴──────────────┴─────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+[1m[39mNEXT COMMANDS[0m  [38;5;243mread = only reads, CHANGE = modifies the cluster or a node (printed only)  -  Enter runs the read commands of a finding now[39m
+
+  [1m#1[0m  CRITICAL  [1mmissing-backend[0m  [38;5;243mselector app=does-not-exist matches no pod in this scope[39m
+      [38;5;29mread  [39m kubectl --context kdash-local -n kdash-e2e get service missing-backend -o jsonpath='{.spec.selector}{"\n"}'  [38;5;243m# what the Service selects[39m
+      [38;5;29mread  [39m kubectl --context kdash-local -n kdash-e2e get pods --show-labels  [38;5;243m# labels the pods really have[39m
+      [1m[38;5;163mCHANGE[0m kubectl --context kdash-local -n kdash-e2e edit service missing-backend  [38;5;243m# make spec.selector match the pod labels (or fix the labels on the workload)[39m
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l[38;5;243m›
+[1m[38;5;231m[48;5;160m ALERT 17:49:11 STATUS z-crash  - 5 MEMORY / x report | ● LIVE 17:49:16  next 2s  data 2s old  spec 6/30s  fetch 0.0s  poll 2s  AUDITED | check | rows 1-41/79 | ? help [0m

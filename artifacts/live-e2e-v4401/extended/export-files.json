@@ -1,0 +1,296 @@
+[
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_current_20261216-180442.log",
+    "mode": "0o600",
+    "sha256": "02809eb99eddaae440cb86202ea46f30529f71771623bffa875cbee249015a3f",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_current_20261216-180452.log",
+    "mode": "0o600",
+    "sha256": "fcc43ade6c5eca9a35e9b8db8fc4f90efaaaf7025e4c8728fb990c4d43ccc2d0",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_current_20261216-180456.log",
+    "mode": "0o600",
+    "sha256": "cbc2426a87ef0eadd9f8d2fd940c2fc1e48d522e0d90ea29f4b0260d593920bd",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_current_20261216-180930.log",
+    "mode": "0o600",
+    "sha256": "8ab81c456598e25d7abbd13d701e8fb91b1b65f859f6c8c3e63a3f1d594b0470",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_describe_20261216-180503.log",
+    "mode": "0o600",
+    "sha256": "56bf585f3e09f38c18ef6d956ad665181cfcaade56cc3cf918d6068614188137",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_events_20261216-180509.log",
+    "mode": "0o600",
+    "sha256": "7660c472ac5fc360459aa4ac427e42607780f7cff8dca60f314727d61f4e2bbf",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_explain_20261216-180514.log",
+    "mode": "0o600",
+    "sha256": "5d782f75ba973fc04d07db0e929cde195de983932443d3ee3e331ec70c5b3f45",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_found_20261216-180542.log",
+    "mode": "0o600",
+    "sha256": "c9d5e9292553cb3ff334488bb57abc045739cf2f5d7d38574a9078e2f6c8212b",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_found_20261216-180551.log",
+    "mode": "0o600",
+    "sha256": "f0e1273534b3fda7fcda8bc257ee3ee9505d2781f2873a17d6da0f5fdaefe761",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_found_20261216-180604.log",
+    "mode": "0o600",
+    "sha256": "37b6728e28cab06a4e36eff364000481f3d70c5e4b57db4387d8251ff4b2b1fb",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_app-server-678fc869dd-5klc9_summary_20261216-180423.log",
+    "mode": "0o600",
+    "sha256": "e84ba34f6a4e0ece864cd6c860a9bd278298d7be2d4a6b1d26411294edf595a2",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_containers_app-server-678fc869dd-5klc9_20261216-180431.log",
+    "mode": "0o600",
+    "sha256": "d6b836e4df1271291fd0093a104b4bdba07a4d4984714bafdaf000c4bf34281b",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_files_app-server-678fc869dd-5klc9_20261216-180821.log",
+    "mode": "0o600",
+    "sha256": "af7b24861af4c64131bfe6fd6261fe8f3b99199ff4bd84800d4f320348b721fc",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_files_local_20261216-180809.log",
+    "mode": "0o600",
+    "sha256": "d8919c597dedd450afa415ace6dc8713b41a0751c8b00fa0f4d5230536e13ab8",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_namespace-list_kdash-local_20261216-180404.log",
+    "mode": "0o600",
+    "sha256": "3c707f86d96c151abd76348ed0876c28373dcf248436a3b2f3a15f9ba47ce2d9",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_pod-list_kdash-e2e_20261216-180408.log",
+    "mode": "0o600",
+    "sha256": "451a94054c51a77ae45b122e28b164d195e6c43337d22a2acd76247e0c83fa3e",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180108-7474.log",
+    "mode": "0o600",
+    "sha256": "34dc68cf01046993013769f187ae72337532085c57b65a98dd532d002bbb308c",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180151-13326.log",
+    "mode": "0o600",
+    "sha256": "e0344848e4897c0d824ee92dda2ebec590e911a88f8bbfe3412b2fd3efa3d8e2",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180216-16684.log",
+    "mode": "0o600",
+    "sha256": "161eb1a81cb89920d89652fe905806c059aae9bce2f7841e733a5bfc3e5ddd35",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180412-13485.log",
+    "mode": "0o600",
+    "sha256": "c1402ffbe52b8eabfaa292d6b1b4234672f3c262864ed747491fa0849296292a",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180518-24606.log",
+    "mode": "0o600",
+    "sha256": "fcb345ed03c142ea6851dba668f3244aff2d68c35eb70922a012960cb8d5092a",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180608-1571.log",
+    "mode": "0o600",
+    "sha256": "2f1ba6bbca3a7c3cf3600c8e9cb786ef41fe9d2a6233ff5ffdae029b8c2216a2",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180713-17426.log",
+    "mode": "0o600",
+    "sha256": "4b73e99b91c9fdc805b50db4d92ca02f41bc0455fde2c05975c88f761841d2e7",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180758-28444.log",
+    "mode": "0o600",
+    "sha256": "2db035afdbabd957f9d1a76ae9e00f53e2c18c5f36fe3986fb24140da394df3d",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_session_20261216-180848-4493.log",
+    "mode": "0o600",
+    "sha256": "8a2387905dbffd4cf031bfb2cb1e8d16305eee01916d9e4c9e0af7c62ed428a1",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-access_kdash-e2e_20261216-180353.log",
+    "mode": "0o600",
+    "sha256": "729843acc70c4c99723e3fa45d14c1af5e90e217e45a7f90297a1395d45a593a",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-alerts_kdash-e2e_20261216-180256.log",
+    "mode": "0o600",
+    "sha256": "f8ac85024403c2aee14ca326ff03abb743dfc24e58b929df3cdf88df6ce42285",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-certs_kdash-e2e_20261216-180323.log",
+    "mode": "0o600",
+    "sha256": "77e59c007e94357f4aa45383fbc009b6183e226bbd6f1078a77760c8148e00a4",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-certs_kdash-e2e_20261216-180730.log",
+    "mode": "0o600",
+    "sha256": "4dacd64990c38e46642452a2af95330338064ab6db00b5b27daa87dbbbf1c3d0",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-check_kdash-e2e_20261216-180334.log",
+    "mode": "0o600",
+    "sha256": "5f975ea09ac1e5920780e619a6cd56dd551c0ba51e8c8f8899e012f340154c53",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-events_kdash-e2e_20261216-180312.log",
+    "mode": "0o600",
+    "sha256": "32660f6dae57571f65e95b4d56705f41dbdee4d6a838b616033f97485b47ac7f",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-explain_kdash-e2e_20261216-180318.log",
+    "mode": "0o600",
+    "sha256": "99fee1013e01614f932878784aa54313ded517cf913e62dcc39c404172dacefa",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-fmea_kdash-e2e_20261216-180340.log",
+    "mode": "0o600",
+    "sha256": "c8bce7b925c2b07ca791fcdf4986176780cd7c92a7915ae5b7deaa0ae8779d6c",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-io_kdash-e2e_20261216-180250.log",
+    "mode": "0o600",
+    "sha256": "628f4dbd50d63e616504d123e0d0a86258fb37ee8cc362bb232b5eabd490c971",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-ip_kdash-e2e_20261216-180239.log",
+    "mode": "0o600",
+    "sha256": "83133858a9b6ceee42603745aef7b1be4becf7f1f3272ae8e9af4a5b01a95c77",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-mem_kdash-e2e_20261216-180245.log",
+    "mode": "0o600",
+    "sha256": "aed6eea31a1296086292832ea31c582a45cd523b7b9e3ccc381626f4b6d00141",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-nodes_kdash-e2e_20261216-180228.log",
+    "mode": "0o600",
+    "sha256": "8e83500a4741529399936e2a6ba9920ef4b7c687805ef836ae927f8884b6a831",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-pods_kdash-e2e_20261216-180142.log",
+    "mode": "0o600",
+    "sha256": "c7e279d090657304604b4841af3b7f461209d9ef900e69611f487d1c4461acce",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-pods_kdash-e2e_20261216-180200.log",
+    "mode": "0o600",
+    "sha256": "5b4dcb1c4cf08150fef5ac789a50354642759da2cc18454a34dddc5e0d01a635",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-pods_kdash-e2e_20261216-180213.log",
+    "mode": "0o600",
+    "sha256": "87ce4747eed007585972284fc35fa975d71d0833d2386218891576a589c69623",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-pods_kdash-e2e_20261216-180223.log",
+    "mode": "0o600",
+    "sha256": "2f151f021149f8250b1814603402ddb4499dddb41332505b3b680446ca662f7d",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-runbook_kdash-e2e_20261216-180329.log",
+    "mode": "0o600",
+    "sha256": "e4892c775c6b329d4715b2be08c41e1254204285d7538eec680cc76342bf40c3",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-secrets_kdash-e2e_20261216-180346.log",
+    "mode": "0o600",
+    "sha256": "f90aa8392311960588f66d680f35cc1914bb5163b528d48ae5042dd65eca5cda",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-services_kdash-e2e_20261216-180301.log",
+    "mode": "0o600",
+    "sha256": "4a4d9243e57a43f4144c2567fa59c931a185331928f6b8724294938637120c78",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-storage_kdash-e2e_20261216-180307.log",
+    "mode": "0o600",
+    "sha256": "ddcdfd1ae596d7a53946022755acc908fd50cdfdd7c6e55d6ac0f8b00529c245",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-workloads_kdash-e2e_20261216-180121.log",
+    "mode": "0o600",
+    "sha256": "5cd6b354c77ea9d00925f3522597dcaf69272c3ff62e5466573df5a8e25538d1",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_view-workloads_kdash-e2e_20261216-180234.log",
+    "mode": "0o600",
+    "sha256": "be4a36feb01a8103c2aaa125fe540140f3a55c50ce5c1fb8148051776fde607e",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/kdash_z-crash_previous_20261216-180627.log",
+    "mode": "0o600",
+    "sha256": "d5431c0cb583e16db53f4e9df8995e4c58db26d3855dc0d1d13c8a384b8b2ad9",
+    "symlink": false
+  },
+  {
+    "file": "reports/exports/latest.log",
+    "mode": "0o600",
+    "sha256": "8ab81c456598e25d7abbd13d701e8fb91b1b65f859f6c8c3e63a3f1d594b0470",
+    "symlink": true
+  }
+]

@@ -1,0 +1,50 @@
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 17:49:33 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 29              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 23s/30s   session 17:48:37 up 56s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 1  ^ 1        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 23s old  metrics available │ C certs (2 critical)  M fmea (4 high, 98% visible) │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! ›
+ FMEA   failure modes of every object you can read, ranked by Action Priority (AIAG-VDA) - S severity, O occurrence, D detection
+
+  4 HIGH   6 MEDIUM   41 LOW   49 of 50 modes visible to system:admin  scored 6s ago - r re-scores, : access shows your rights
+
+WORKSHEET  51 rows   * = O estimated (under 7 days of saved runs) - s sorts AP / RPN / S, t filters the kind
+┌────┬────────┬────┬────┬────┬─────┬────────┬───────────────────────────────────────────┬──────────────────────────────────────────┬─────────────────────────────────────┐
+│ #  │ AP     │  S │  O │  D │ RPN │ ID     │ OBJECT                                    │ FAILURE MODE                             │ NOW                                 │
+├────┼────────┼────┼────┼────┼─────┼────────┼───────────────────────────────────────────┼──────────────────────────────────────────┼─────────────────────────────────────┤
+│ 1  │ HIGH   │ 10 │  4 │  3 │ 120 │ CP-03  │ etcd snapshots                            │ No recent backup                         │ no etcd snapshots exist             │
+│ 2  │ HIGH   │  8 │ 10 │  4 │ 320 │ PVC-01 │ kdash-e2e/z-unbound                       │ Pending                                  │ claim is Pending - not bound to a   │
+│    │        │    │    │    │     │        │                                           │                                          │ volume                              │
+│ 3  │ HIGH   │  8 │ 10 │  4 │ 320 │ SVC-01 │ kdash-e2e/missing-backend                 │ No endpoints                             │ selector app=does-not-exist         │
+│    │        │    │    │    │     │        │                                           │                                          │ matches no pod in this scope        │
+│ 4  │ HIGH   │  7 │ 10 │  4 │ 280 │ POD-03 │ kdash-e2e/z-pending                       │ Pending, unschedulable                   │ Pending                             │
+│ 5  │ MEDIUM │ 10 │ 2* │  5 │ 100 │ CP-02  │ cluster                                   │ Quorum lost or unhealthy                 │ ok                                  │
+│ 6  │ MEDIUM │  8 │ 2* │ 10 │ 160 │ PVC-02 │ -                                         │ Volume full                              │ not visible on this cluster:        │
+│    │        │    │    │    │     │        │                                           │                                          │ kubelet volume stats (Prometheus),  │
+│    │        │    │    │    │     │        │                                           │                                          │ used vs capacity                    │
+│ 7  │ MEDIUM │  7 │ 2* │  5 │  70 │ PVC-03 │ -                                         │ Attach or mount failure                  │ all 2 pvcs ok                       │
+│ 8  │ MEDIUM │  7 │  4 │  2 │  56 │ WRK-07 │ kdash-e2e/deployment/app-server           │ All replicas on one node                 │ 2 of 2 replicas on kdash-node       │
+│ 9  │ MEDIUM │  6 │ 10 │  2 │ 120 │ CFG-02 │ kdash-e2e/kdash-secrets-live-mismatch     │ Certificate inside it expiring or broken │ CA kdash-secrets-live-              │
+│    │        │    │    │    │     │        │                                           │                                          │ match.example.invalid expires in    │
+│    │        │    │    │    │     │        │                                           │                                          │ 47 h (2026-12-18 11:47 UTC)         │
+│ 10 │ MEDIUM │  6 │ 10 │  2 │ 120 │ CFG-02 │ kdash-e2e/kdash-secrets-live-valid        │ Certificate inside it expiring or broken │ CA kdash-secrets-live-              │
+│    │        │    │    │    │     │        │                                           │                                          │ match.example.invalid expires in    │
+│    │        │    │    │    │     │        │                                           │                                          │ 47 h (2026-12-18 11:47 UTC)         │
+│ 11 │ LOW    │ 10 │ 2* │  3 │  60 │ CP-01  │ cluster                                   │ Unreachable or slow                      │ ok                                  │
+│ 12 │ LOW    │ 10 │ 2* │  2 │  40 │ CRT-01 │ cluster                                   │ API or kubelet cert expiring             │ ok                                  │
+│ 13 │ LOW    │  9 │ 2* │  4 │  72 │ ADM-01 │ -                                         │ Webhook down with failurePolicy Fail     │ no webhooks in scope                │
+│ 14 │ LOW    │  9 │ 2* │  4 │  72 │ DNS-01 │ -                                         │ DNS failing                              │ all 1 dns ok                        │
+│ 15 │ LOW    │  9 │ 2* │  4 │  72 │ WRK-01 │ -                                         │ All replicas unavailable                 │ all 1 deployments ok                │
+│ 16 │ LOW    │  8 │ 2* │  4 │  64 │ NOD-01 │ -                                         │ NotReady                                 │ all 1 nodes ok                      │
+│ 17 │ LOW    │  8 │ 2* │  4 │  64 │ WRK-04 │ -                                         │ Ordinal stuck, later pods never start    │ no statefulsets in scope            │
+│ 18 │ LOW    │  8 │ 2* │  3 │  48 │ ACC-02 │ cluster                                   │ Provider unreachable or token expired    │ ok                                  │
+│ 19 │ LOW    │  7 │ 3* │  4 │  84 │ POD-01 │ -                                         │ CrashLoopBackOff                         │ all 6 pods ok                       │
+│ 20 │ LOW    │  7 │ 2* │  4 │  56 │ CFG-01 │ -                                         │ Referenced object missing                │ all 6 pods ok                       │
+│ 21 │ LOW    │  7 │ 2* │  4 │  56 │ JOB-02 │ -                                         │ Not running on schedule                  │ no cronjobs in scope                │
+│ 22 │ LOW    │  7 │ 2* │  4 │  56 │ NOD-02 │ -                                         │ Memory, disk or PID pressure             │ all 1 nodes ok                      │
+│ 23 │ LOW    │  7 │ 2* │  4 │  56 │ SVC-03 │ -                                         │ External IP pending                      │ all 3 services ok                   │
+│ 24 │ LOW    │  7 │ 2* │  3 │  42 │ ING-01 │ -                                         │ Backend Service missing                  │ all 1 ingresses ok                  │
+│ 25 │ LOW    │  7 │ 2* │  3 │  42 │ QTA-01 │ -                                         │ Quota nearly used up                     │ no quotas in scope                  │
+M fmea | / search | > export | : access | Enter run checks | t kind | s sort AP/RPN/S | r re-score | K check | C certs | R runbooks | j/k scroll | h/l pan | q quit
+ ALERT 17:49:11 STATUS z-crash  - 5 MEMORY / x report | ○ LIVE 17:49:33  next 1s  data 5s old  spec 23/30s  fetch 0.0s  poll 2s  AUDITED | fmea | rows 1-41/110 | ? help

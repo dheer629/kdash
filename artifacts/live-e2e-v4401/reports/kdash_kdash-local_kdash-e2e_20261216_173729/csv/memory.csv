@@ -1,0 +1,7 @@
+POD,NODE,POOL,KIND,WORKLOAD,MEM_USED_Mi,MEM_REQ_Mi,MEM_LIM_Mi,PCT_OF_REQ,PCT_OF_LIM,RESTARTS,LAST_TERMINATION,RISK
+app-server-678fc869dd-5klc9,kdash-node,role:control-plane,Deployment,app-server,0,12,96,0.0,0.0,0,,
+app-server-678fc869dd-vtr2x,kdash-node,role:control-plane,Deployment,app-server,0,12,96,0.0,0.0,0,,
+kdash-secrets-live-consumer,kdash-node,role:control-plane,Pod,kdash-secrets-live-consumer,0,,,,,0,,NO_LIMIT
+completed-check-vxjp9,kdash-node,role:control-plane,Job,completed-check,,4,32,,,0,,
+z-crash,kdash-node,role:control-plane,Pod,z-crash,,4,32,,,26,Error,
+z-pending,(unscheduled),(none),Pod,z-pending,,4,32,,,0,,

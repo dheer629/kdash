@@ -1,0 +1,29 @@
+KDASH 4.40.1 DOCTOR  -  read-only capability checks - no cluster changes are made
+
+CONNECTION
+┌──────────────┬─────────────────────────────────────────────────────────────────┐
+│ SETTING      │ VALUE                                                           │
+├──────────────┼─────────────────────────────────────────────────────────────────┤
+│ context      │ kdash-local                                                     │
+│ namespace    │ kdash-e2e                                                       │
+│ kubeconfig   │ /home/kdtest/.kube/config                                       │
+│ API endpoint │ https://127.0.0.1:6443                                          │
+│ audit log    │ /home/kdtest/kd/artifacts/live-e2e-v4401/audit/audit_202612.log │
+└──────────────┴─────────────────────────────────────────────────────────────────┘
+
+CHECKS  9 checks   all required checks passed
+┌─────────────────────────────────┬────────┬──────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────┐
+│ CHECK                           │ RESULT │ DETAIL                                                                       │ NEXT STEP                                                   │
+├─────────────────────────────────┼────────┼──────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────┤
+│ pods                            │ ● PASS │ readable (an empty namespace is valid)                                       │ -                                                           │
+│ nodes                           │ ● PASS │ readable                                                                     │ -                                                           │
+│ services                        │ ● PASS │ readable                                                                     │ -                                                           │
+│ endpointslices.discovery.k8s.io │ ● PASS │ readable                                                                     │ -                                                           │
+│ persistentvolumeclaims          │ ● PASS │ readable                                                                     │ -                                                           │
+│ events                          │ ● PASS │ readable                                                                     │ -                                                           │
+│ metrics                         │ ● PASS │ pod CPU / memory readable                                                    │ -                                                           │
+│ certificates                    │ ● PASS │ nothing expires within 30 days (API endpoint, kubeconfig, login, CA bundles) │ kdash --certs also probes nodes, kubelets and ingress hosts │
+│ local reports                   │ ● PASS │ writable: /home/kdtest/kd/artifacts/live-e2e-v4401/reports                   │ -                                                           │
+└─────────────────────────────────┴────────┴──────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────┘
+
+  Read-only checks complete; no cluster changes made.

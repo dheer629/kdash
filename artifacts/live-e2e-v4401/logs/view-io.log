@@ -1,0 +1,35 @@
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:35:33 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 25 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 18s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ NETWORK & DISK IO   ingress (in = received) and egress (out = sent), disk read / write and IOPS, per worker node and pod
+ source kubelet cAdvisor of the worker nodes (API node proxy)   sampled every 15s, last 0s ago, rates between the last two samples
+ namespace  in 379B/s  out 459B/s   disk read -/s  write -/s   IOPS read -  write -   ░
+────────────────────────────────────────────────────────────────────────────────
+► TIMELINE  17:35:32 -> 17:35:33 IST  (all since kdash started, host clock, z cycles)
+   NETWORK in (ingress) - namespace                                             
+         one sample so far - the chart starts with the 2nd (run kdash live)     
+   NETWORK out (egress) - namespace                                             
+         one sample so far - the chart starts with the 2nd (run kdash live)     
+
+   DISK read - namespace                                                        
+         no data in this time window                                            
+   DISK write - namespace                                                       
+         no data in this time window                                            
+
+► WORKER NODES   whole node (all namespaces) and this namespace on it, bytes per second
+  NODE                     POOL           PODS │  node in node out  disk rd  disk wr r-IOPS w-IOPS │    ns in   ns out    ns% │ ns share of node traffic
+  kdash-node               role:control-~    5 │     555B     244B        -        -    118     63 │     379B     459B  104.9 │ ████████████████████████
+  (unscheduled)            (none)            1 │        -        -        -        -      -      - │        -        -      - │ n/a                     
+
+► PODS   bytes per second   (sort cpu ▼ high first - s cycles: cpu = network, mem = disk, cpupct = in, mempct = out, restarts = IOPS)
+  POD                      NODE                             in      out  disk rd  disk wr r-IOPS w-IOPS │ share of namespace traffic
+  app-server-678fc869dd-5~ kdash-node                     193B     240B        -        -      -      - │ ████████████░░░░░░░░░░░░
+  app-server-678fc869dd-v~ kdash-node                     177B     219B        -        -      -      - │ ███████████░░░░░░░░░░░░░
+  kdash-secrets-live-cons~ kdash-node                       6B       0B        -        -      -      - │ █░░░░░░░░░░░░░░░░░░░░░░░
+  z-crash                  kdash-node                       3B       0B        -        -      -      - │ █░░░░░░░░░░░░░░░░░░░░░░░
+  completed-check-vxjp9    kdash-node                        -        -        -        -      -      - │ ░░░░░░░░░░░░░░░░░░░░░░░░
+  z-pending                (unscheduled)                     -        -        -        -      -      - │ ░░░░░░░░░░░░░░░░░░░░░░░░
+────────────────────────────────────────────────────────────────────────────────
+ legend in = received (ingress), out = sent (egress), per second.  disk = container filesystem reads / writes.  IOPS = operations per second.  ns% = this namespace share of the node.

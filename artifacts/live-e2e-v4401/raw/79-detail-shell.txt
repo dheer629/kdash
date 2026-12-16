@@ -1,0 +1,50 @@
+ KDASH   connecting   app-server-678fc869dd-5klc9  container app  context kdash-local ...
+ KDASH | SHELL | context kdash-local | namespace kdash-e2e | audited    exit: back   exit 198: related pods   exit 197: leave kdash
+ POD        app-server-678fc869dd-5klc9 | Running   ready 2/2   restarts 0   QoS Burstable
+ CONTAINER  app  busybox:1.36 | state Running, ready, restarts 0
+ NODE       kdash-node   10.42.0.35 | cpu 2m / 250m   mem 0Mi / 96Mi (0%)   user root
+
+
+
+BusyBox v1.36.1 (Ubuntu 1:1.36.1-6ubuntu3.1) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+root@app$
+root@app$ printf 'KDASH_DETAIL_MODE_OK\n'; id
+KDASH_DETAIL_MODE_OK
+uid=0(root) gid=0(root) groups=0(root)
+root@app$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

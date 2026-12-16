@@ -1,0 +1,50 @@
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 17:43:50 IST
+┌─ SCOPE ────────────────────────────────────────────────┬─ POD HEALTH ───────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort mem ▲ low first                        │ ! pods 4/6 ready   restarts 27             │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 3s  spec 10s/30s   session 17:40:07 up 3m43s      │ OOM risk 0   OOMKilled 0   no-limit 1      │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└────────────────────────────────────────────────────────┴────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 10s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ KUBERNETES EVENTS   API events, newest first - local session changes are recorded separately
+
+DATA SOURCES   context kdash-local
+┌────────┬───────┬─────────┬───────────┬────────────────┐
+│ SOURCE │ STATE │    READ │ SCOPE     │ DETAIL         │
+├────────┼───────┼─────────┼───────────┼────────────────┤
+│ events │ ● ok  │ 25s ago │ kdash-e2e │ read succeeded │
+└────────┴───────┴─────────┴───────────┴────────────────┘
+
+EVENTS  52 events   12 warning, 40 normal
+┌───────────┬───────────┬────────────────────┬──────────────────────────────────┬───────┬────────────┬───────────────────────────────────────────────────────────────────┐
+│ LAST SEEN │ TYPE      │ REASON             │ OBJECT                           │ COUNT │ FIRST SEEN │ MESSAGE                                                           │
+├───────────┼───────────┼────────────────────┼──────────────────────────────────┼───────┼────────────┼───────────────────────────────────────────────────────────────────┤
+│ 1m        │ ● Warning │ BackOff            │ Pod/z-crash                      │    11 │ 11m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+│ 1m        │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │    42 │ 11m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing"     │
+│           │           │                    │                                  │       │            │ not found                                                         │
+│ 5m        │ ● Normal  │ Created            │ Pod/z-crash                      │     6 │ 11m ago    │ Container created                                                 │
+│ 5m        │ ● Normal  │ Pulled             │ Pod/z-crash                      │     6 │ 11m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 5m        │ ● Normal  │ Started            │ Pod/z-crash                      │     6 │ 11m ago    │ Container started                                                 │
+│ 6m        │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     2 │ 11m ago    │ 0/1 nodes are available: pod has unbound immediate                │
+│           │           │                    │                                  │       │            │ PersistentVolumeClaims. not found                                 │
+│ 13m       │ ● Warning │ BackOff            │ Pod/z-crash                      │    27 │ 39m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+│ 13m       │ ● Normal  │ Created            │ Pod/z-crash                      │    10 │ 39m ago    │ Container created                                                 │
+│ 13m       │ ● Normal  │ Pulled             │ Pod/z-crash                      │    10 │ 39m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 13m       │ ● Normal  │ Started            │ Pod/z-crash                      │    10 │ 39m ago    │ Container started                                                 │
+│ 14m       │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │   102 │ 39m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing"     │
+│           │           │                    │                                  │       │            │ not found                                                         │
+│ 29m       │ ● Normal  │ Created            │ Pod/kdash-secrets-live-consumer  │     1 │ 29m ago    │ Container created                                                 │
+│ 29m       │ ● Normal  │ Pulled             │ Pod/kdash-secrets-live-consumer  │     1 │ 29m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 29m       │ ● Normal  │ Started            │ Pod/kdash-secrets-live-consumer  │     1 │ 29m ago    │ Container started                                                 │
+│ 29m       │ ● Normal  │ Scheduled          │ Pod/kdash-secrets-live-consumer  │     1 │ 29m ago    │ Successfully assigned kdash-e2e/kdash-secrets-live-consumer to    │
+│           │           │                    │                                  │       │            │ kdash-node                                                        │
+│ 34m       │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     2 │ 39m ago    │ 0/1 nodes are available: pod has unbound immediate                │
+│           │           │                    │                                  │       │            │ PersistentVolumeClaims. not found                                 │
+│ 40m       │ ● Warning │ BackOff            │ Pod/z-crash                      │    18 │ 58m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ ○ LIVE 17:43:53  next 2s  data 3s old  spec 13/30s  fetch 0.0s  poll 3s  AUDITED | events | rows 1-41/92 | ? help  1-9 view  n ns  s sort(mem rev)  / search  > export

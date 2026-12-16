@@ -1,0 +1,148 @@
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view STORAGE (9) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:07 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:04 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 15s/30s   session 18:02:16 up 48s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 15s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ PERSISTENT STORAGE   claims, volumes and classes - capacity is allocation; usage only from kubelet volume samples
+
+DATA SOURCES
+┌────────────────┬───────────┬────────┬─────────────────────────────────────────────────────────────────────────┐
+│ SOURCE         │ STATE     │   READ │ DETAIL                                                                  │
+├────────────────┼───────────┼────────┼─────────────────────────────────────────────────────────────────────────┤
+│ pvcs           │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ pods           │ ● ok      │ 5s ago │ read succeeded                                                          │
+│ pvs            │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ storageclasses │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ volume-metrics │ ● unknown │ 4s ago │ no configured or existing Prometheus source; measured PVC usage unknown │
+└────────────────┴───────────┴────────┴─────────────────────────────────────────────────────────────────────────┘
+
+PERSISTENT VOLUME CLAIMS  2 claims   USED / USE% need kubelet volume samples (Prometheus) - none here
+┌───────────┬───────────┬─────────┬──────────┬──────┬──────┬────────┬─────────────────────────────────┬─────────────────────────────────────────────────┬────────────────┐
+│ CLAIM     │ STATUS    │ REQUEST │ CAPACITY │ USED │ USE% │ ACCESS │ CLASS                           │ PODS                                            │ VOLUME         │
+├───────────┼───────────┼─────────┼──────────┼──────┼──────┼────────┼─────────────────────────────────┼─────────────────────────────────────────────────┼────────────────┤
+│ app-data  │ ● Bound   │    64Mi │     64Mi │    - │    - │ RWX    │ -                               │ app-server-678fc869dd-vtr2x, app-server-        │ kdash-e2e-data │
+│           │           │         │          │      │      │        │                                 │ 678fc869dd-5klc9                                │                │
+│ z-unbound │ ● Pending │    32Mi │        - │    - │    - │ RWO    │ kdash-e2e-intentionally-missing │ z-pending                                       │ unbound        │
+└───────────┴───────────┴─────────┴──────────┴──────┴──────┴────────┴─────────────────────────────────┴─────────────────────────────────────────────────┴────────────────┘
+
+FINDINGS  2 findings   critical first - the next commands for each are listed below the table
+┌───┬────────────┬───────────┬──────────────────────────────────────────────────────────────┐
+│ # │ SEVERITY   │ OBJECT    │ FINDING                                                      │
+├───┼────────────┼───────────┼──────────────────────────────────────────────────────────────┤
+│ 1 │ ● CRITICAL │ z-unbound │ claim is Pending - not bound to a volume                     │
+│ 2 │ ● WARNING  │ z-unbound │ storage class kdash-e2e-intentionally-missing does not exist │
+└───┴────────────┴───────────┴──────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  read = only reads, CHANGE = modifies the cluster or a node (printed only)  -  Enter runs the read commands of a finding now
+
+  #1  CRITICAL  z-unbound  claim is Pending - not bound to a volume
+      read   kubectl --context kdash-local -n kdash-e2e describe pvc z-unbound  # the provisioner's reason is in the events
+      read   kubectl --context kdash-local get storageclass kdash-e2e-intentionally-missing -o wide  # provisioner and binding mode
+
+  #2  WARNING  z-unbound  storage class kdash-e2e-intentionally-missing does not exist
+      read   kubectl --context kdash-local get storageclass  # classes that exist
+      note   storageClassName cannot be changed on an existing claim: create the class kdash-e2e-intentionally-missing, or recreate the claim with an existing class
+
+
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-services_kdash-e2e_20261216-180301.log | ○ LIVE 18:03:07  next 2s  data 4s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE STORAGE VIEW (83 lines, every line and column - nothing cut)
+================================================================================
+ PERSISTENT STORAGE   claims, volumes and classes - capacity is allocation; usage only from kubelet volume samples
+
+DATA SOURCES
+┌────────────────┬───────────┬────────┬─────────────────────────────────────────────────────────────────────────┐
+│ SOURCE         │ STATE     │   READ │ DETAIL                                                                  │
+├────────────────┼───────────┼────────┼─────────────────────────────────────────────────────────────────────────┤
+│ pvcs           │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ pods           │ ● ok      │ 5s ago │ read succeeded                                                          │
+│ pvs            │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ storageclasses │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ volume-metrics │ ● unknown │ 4s ago │ no configured or existing Prometheus source; measured PVC usage unknown │
+└────────────────┴───────────┴────────┴─────────────────────────────────────────────────────────────────────────┘
+
+PERSISTENT VOLUME CLAIMS  2 claims   USED / USE% need kubelet volume samples (Prometheus) - none here
+┌───────────┬───────────┬─────────┬──────────┬──────┬──────┬────────┬─────────────────────────────────┬─────────────────────────────────────────────────┬────────────────┐
+│ CLAIM     │ STATUS    │ REQUEST │ CAPACITY │ USED │ USE% │ ACCESS │ CLASS                           │ PODS                                            │ VOLUME         │
+├───────────┼───────────┼─────────┼──────────┼──────┼──────┼────────┼─────────────────────────────────┼─────────────────────────────────────────────────┼────────────────┤
+│ app-data  │ ● Bound   │    64Mi │     64Mi │    - │    - │ RWX    │ -                               │ app-server-678fc869dd-vtr2x, app-server-        │ kdash-e2e-data │
+│           │           │         │          │      │      │        │                                 │ 678fc869dd-5klc9                                │                │
+│ z-unbound │ ● Pending │    32Mi │        - │    - │    - │ RWO    │ kdash-e2e-intentionally-missing │ z-pending                                       │ unbound        │
+└───────────┴───────────┴─────────┴──────────┴──────┴──────┴────────┴─────────────────────────────────┴─────────────────────────────────────────────────┴────────────────┘
+
+FINDINGS  2 findings   critical first - the next commands for each are listed below the table
+┌───┬────────────┬───────────┬──────────────────────────────────────────────────────────────┐
+│ # │ SEVERITY   │ OBJECT    │ FINDING                                                      │
+├───┼────────────┼───────────┼──────────────────────────────────────────────────────────────┤
+│ 1 │ ● CRITICAL │ z-unbound │ claim is Pending - not bound to a volume                     │
+│ 2 │ ● WARNING  │ z-unbound │ storage class kdash-e2e-intentionally-missing does not exist │
+└───┴────────────┴───────────┴──────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  read = only reads, CHANGE = modifies the cluster or a node (printed only)  -  Enter runs the read commands of a finding now
+
+  #1  CRITICAL  z-unbound  claim is Pending - not bound to a volume
+      read   kubectl --context kdash-local -n kdash-e2e describe pvc z-unbound  # the provisioner's reason is in the events
+      read   kubectl --context kdash-local get storageclass kdash-e2e-intentionally-missing -o wide  # provisioner and binding mode
+
+  #2  WARNING  z-unbound  storage class kdash-e2e-intentionally-missing does not exist
+      read   kubectl --context kdash-local get storageclass  # classes that exist
+      note   storageClassName cannot be changed on an existing claim: create the class kdash-e2e-intentionally-missing, or recreate the claim with an existing class
+
+
+MOUNTS  3 mounts   declared in pod specs - a declaration does not prove the mount succeeded
+┌───────────┬─────────────────────────────┬────────────┬───────────┬────────────┬────────────┐
+│ CLAIM     │ POD                         │ POD STATUS │ CONTAINER │ MOUNT PATH │ MODE       │
+├───────────┼─────────────────────────────┼────────────┼───────────┼────────────┼────────────┤
+│ app-data  │ app-server-678fc869dd-5klc9 │ ● Running  │ app       │ /data      │ read-write │
+│ app-data  │ app-server-678fc869dd-vtr2x │ ● Running  │ app       │ /data      │ read-write │
+│ z-unbound │ z-pending                   │ ● Pending  │ pending   │ /data      │ read-write │
+└───────────┴─────────────────────────────┴────────────┴───────────┴────────────┴────────────┘
+
+PERSISTENT VOLUMES  1 volume   bound to the claims above
+┌────────────────┬─────────┬──────────┬─────────┬───────┬────────────────────┬────────┐
+│ VOLUME         │ STATUS  │ CAPACITY │ RECLAIM │ CLASS │ CLAIM              │ DRIVER │
+├────────────────┼─────────┼──────────┼─────────┼───────┼────────────────────┼────────┤
+│ kdash-e2e-data │ ● Bound │     64Mi │ Retain  │ -     │ kdash-e2e/app-data │ -      │
+└────────────────┴─────────┴──────────┴─────────┴───────┴────────────────────┴────────┘
+
+STORAGE CLASSES  1 class
+┌────────────┬───────────────────────┬──────────────────────┬───────────┬─────────┬───────────┐
+│ CLASS      │ PROVISIONER           │ BINDING              │ EXPANSION │ RECLAIM │ USED HERE │
+├────────────┼───────────────────────┼──────────────────────┼───────────┼─────────┼───────────┤
+│ local-path │ rancher.io/local-path │ WaitForFirstConsumer │ no        │ Delete  │ no        │
+└────────────┴───────────────────────┴──────────────────────┴───────────┴─────────┴───────────┘
+
+STORAGE EVENTS  8 events   newest first, up to 15
+┌───────────┬───────────┬─────────────────────────────────┬────────────────────┬───────┬─────────────────────────────────────────────────────────────────────────────────┐
+│ LAST SEEN │ TYPE      │ OBJECT                          │ REASON             │ COUNT │ MESSAGE                                                                         │
+├───────────┼───────────┼─────────────────────────────────┼────────────────────┼───────┼─────────────────────────────────────────────────────────────────────────────────┤
+│ 39s       │ ● Warning │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │   122 │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found         │
+│ 5m        │ ● Warning │ Pod/z-pending                   │ FailedScheduling   │     6 │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not  │
+│           │           │                                 │                    │       │ found                                                                           │
+│ 34m       │ ● Warning │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │   102 │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found         │
+│ 54m       │ ● Warning │ Pod/z-pending                   │ FailedScheduling   │     2 │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not  │
+│           │           │                                 │                    │       │ found                                                                           │
+│ 1h02m     │ ● Warning │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │    62 │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found         │
+│ 1h12m     │ ● Warning │ Pod/z-pending                   │ FailedScheduling   │     2 │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not  │
+│           │           │                                 │                    │       │ found                                                                           │
+│ 1h17m     │ ● Warning │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │     7 │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found         │
+│ 1h19m     │ ● Warning │ Pod/z-pending                   │ FailedScheduling   │     1 │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not  │
+│           │           │                                 │                    │       │ found                                                                           │
+└───────────┴───────────┴─────────────────────────────────┴────────────────────┴───────┴─────────────────────────────────────────────────────────────────────────────────┘
+
+  Allocation (request / capacity) and measured filesystem usage can differ; a missing sample never means zero usage.
+
+# end of export

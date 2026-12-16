@@ -1,0 +1,5 @@
+EPOCH	NODE	POOL	STATUS	NS_PODS	NS_CPU_m	NS_MEM_Mi	NODE_CPU_m	NODE_MEM_Mi	NODE_MEM_ALLOC_Mi
+1797423489	kdash-node	role:control-plane	Ready	5	5	0	1505	1697	8024
+1797423492	kdash-node	role:control-plane	Ready	5	5	0	1505	1697	8024
+1797423495	kdash-node	role:control-plane	Ready	5	4	0	1492	1794	8024
+1797423499	kdash-node	role:control-plane	Ready	5	4	0	1492	1794	8024

@@ -1,0 +1,6 @@
+NODE	POOL	KIND	WORKLOAD	PODS	PODS_READY	RESTARTS	CPU_USED_m	MEM_USED_Mi	MEM_REQ_Mi	POD_NAMES
+kdash-node	role:control-plane	Deployment	app-server	2	2	0	4	0	24	app-server-678fc869dd-5klc9,app-server-678fc869dd-vtr2x
+kdash-node	role:control-plane	Job	completed-check	1	1	0	-	-	4	completed-check-vxjp9
+kdash-node	role:control-plane	Pod	kdash-secrets-live-consumer	1	1	0	0	0	-	kdash-secrets-live-consumer
+kdash-node	role:control-plane	Pod	z-crash	1	0	27	-	-	4	z-crash
+(unscheduled)	(none)	Pod	z-pending	1	0	0	-	-	4	z-pending

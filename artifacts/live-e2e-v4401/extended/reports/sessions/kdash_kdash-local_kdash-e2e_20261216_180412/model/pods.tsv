@@ -1,0 +1,7 @@
+KEY	NAMESPACE	POD	STATUS	READY	RESTARTS	NODE	POOL	POD_IP	HOST_IP	QOS	KIND	WORKLOAD	CPU_USED_m	CPU_REQ_m	CPU_LIM_m	MEM_USED_Mi	MEM_REQ_Mi	MEM_LIM_Mi	CPU_PREV_m	MEM_PREV_Mi	LAST_TERMINATION	CONTAINERS	HOST_NETWORK
+app-server-678fc869dd-5klc9	kdash-e2e	app-server-678fc869dd-5klc9	Running	2/2	0	kdash-node	role:control-plane	10.42.0.35	192.0.2.2	Burstable	Deployment	app-server	2	25	250	0	12	96	2	0	-	2	false
+app-server-678fc869dd-vtr2x	kdash-e2e	app-server-678fc869dd-vtr2x	Running	2/2	0	kdash-node	role:control-plane	10.42.0.34	192.0.2.2	Burstable	Deployment	app-server	2	25	250	0	12	96	2	0	-	2	false
+completed-check-vxjp9	kdash-e2e	completed-check-vxjp9	Succeeded	0/1	0	kdash-node	role:control-plane	-	192.0.2.2	Burstable	Job	completed-check	-	5	50	-	4	32	-	-	-	1	false
+kdash-secrets-live-consumer	kdash-e2e	kdash-secrets-live-consumer	Running	1/1	0	kdash-node	role:control-plane	10.42.0.43	192.0.2.2	BestEffort	Pod	kdash-secrets-live-consumer	0	-	-	0	-	-	0	0	-	1	false
+z-crash	kdash-e2e	z-crash	CrashLoopBackOff	0/1	31	kdash-node	role:control-plane	10.42.0.36	192.0.2.2	Burstable	Pod	z-crash	-	5	50	-	4	32	-	-	Error	1	false
+z-pending	kdash-e2e	z-pending	Pending	0/1	0	(unscheduled)	(none)	-	-	Burstable	Pod	z-pending	-	5	50	-	4	32	-	-	-	1	false

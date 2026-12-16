@@ -1,0 +1,13 @@
+EPOCH	POD	NODE	STATUS	READY	RESTARTS	CPU_m	MEM_Mi	MEM_LIM_Mi	WORKLOAD
+1797423440	app-server-678fc869dd-5klc9	kdash-node	Running	2/2	0	4	0	96	Deployment/app-server
+1797423440	app-server-678fc869dd-vtr2x	kdash-node	Running	2/2	0	2	0	96	Deployment/app-server
+1797423440	completed-check-vxjp9	kdash-node	Succeeded	0/1	0	-	-	32	Job/completed-check
+1797423440	kdash-secrets-live-consumer	kdash-node	Running	1/1	0	0	0	-	Pod/kdash-secrets-live-consumer
+1797423440	z-crash	kdash-node	CrashLoopBackOff	0/1	28	-	-	32	Pod/z-crash
+1797423440	z-pending	(unscheduled)	Pending	0/1	0	-	-	32	Pod/z-pending
+1797423444	app-server-678fc869dd-5klc9	kdash-node	Running	2/2	0	4	0	96	Deployment/app-server
+1797423444	app-server-678fc869dd-vtr2x	kdash-node	Running	2/2	0	2	0	96	Deployment/app-server
+1797423444	completed-check-vxjp9	kdash-node	Succeeded	0/1	0	-	-	32	Job/completed-check
+1797423444	kdash-secrets-live-consumer	kdash-node	Running	1/1	0	0	0	-	Pod/kdash-secrets-live-consumer
+1797423444	z-crash	kdash-node	CrashLoopBackOff	0/1	28	-	-	32	Pod/z-crash
+1797423444	z-pending	(unscheduled)	Pending	0/1	0	-	-	32	Pod/z-pending

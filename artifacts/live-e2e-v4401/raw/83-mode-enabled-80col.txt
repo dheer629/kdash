@@ -1,0 +1,30 @@
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:48:15 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 28 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+     ev15m ! 0 ^ 0
+ DATA ● pods fresh 8s old  metrics available │ C certs │ / search │ K check │ i›
+ POD / CONTAINER RESOURCES   actual usage vs requests and limits, grouped by wo›
+► TIMELINE  17:48:07 -> 17:48:15 IST  (all since kdash started, z window, c hid›
+   CPU used - namespace                                         zoomed: from 4m
+      5m┤                ·▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+        │                ·█████████████████████████████████████████████████████
+      5m┤                ·█████████████████████████████████████████████████████
+        │                ·█████████████████████████████████████████████████████▄
+      4m└┴───────────────┴──────────────────┴────────────────┴─────────────────┴
+         17:48:07                       17:48:11                        17:48:15
+  events
+  now 4m  min 4m  avg 5m  max 5m @ 17:48:12
+  request 65m (above)  limit 650m (above)  1% of limit
+   MEMORY used - namespace
+     1Mi┤                ·                  ·                ·
+        │                ·                  ·                ·
+     1Mi┤                ·                  ·                ·
+        │                ·                  ·                ·
+     0Mi└┴───────────────┴──────────────────┴────────────────┴─────────────────┴
+         17:48:07                       17:48:11                        17:48:15
+  events
+────────────────────────────────────────────────────────────────────────────────
+TOTAL (6 pods, 5 workloads)         28 │      4 ·       - · │     65    650    ›
+ legend cpu millicores, mem MiB.  T: ▲ up  ▼ down  · flat since last poll.  >=9›
+ interactive mode ON - S shell, U upload, D download (X turns it off) | ● LIVE >

@@ -1,0 +1,67 @@
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : pod detail, pane current | pod kdash-e2e/app-server-678fc869dd-5klc9 | container app | read: 20 lines 2.3 KiB since 2026-12-16 18:09:01, newest only (+ more, A all) | level ERROR
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:09:30 +0530 by kdtest on vm (session 20261216-180848-4493)
+# note     : logs and describe output can hold sensitive values (tokens, addresses, payloads) - review before sharing
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH │ POD DETAIL │ kdash-local │ kdash-e2e                                                                                                                        LOGS
+┌─ LOGS ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── READ-ONLY / audited ─┐
+│ POD        app-server-678fc869dd-5klc9                                                                                                                                │
+│ CONTAINER  app   ● Running   ready   restarts 0   busybox:1.36                                                                                                        │
+└─ rows 0-0 / 0 · 0 shown · level ERROR · 20 lines 2.3 KiB since 2026-12-16 18:09:01, newest only (+ more, A all) ──────────────────────────────────────────────────────┘
+  No line at log level ERROR or above in the 20 lines read - L switches the level.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+┌─ PANES ─────┬─ LOGS ────────┬─ ATTACH ──────┬─ READ ─────────┬─ MOVE ────────────────┬─ FIND ──────────────┬─ OTHER ──────────────────────────────────────────────────┐
+│ s  summary  │ l  logs       │ S  shell      │ W  wrap on     │ j/k         scroll    │ /    find           │ r  reload                                                │
+│ d  describe │ p  prev logs  │ U  upload     │ J  JSON off    │ g/G         top / end │ &    only matches   │ ?  keys                                                  │
+│ e  events   │ c  container  │ D  download   │ L  level ERROR │ left/right  pan       │ n/N  next / prev    │ q  back                                                  │
+│ !  why      │ f  follow off │ >  export log │ +  4x lines    │ A           all lines │ F    all pods' logs │ Q  quit                                                  │
+└─────────────┴───────────────┴───────────────┴────────────────┴───────────────────────┴─────────────────────┴──────────────────────────────────────────────────────────┘
+ log level: ERROR
+
+================================================================================
+ THE WHOLE CURRENT PANE (0 lines, every line and column - nothing cut)
+================================================================================
+
+# end of export

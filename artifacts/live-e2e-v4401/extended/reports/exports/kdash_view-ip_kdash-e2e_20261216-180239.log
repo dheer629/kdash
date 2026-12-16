@@ -1,0 +1,87 @@
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view IP POOL (4) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:02:39 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:02:38 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sorted by IP address                       │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 22s/30s   session 18:02:16 up 22s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 22s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ IP POOL   namespace pod IPs, node IP blocks, subnets and service addresses
+┌─ ADDRESSES ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ pod IPs 4 in use   no IP 2   host-network 0   duplicate 0   subnets 1                                                                                                  │
+│ services 3   ClusterIP 3   headless 0   NodePort 0   LoadBalancer 0   external addresses 0                                                                             │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+► POD SUBNETS (observed, /24) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  SUBNET                 PODS  NODES
+  10.42.0.0/24              4  kdash-node
+
+► NODE IP BLOCKS (per worker node) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  NODE                           POOL           NODE IP          POD CIDR            CIDR# NSIPS  HOST CIDR USE    IP BLOCKS (observed /26)
+  kdash-node                     role:control-~ 192.0.2.2        10.42.0.0/24          254     4     0 ░░░░░░░░░░  10.42.0.0/26
+
+► SERVICES ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  SERVICE                              TYPE                   CLUSTER IP       EXTERNAL / LB            PORTS
+  app-server                           ClusterIP              10.43.241.91     -                        80/TCP
+  kdash-secrets-live                   ClusterIP              10.43.19.114     -                        80/TCP
+  missing-backend                      ClusterIP              10.43.180.253    -                        80/TCP
+
+► POD IP ASSIGNMENTS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  POD IP           POD                                          NODE                       HOST IP          WORKLOAD                     NOTE
+  10.42.0.34       app-server-678fc869dd-vtr2x                  kdash-node                 192.0.2.2        app-server
+  10.42.0.35       app-server-678fc869dd-5klc9                  kdash-node                 192.0.2.2        app-server
+  10.42.0.36       z-crash                                      kdash-node                 192.0.2.2        z-crash                      CrashLoopBackOff
+  10.42.0.43       kdash-secrets-live-consumer                  kdash-node                 192.0.2.2        kdash-secrets-live-consumer
+  -                completed-check-vxjp9                        kdash-node                 192.0.2.2        completed-check              NO_IP
+  -                z-pending                                    (unscheduled)              -                z-pending                    NO_IP
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ legend IP blocks are derived from live pod IPs (Calico-style /26 per node).  CIDR# = node podCIDR addresses, NSIPS = this namespace uses.  HOST_NETWORK pods share the n›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-workloads_kdash-e2e_20261216-180234.log | ○ LIVE 18:02:39  next 2s  data 2s old  fetch 0.0s  AUDITED | ip
+
+================================================================================
+ THE WHOLE IP POOL VIEW (22 lines, every line and column - nothing cut)
+================================================================================
+► POD SUBNETS (observed, /24) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  SUBNET                 PODS  NODES
+  10.42.0.0/24              4  kdash-node
+
+► NODE IP BLOCKS (per worker node) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  NODE                           POOL           NODE IP          POD CIDR            CIDR# NSIPS  HOST CIDR USE    IP BLOCKS (observed /26)
+  kdash-node                     role:control-~ 192.0.2.2        10.42.0.0/24          254     4     0 ░░░░░░░░░░  10.42.0.0/26
+
+► SERVICES ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  SERVICE                              TYPE                   CLUSTER IP       EXTERNAL / LB            PORTS
+  app-server                           ClusterIP              10.43.241.91     -                        80/TCP
+  kdash-secrets-live                   ClusterIP              10.43.19.114     -                        80/TCP
+  missing-backend                      ClusterIP              10.43.180.253    -                        80/TCP
+
+► POD IP ASSIGNMENTS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  POD IP           POD                                          NODE                       HOST IP          WORKLOAD                     NOTE
+  10.42.0.34       app-server-678fc869dd-vtr2x                  kdash-node                 192.0.2.2        app-server
+  10.42.0.35       app-server-678fc869dd-5klc9                  kdash-node                 192.0.2.2        app-server
+  10.42.0.36       z-crash                                      kdash-node                 192.0.2.2        z-crash                      CrashLoopBackOff
+  10.42.0.43       kdash-secrets-live-consumer                  kdash-node                 192.0.2.2        kdash-secrets-live-consumer
+  -                completed-check-vxjp9                        kdash-node                 192.0.2.2        completed-check              NO_IP
+  -                z-pending                                    (unscheduled)              -                z-pending                    NO_IP
+
+# end of export

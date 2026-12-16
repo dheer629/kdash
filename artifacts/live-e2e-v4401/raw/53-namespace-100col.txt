@@ -1,0 +1,40 @@
+ KDASH │ SELECT NAMESPACE │ context kdash-local                             6 of 6 │ now: kdash-e2e
+ namespaces from the API   ● 6 you can open   ● 0 no access
+ / filters by name   recent namespaces are listed first
+┌─────┬────────────────────────────┬─────────────┬───────┬────────────────────────────────────────┐
+│   # │ NAMESPACE                  │ ACCESS      │  PODS │ NOTE                                   │
+├─────┼────────────────────────────┼─────────────┼───────┼────────────────────────────────────────┤
+│   1 │ kdash-e2e                  │ open        │     5 │ current, recent                        │
+│   2 │ default                    │ open        │     - │                                        │
+│   3 │ kdash-e2e-secrets-keycheck │ open        │     - │                                        │
+│   4 │ kube-node-lease            │ open        │     - │                                        │
+│   5 │ kube-public                │ open        │     - │                                        │
+│   6 │ kube-system                │ open        │     4 │                                        │
+└─────┴────────────────────────────┴─────────────┴───────┴────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+── choose a namespace ────────────────────────────────────────────────────────── 1 / 6 · audited ──
+┌─ MOVE ────────────────┬─ FIND ────────────────┬─ LEAVE ────────────────┬─ CHOOSE ───────────────┐
+│ j/k ↑↓     move       │ /  filter by name     │ q / Esc  cancel, stay~ │ Enter  open kdash-e2e  │
+│ PgUp/PgDn  page       │ t  type a name not l~ │ Q        quit kdash    │ A      all namespaces~ │
+│ g / G      first / l~ │ r  re-check access    │ >        export to a ~ │ d      open kdash-e2e~ │
+│ 12         go to row~ │    6 namespaces       │          n reopens th~ │ x      forget the def~ │
+└───────────────────────┴───────────────────────┴────────────────────────┴────────────────────────┘
+

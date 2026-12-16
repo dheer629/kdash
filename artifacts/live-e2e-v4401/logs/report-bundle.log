@@ -1,0 +1,3 @@
+kdash report
+  html    /home/kdtest/kd/artifacts/live-e2e-v4401/reports/kdash_kdash-local_kdash-e2e_20261216_173729.html
+  bundle  /home/kdtest/kd/artifacts/live-e2e-v4401/reports/kdash_kdash-local_kdash-e2e_20261216_173729  (text views, fmea + secrets map, tsv/, csv/, SHA256SUMS)

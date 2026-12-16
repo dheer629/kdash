@@ -1,0 +1,9 @@
+PASS: a matching pod keeps its workload, detail line and container; other rows are hidden
+PASS: the box counts 1 matching row and 7 hidden rows
+PASS: titles, column headers, legend lines and frames stay; marks are removed; headers indexed
+PASS: a table with no match says so
+PASS: case is ignored, and a matching workload keeps all of its pods
+PASS: boxed tables keep the matching row and their frame
+PASS: an incomplete pattern filters nothing
+PASS: with the search off every row is shown
+PASS: 8 row-filter checks

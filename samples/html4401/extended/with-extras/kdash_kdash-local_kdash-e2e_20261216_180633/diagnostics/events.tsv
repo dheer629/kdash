@@ -1,0 +1,53 @@
+NS	KIND	NAME	UID	TYPE	REASON	COUNT	FIRST	LAST	MESSAGE
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Warning	BackOff	31	2026-12-16T12:02:29Z	2026-12-16T12:34:35Z	Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Pulled	11	2026-12-16T12:02:25Z	2026-12-16T12:34:32Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	PersistentVolumeClaim	z-unbound	9316ace6-0ef7-41c5-ac5f-d329b271423c	Warning	ProvisioningFailed	122	2026-12-16T12:02:25Z	2026-12-16T12:32:25Z	storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Created	10	2026-12-16T12:02:25Z	2026-12-16T12:29:28Z	Container created
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Started	10	2026-12-16T12:02:25Z	2026-12-16T12:29:28Z	Container started
+kdash-e2e	Pod	z-pending	2458ebdf-5361-49f5-ac3b-e71558a62039	Warning	FailedScheduling	6	2026-12-16T12:02:24.042181Z	2026-12-16T12:27:24.163326Z	0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Warning	BackOff	27	2026-12-16T11:34:04Z	2026-12-16T12:00:37Z	Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Created	10	2026-12-16T11:34:00Z	2026-12-16T12:00:34Z	Container created
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Pulled	10	2026-12-16T11:34:00Z	2026-12-16T12:00:34Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Started	10	2026-12-16T11:34:00Z	2026-12-16T12:00:34Z	Container started
+kdash-e2e	PersistentVolumeClaim	z-unbound	9316ace6-0ef7-41c5-ac5f-d329b271423c	Warning	ProvisioningFailed	102	2026-12-16T11:34:00Z	2026-12-16T11:59:00Z	storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found
+kdash-e2e	Pod	kdash-secrets-live-consumer	cda753fe-b408-4b8d-b516-c3820c9d0549	Normal	Created	1	2026-12-16T11:44:30Z	2026-12-16T11:44:30Z	Container created
+kdash-e2e	Pod	kdash-secrets-live-consumer	cda753fe-b408-4b8d-b516-c3820c9d0549	Normal	Pulled	1	2026-12-16T11:44:30Z	2026-12-16T11:44:30Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	kdash-secrets-live-consumer	cda753fe-b408-4b8d-b516-c3820c9d0549	Normal	Started	1	2026-12-16T11:44:30Z	2026-12-16T11:44:30Z	Container started
+kdash-e2e	Pod	kdash-secrets-live-consumer	cda753fe-b408-4b8d-b516-c3820c9d0549	Normal	Scheduled	1	2026-12-16T11:44:29.899240Z	2026-12-16T11:44:29.899240Z	Successfully assigned kdash-e2e/kdash-secrets-live-consumer to kdash-node
+kdash-e2e	Pod	z-pending	2458ebdf-5361-49f5-ac3b-e71558a62039	Warning	FailedScheduling	2	2026-12-16T11:33:59.030045Z	2026-12-16T11:38:59.036314Z	0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Warning	BackOff	18	2026-12-16T11:15:47Z	2026-12-16T11:32:57Z	Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Created	8	2026-12-16T11:15:43Z	2026-12-16T11:31:40Z	Container created
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Pulled	8	2026-12-16T11:15:43Z	2026-12-16T11:31:40Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Started	8	2026-12-16T11:15:44Z	2026-12-16T11:31:40Z	Container started
+kdash-e2e	PersistentVolumeClaim	z-unbound	9316ace6-0ef7-41c5-ac5f-d329b271423c	Warning	ProvisioningFailed	62	2026-12-16T11:15:43Z	2026-12-16T11:30:44Z	storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found
+kdash-e2e	Pod	z-pending	2458ebdf-5361-49f5-ac3b-e71558a62039	Warning	FailedScheduling	2	2026-12-16T11:15:42.440345Z	2026-12-16T11:20:42.452937Z	0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+kdash-e2e	PersistentVolumeClaim	z-unbound	9316ace6-0ef7-41c5-ac5f-d329b271423c	Warning	ProvisioningFailed	7	2026-12-16T11:13:57Z	2026-12-16T11:15:26Z	storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Warning	BackOff	3	2026-12-16T11:14:06Z	2026-12-16T11:14:51Z	Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Created	4	2026-12-16T11:13:58Z	2026-12-16T11:14:47Z	Container created
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Pulled	4	2026-12-16T11:13:58Z	2026-12-16T11:14:47Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Started	4	2026-12-16T11:13:58Z	2026-12-16T11:14:47Z	Container started
+kdash-e2e	Job	completed-check	87ae8eb0-4dab-4b27-b11b-fd57e2c78078	Normal	Completed	1	2026-12-16T11:14:01Z	2026-12-16T11:14:01Z	Job completed
+kdash-e2e	Pod	app-server-678fc869dd-5klc9	acdf6326-63e7-453e-bf3c-4c9246fdb8da	Normal	Created	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container created
+kdash-e2e	Pod	app-server-678fc869dd-5klc9	acdf6326-63e7-453e-bf3c-4c9246fdb8da	Normal	Created	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container created
+kdash-e2e	Pod	app-server-678fc869dd-5klc9	acdf6326-63e7-453e-bf3c-4c9246fdb8da	Normal	Pulled	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	app-server-678fc869dd-5klc9	acdf6326-63e7-453e-bf3c-4c9246fdb8da	Normal	Pulled	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	app-server-678fc869dd-5klc9	acdf6326-63e7-453e-bf3c-4c9246fdb8da	Normal	Started	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container started
+kdash-e2e	Pod	app-server-678fc869dd-5klc9	acdf6326-63e7-453e-bf3c-4c9246fdb8da	Normal	Started	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container started
+kdash-e2e	Pod	app-server-678fc869dd-vtr2x	6f08909c-bf4f-42b1-b490-562b1ea68937	Normal	Created	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container created
+kdash-e2e	Pod	app-server-678fc869dd-vtr2x	6f08909c-bf4f-42b1-b490-562b1ea68937	Normal	Created	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container created
+kdash-e2e	Pod	app-server-678fc869dd-vtr2x	6f08909c-bf4f-42b1-b490-562b1ea68937	Normal	Pulled	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	app-server-678fc869dd-vtr2x	6f08909c-bf4f-42b1-b490-562b1ea68937	Normal	Pulled	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	app-server-678fc869dd-vtr2x	6f08909c-bf4f-42b1-b490-562b1ea68937	Normal	Started	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container started
+kdash-e2e	Pod	app-server-678fc869dd-vtr2x	6f08909c-bf4f-42b1-b490-562b1ea68937	Normal	Started	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container started
+kdash-e2e	Pod	completed-check-vxjp9	c38951c1-a917-4a3a-8743-fa1cacbba97f	Normal	Created	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container created
+kdash-e2e	Pod	completed-check-vxjp9	c38951c1-a917-4a3a-8743-fa1cacbba97f	Normal	Pulled	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container image "busybox:1.36" already present on machine and can be accessed by the pod
+kdash-e2e	Pod	completed-check-vxjp9	c38951c1-a917-4a3a-8743-fa1cacbba97f	Normal	Started	1	2026-12-16T11:13:58Z	2026-12-16T11:13:58Z	Container started
+kdash-e2e	Pod	completed-check-vxjp9	c38951c1-a917-4a3a-8743-fa1cacbba97f	Normal	Scheduled	1	2026-12-16T11:13:57.799493Z	2026-12-16T11:13:57.799493Z	Successfully assigned kdash-e2e/completed-check-vxjp9 to kdash-node
+kdash-e2e	Pod	z-pending	2458ebdf-5361-49f5-ac3b-e71558a62039	Warning	FailedScheduling	1	2026-12-16T11:13:57.774934Z	2026-12-16T11:13:57.774934Z	0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+kdash-e2e	Pod	z-crash	84270f8f-15fb-4f37-8b85-4beaff9f3963	Normal	Scheduled	1	2026-12-16T11:13:57.750900Z	2026-12-16T11:13:57.750900Z	Successfully assigned kdash-e2e/z-crash to kdash-node
+kdash-e2e	Pod	app-server-678fc869dd-5klc9	acdf6326-63e7-453e-bf3c-4c9246fdb8da	Normal	Scheduled	1	2026-12-16T11:13:57.679266Z	2026-12-16T11:13:57.679266Z	Successfully assigned kdash-e2e/app-server-678fc869dd-5klc9 to kdash-node
+kdash-e2e	Pod	app-server-678fc869dd-vtr2x	6f08909c-bf4f-42b1-b490-562b1ea68937	Normal	Scheduled	1	2026-12-16T11:13:57.677551Z	2026-12-16T11:13:57.677551Z	Successfully assigned kdash-e2e/app-server-678fc869dd-vtr2x to kdash-node
+kdash-e2e	Deployment	app-server	51ea0afd-3173-48e4-9e23-a3e89a9dea01	Normal	ScalingReplicaSet	1	2026-12-16T11:13:57Z	2026-12-16T11:13:57Z	Scaled up replica set app-server-678fc869dd from 0 to 2
+kdash-e2e	ReplicaSet	app-server-678fc869dd	7df02306-6fe8-4234-ad9a-d5b056044282	Normal	SuccessfulCreate	1	2026-12-16T11:13:57Z	2026-12-16T11:13:57Z	Created pod: app-server-678fc869dd-5klc9
+kdash-e2e	ReplicaSet	app-server-678fc869dd	7df02306-6fe8-4234-ad9a-d5b056044282	Normal	SuccessfulCreate	1	2026-12-16T11:13:57Z	2026-12-16T11:13:57Z	Created pod: app-server-678fc869dd-vtr2x
+kdash-e2e	Job	completed-check	87ae8eb0-4dab-4b27-b11b-fd57e2c78078	Normal	SuccessfulCreate	1	2026-12-16T11:13:57Z	2026-12-16T11:13:57Z	Created pod: completed-check-vxjp9

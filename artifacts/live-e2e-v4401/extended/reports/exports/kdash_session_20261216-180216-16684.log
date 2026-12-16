@@ -1,0 +1,1842 @@
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view PODS (1) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:02:23 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                       read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:02:21 IST
+┌─ SCOPE ────────────────────────────────────────┬─ POD HEALTH ────────────────────────────┬─ USAGE vs LIMITS ───────────────┬─ WORKLOADS · EVENTS ───┐
+│ match .*   sort cpu ▼ high first               │ ! pods 4/6 ready   restarts 31          │ cpu      4m ░░░░░░░░   1% lim   │ workloads 5            │
+│ poll 2s  spec 5s/30s   session 18:02:16 up 5s  │ OOM risk 0   OOMKilled 0   no-limit 1   │ mem     0Mi ░░░░░░░░   0% lim   │ events 15m ! 0  ^ 0    │
+└────────────────────────────────────────────────┴─────────────────────────────────────────┴─────────────────────────────────┴────────────────────────┘
+ DATA ● pods fresh 5s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ POD / CONTAINER RESOURCES   actual usage vs requests and limits, grouped by workload (w = flat list)
+► TIMELINE  18:02:16 -> 18:02:21 IST  (all since kdash started, z window, c hides graphs) ───────────────────────────────────────────────────────────
+   CPU used - namespace                                                        MEMORY used - namespace
+      5m┤               ·                ·              ·                        1Mi┤               ·                ·              ·
+        │               ·                ·      ██████████████████████████          │               ·                ·              ·
+        │               ·                ·      ██████████████████████████          │               ·                ·              ·
+      2m┤               ·                ·      ██████████████████████████       1Mi┤               ·                ·              ·
+        │               ·                ·      ██████████████████████████          │               ·                ·              ·
+        │               ·                ·      ██████████████████████████          │               ·                ·              ·
+      0m└┴──────────────┴────────────────┴──────────────┴────────────────┴       0Mi└┴──────────────┴────────────────┴──────────────┴────────────────┴
+         18:02:16                    18:02:18                     18:02:21           18:02:16                    18:02:18                     18:02:21
+  events                                                                      events
+  now 4m  min 4m  avg 4m  max 4m @ 18:02:21                                   now 0Mi  min 0Mi  avg 0Mi  max 0Mi @ 18:02:21
+  request 65m (above)  limit 650m (above)  1% of limit                        request 36Mi (above)  limit 288Mi (above)  0% of limit
+
+► PODS ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                      │   ACTUAL (live)    │    ASSIGNED (req / limit)     │      UTILISATION (used vs req / lim)
+WORKLOAD / POD / CONTAINER                    RDY RST │   CPUm T  MEM Mi T │ CPUreq CPUlim  MEMreq  MEMlim │ c%REQ c%LIM CPU/LIM  m%REQ m%LIM MEM/LIM
+► Deployment app-server  (2 pods)             2/2   0 │      4 ·       0 · │     50    500      24     192 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+  app-server-678fc869dd-5klc9                 2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.35   qos Burstable   status Running
+    ├─ app                                    Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+    └─ sidecar                                Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+  app-server-678fc869dd-vtr2x                 2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.34   qos Burstable   status Running
+    ├─ app                                    Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+    └─ sidecar                                Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+.......................................................................................................................................................
+► Pod kdash-secrets-live-consumer  (1 pod)    1/1   0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+  kdash-secrets-live-consumer                 1/1   0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.43   qos BestEffort   status Running
+    └─ consumer                               Y     0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+.......................................................................................................................................................
+► Job completed-check  (1 pod)                0/1   0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+  completed-check-vxjp9                       0/1   0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+      cpu                   mem                             node kdash-node   pool role:control-plane   ip -   qos Burstable   status Succeeded
+    └─ check                                  N     0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+.......................................................................................................................................................
+► Pod z-crash  (1 pod)                        0/1  31 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+TOTAL (6 pods, 5 workloads)                        31 │      4 ·       - · │     65    650      36     288 │   6.2   0.6 ░░░░░░░░     -     - n/a
+ legend cpu millicores, mem MiB.  T: ▲ up  ▼ down  · flat since last poll.  >=90%LIM = throttle / OOMKill risk.  s = sort key, o = order, w = group.
+ AUDITED session 20261216-180216-16684 - every action is logged; use is your responsibility (kdash --about) | ○ LIVE 18:02:23  next 2s  data 2s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE PODS VIEW (47 lines, every line and column - nothing cut)
+================================================================================
+► TIMELINE  18:02:16 -> 18:02:21 IST  (all since kdash started, z window, c hides graphs) ───────────────────────────────────────────────────────────
+   CPU used - namespace                                                        MEMORY used - namespace
+      5m┤               ·                ·              ·                        1Mi┤               ·                ·              ·
+        │               ·                ·      ██████████████████████████          │               ·                ·              ·
+        │               ·                ·      ██████████████████████████          │               ·                ·              ·
+      2m┤               ·                ·      ██████████████████████████       1Mi┤               ·                ·              ·
+        │               ·                ·      ██████████████████████████          │               ·                ·              ·
+        │               ·                ·      ██████████████████████████          │               ·                ·              ·
+      0m└┴──────────────┴────────────────┴──────────────┴────────────────┴       0Mi└┴──────────────┴────────────────┴──────────────┴────────────────┴
+         18:02:16                    18:02:18                     18:02:21           18:02:16                    18:02:18                     18:02:21
+  events                                                                      events
+  now 4m  min 4m  avg 4m  max 4m @ 18:02:21                                   now 0Mi  min 0Mi  avg 0Mi  max 0Mi @ 18:02:21
+  request 65m (above)  limit 650m (above)  1% of limit                        request 36Mi (above)  limit 288Mi (above)  0% of limit
+
+► PODS ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                      │   ACTUAL (live)    │    ASSIGNED (req / limit)     │      UTILISATION (used vs req / lim)
+WORKLOAD / POD / CONTAINER                    RDY RST │   CPUm T  MEM Mi T │ CPUreq CPUlim  MEMreq  MEMlim │ c%REQ c%LIM CPU/LIM  m%REQ m%LIM MEM/LIM
+► Deployment app-server  (2 pods)             2/2   0 │      4 ·       0 · │     50    500      24     192 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+  app-server-678fc869dd-5klc9                 2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.35   qos Burstable   status Running
+    ├─ app                                    Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+    └─ sidecar                                Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+  app-server-678fc869dd-vtr2x                 2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.34   qos Burstable   status Running
+    ├─ app                                    Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+    └─ sidecar                                Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0 ░░░░░░░░   0.0   0.0 ░░░░░░░░
+.......................................................................................................................................................
+► Pod kdash-secrets-live-consumer  (1 pod)    1/1   0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+  kdash-secrets-live-consumer                 1/1   0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+      cpu ░░░               mem ░░░               pk 0Mi    node kdash-node   pool role:control-plane   ip 10.42.0.43   qos BestEffort   status Running
+    └─ consumer                               Y     0 │      0 ·       0 · │      -      -       -       - │     -     - n/a          -     - n/a
+.......................................................................................................................................................
+► Job completed-check  (1 pod)                0/1   0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+  completed-check-vxjp9                       0/1   0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+      cpu                   mem                             node kdash-node   pool role:control-plane   ip -   qos Burstable   status Succeeded
+    └─ check                                  N     0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+.......................................................................................................................................................
+► Pod z-crash  (1 pod)                        0/1  31 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+  z-crash                                     0/1  31 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+      cpu                   mem                             node kdash-node   pool role:control-plane   ip 10.42.0.36   qos Burstable   status CrashLoopBackOff   last-exit Error
+    └─ crash                                  N    31 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+        waiting CrashLoopBackOff   last-exit Error
+.......................................................................................................................................................
+► Pod z-pending  (1 pod)                      0/1   0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+  z-pending                                   0/1   0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+      cpu                   mem                             node (unscheduled)   pool (none)   ip -   qos Burstable   status Pending
+    └─ pending                                -     0 │      - ·       - · │      5     50       4      32 │     -     - n/a          -     - n/a
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view NODE POOLS (2) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:02:28 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:02:27 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 11s/30s   session 18:02:16 up 11s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 11s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ NODE POOLS   this namespace vs the whole cluster, per pool and worker node
+┌─ NAMESPACE vs CLUSTER ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ namespace  6 pods on 1 of 1 nodes   mem used 0Mi  req 36Mi  lim 288Mi   cpu used 4m  req 65m  lim 650m                                                                 │
+│ cluster    1 nodes  2 pools   alloc mem 8024Mi  cpu 2000m   used mem 1573Mi (19.6%)  cpu 1107m (55.4%)                                                                 │
+│ requests   9 pods in 2 namespaces   requested mem 182Mi (2.3% of cluster)  cpu 360m (18.0%)   used mem 40Mi  cpu 10m (pod metrics)                                     │
+│            namespace share of cluster   mem used 0.0%  req 0.4%   cpu used 0.2%  req 3.2%   pool label node-role                                                       │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+► NAMESPACE vs CLUSTER  share of pool allocatable:   █ used   ▒ requested, not used   ░ free    zoom x20  left bars magnified, % values true - Z: true scale
+POOL [ns nodes/all]                 ALLOC │ THIS NAMESPACE  kdash-e2e                        used / req  │ WHOLE CLUSTER  all namespaces                    used / req
+role:control-plane [1/1]    mem    8024Mi │ ▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.0% /  0.4% │ █████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  19.6% /  2.2%
+                            cpu     2000m │ ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░   0.2% /  3.0% │ ████████████████████████░░░░░░░░░░░░░░░░░░░░  55.4% / 17.8%
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CLUSTER TOTAL               mem    8024Mi │ ▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.0% /  0.4% │ █████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  19.6% /  2.3%
+                            cpu     2000m │ ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░   0.2% /  3.2% │ ████████████████████████░░░░░░░░░░░░░░░░░░░░  55.4% / 18.0%
+
+► WORKER NODES RUNNING THIS NAMESPACE  grouped by pool ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 │       CPU millicores       │                   MEMORY GiB                   │             node memory
+POOL [ns nodes/all] / NODE STATUS    PODS ns/all │ nsUsed  nsReq  alloc   %al │  nsUsed   nsReq   nsLim   alloc   %al node% clReq% │ █ ns ▓ other ns used ░ free
+► role:control-plane [1/1]                   5/8 │      4     60   2000   0.2 │     0.0     0.0     0.2     7.8   0.0  19.6    2.2 │ ▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+  kdash-node               Ready             5/8 │      4     60   2000   0.2 │     0.0     0.0     0.2     7.8   0.0  19.6    2.2 │ ▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+      ip 192.0.2.2   podCIDR 10.42.0.0/24   roles control-plane   ns-ready 4/5   ns-restarts 31   namespaces 2   cluster-req mem 178Mi cpu 355m   node-cpu 1107m (55%)   ›
+
+► unscheduled pods                           1/1 │      -      5      -     - │       -     0.0     0.0       -     -     -      - │ n/a
+  (unscheduled)            -                 1/1 │      -      5      -     - │       -     0.0     0.0       -     -     -      - │ n/a
+      ip -   podCIDR -   roles -   ns-ready 0/1   ns-restarts 0   namespaces 1   cluster-req mem 4Mi cpu 5m
+
+► NAMESPACES  usage and requests of each namespace in the cluster (top 20 by sort key) - bar: share of the memory used by all of them
+  NAMESPACE                           PODS rdy  WKLD NODES  CPU used   CPU req  MEM used   MEM req   MEM lim   %used  %clMem │ share of memory used
+  kube-system                              3/4     4     1        8m      300m      39Mi     150Mi    30.0Gi    97.5     1.9 │ █████████████████████████████░
+  ► kdash-e2e                              3/5     4     1        2m       60m       1Mi      32Mi     256Mi     2.5     0.4 │ █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+NAMESPACE (1 nodes)                            6 │      4     65   2000   0.2 │     0.0     0.0     0.3     7.8   0.0  19.6      - │ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+ legend nsUsed/nsReq/nsLim = this namespace.  alloc = allocatable.  %al = namespace share.  node% = whole node used.  clReq% = requested by all namespaces.
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-pods_kdash-e2e_20261216-180223.log | ● LIVE 18:02:28  next 1s  data 1s old  fetch 0.0s  AUDITED | nodes
+
+================================================================================
+ THE WHOLE NODE POOLS VIEW (23 lines, every line and column - nothing cut)
+================================================================================
+► NAMESPACE vs CLUSTER  share of pool allocatable:   █ used   ▒ requested, not used   ░ free    zoom x20  left bars magnified, % values true - Z: true scale
+POOL [ns nodes/all]                 ALLOC │ THIS NAMESPACE  kdash-e2e                        used / req  │ WHOLE CLUSTER  all namespaces                    used / req
+role:control-plane [1/1]    mem    8024Mi │ ▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.0% /  0.4% │ █████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  19.6% /  2.2%
+                            cpu     2000m │ ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░   0.2% /  3.0% │ ████████████████████████░░░░░░░░░░░░░░░░░░░░  55.4% / 17.8%
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CLUSTER TOTAL               mem    8024Mi │ ▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.0% /  0.4% │ █████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  19.6% /  2.3%
+                            cpu     2000m │ ██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░   0.2% /  3.2% │ ████████████████████████░░░░░░░░░░░░░░░░░░░░  55.4% / 18.0%
+
+► WORKER NODES RUNNING THIS NAMESPACE  grouped by pool ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 │       CPU millicores       │                   MEMORY GiB                   │             node memory
+POOL [ns nodes/all] / NODE STATUS    PODS ns/all │ nsUsed  nsReq  alloc   %al │  nsUsed   nsReq   nsLim   alloc   %al node% clReq% │ █ ns ▓ other ns used ░ free
+► role:control-plane [1/1]                   5/8 │      4     60   2000   0.2 │     0.0     0.0     0.2     7.8   0.0  19.6    2.2 │ ▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+  kdash-node               Ready             5/8 │      4     60   2000   0.2 │     0.0     0.0     0.2     7.8   0.0  19.6    2.2 │ ▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+      ip 192.0.2.2   podCIDR 10.42.0.0/24   roles control-plane   ns-ready 4/5   ns-restarts 31   namespaces 2   cluster-req mem 178Mi cpu 355m   node-cpu 1107m (55%)   node-mem 1573Mi of 8024Mi
+
+► unscheduled pods                           1/1 │      -      5      -     - │       -     0.0     0.0       -     -     -      - │ n/a
+  (unscheduled)            -                 1/1 │      -      5      -     - │       -     0.0     0.0       -     -     -      - │ n/a
+      ip -   podCIDR -   roles -   ns-ready 0/1   ns-restarts 0   namespaces 1   cluster-req mem 4Mi cpu 5m
+
+► NAMESPACES  usage and requests of each namespace in the cluster (top 20 by sort key) - bar: share of the memory used by all of them
+  NAMESPACE                           PODS rdy  WKLD NODES  CPU used   CPU req  MEM used   MEM req   MEM lim   %used  %clMem │ share of memory used
+  kube-system                              3/4     4     1        8m      300m      39Mi     150Mi    30.0Gi    97.5     1.9 │ █████████████████████████████░
+  ► kdash-e2e                              3/5     4     1        2m       60m       1Mi      32Mi     256Mi     2.5     0.4 │ █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view WORKLOADS (3) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:02:34 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:02:33 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 17s/30s   session 18:02:16 up 17s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 17s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ WORKLOADS   what runs in the namespace, replicas vs desired, its pods, and how they spread over worker nodes
+┌─ WORKLOADS ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ workloads 5: Deployment 1  Job 1  Pod 3   pods 6 (4 ready)   0 degraded  0 rolling out  1 HA risk  0 skewed  1 unscheduled                                             │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+► WORKLOADS   READY = ready / desired replicas (pods ready / pods when the workload object is not readable)   UPD = updated to the latest spec ─────────────────────────
+  KIND        WORKLOAD                      READY  UPD  PODS NODES  CPU used / req       MEM used / req / lim  RST STATUS
+  Deployment  app-server                      2/2    2     2     1     4m / 50m        0Mi /    24Mi / 192Mi      0 HA_RISK
+      ├─ cpu ░░░░░░░░          mem ░░░░░░░░          last 8 samples, sum of its pods
+      ├─ app-server-678fc869dd-5klc9    Running              2/2 kdash-node                   cpu     2m  mem     0Mi  rst 0  10.42.0.35
+      ├─ app-server-678fc869dd-vtr2x    Running              2/2 kdash-node                   cpu     2m  mem     0Mi  rst 0  10.42.0.34
+      └─ image busybox:1.36 busybox:1.36
+  Pod         kdash-secrets-live-consumer     1/1    -     1     1     0m / -          0Mi /       - / -          0 N/A
+      ├─ cpu ░░░░░░░░          mem ░░░░░░░░          last 8 samples, sum of its pods
+      └─ kdash-secrets-live-consumer    Running              1/1 kdash-node                   cpu     0m  mem     0Mi  rst 0  10.42.0.43
+  Job         completed-check                 1/1    -     1     1      - / 5m           - /     4Mi / 32Mi       0 N/A
+      ├─ cpu                   mem                   last 8 samples, sum of its pods
+      └─ completed-check-vxjp9          Succeeded            0/1 kdash-node                   cpu      -  mem       -  rst 0  -
+  Pod         z-crash                         0/1    -     1     1      - / 5m           - /     4Mi / 32Mi      31 N/A
+      ├─ cpu                   mem                   last 8 samples, sum of its pods
+      └─ z-crash                        CrashLoopBackOff     0/1 kdash-node                   cpu      -  mem       -  rst 31  10.42.0.36
+  Pod         z-pending                       0/1    -     1     0      - / 5m           - /     4Mi / 32Mi       0 N/A+UNSCHEDULED+NOT_READY
+      ├─ cpu                   mem                   last 8 samples, sum of its pods
+      └─ z-pending                      Pending              0/1 (unscheduled)                cpu      -  mem       -  rst 0  -
+
+► SPREAD OVER WORKER NODES   pods per node (N1.. = nodes listed below)   HA_RISK = all replicas on one node ────────────────────────────────────────────────────────────
+  KIND        WORKLOAD                      N1  N2  VERDICT
+  Deployment  app-server                     2   .  HA_RISK
+  Pod         kdash-secrets-live-consumer    1   .  N/A
+  Job         completed-check                1   .  N/A
+  Pod         z-crash                        1   .  N/A
+  Pod         z-pending                      .   1  N/A+UNSCHEDULED+NOT_READY
+              pods on node                   5   1
+  N1   kdash-node                               pool role:control-plane   pods 5
+  N2   (unscheduled)                            pool (none)   pods 1
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ legend DEGRADED = fewer ready than desired.  ROLLING = new spec rolling out.  HA_RISK = 2+ replicas on one node.  SKEWED = uneven spread.  PER_NODE = DaemonSet.  d = hi›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-nodes_kdash-e2e_20261216-180228.log | ○ LIVE 18:02:33  next 2s  data 0s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE WORKLOADS VIEW (30 lines, every line and column - nothing cut)
+================================================================================
+► WORKLOADS   READY = ready / desired replicas (pods ready / pods when the workload object is not readable)   UPD = updated to the latest spec ─────────────────────────
+  KIND        WORKLOAD                      READY  UPD  PODS NODES  CPU used / req       MEM used / req / lim  RST STATUS
+  Deployment  app-server                      2/2    2     2     1     4m / 50m        0Mi /    24Mi / 192Mi      0 HA_RISK
+      ├─ cpu ░░░░░░░░          mem ░░░░░░░░          last 8 samples, sum of its pods
+      ├─ app-server-678fc869dd-5klc9    Running              2/2 kdash-node                   cpu     2m  mem     0Mi  rst 0  10.42.0.35
+      ├─ app-server-678fc869dd-vtr2x    Running              2/2 kdash-node                   cpu     2m  mem     0Mi  rst 0  10.42.0.34
+      └─ image busybox:1.36 busybox:1.36
+  Pod         kdash-secrets-live-consumer     1/1    -     1     1     0m / -          0Mi /       - / -          0 N/A
+      ├─ cpu ░░░░░░░░          mem ░░░░░░░░          last 8 samples, sum of its pods
+      └─ kdash-secrets-live-consumer    Running              1/1 kdash-node                   cpu     0m  mem     0Mi  rst 0  10.42.0.43
+  Job         completed-check                 1/1    -     1     1      - / 5m           - /     4Mi / 32Mi       0 N/A
+      ├─ cpu                   mem                   last 8 samples, sum of its pods
+      └─ completed-check-vxjp9          Succeeded            0/1 kdash-node                   cpu      -  mem       -  rst 0  -
+  Pod         z-crash                         0/1    -     1     1      - / 5m           - /     4Mi / 32Mi      31 N/A
+      ├─ cpu                   mem                   last 8 samples, sum of its pods
+      └─ z-crash                        CrashLoopBackOff     0/1 kdash-node                   cpu      -  mem       -  rst 31  10.42.0.36
+  Pod         z-pending                       0/1    -     1     0      - / 5m           - /     4Mi / 32Mi       0 N/A+UNSCHEDULED+NOT_READY
+      ├─ cpu                   mem                   last 8 samples, sum of its pods
+      └─ z-pending                      Pending              0/1 (unscheduled)                cpu      -  mem       -  rst 0  -
+
+► SPREAD OVER WORKER NODES   pods per node (N1.. = nodes listed below)   HA_RISK = all replicas on one node ────────────────────────────────────────────────────────────
+  KIND        WORKLOAD                      N1  N2  VERDICT
+  Deployment  app-server                     2   .  HA_RISK
+  Pod         kdash-secrets-live-consumer    1   .  N/A
+  Job         completed-check                1   .  N/A
+  Pod         z-crash                        1   .  N/A
+  Pod         z-pending                      .   1  N/A+UNSCHEDULED+NOT_READY
+              pods on node                   5   1
+  N1   kdash-node                               pool role:control-plane   pods 5
+  N2   (unscheduled)                            pool (none)   pods 1
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view IP POOL (4) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:02:39 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:02:38 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sorted by IP address                       │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 22s/30s   session 18:02:16 up 22s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 22s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ IP POOL   namespace pod IPs, node IP blocks, subnets and service addresses
+┌─ ADDRESSES ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ pod IPs 4 in use   no IP 2   host-network 0   duplicate 0   subnets 1                                                                                                  │
+│ services 3   ClusterIP 3   headless 0   NodePort 0   LoadBalancer 0   external addresses 0                                                                             │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+► POD SUBNETS (observed, /24) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  SUBNET                 PODS  NODES
+  10.42.0.0/24              4  kdash-node
+
+► NODE IP BLOCKS (per worker node) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  NODE                           POOL           NODE IP          POD CIDR            CIDR# NSIPS  HOST CIDR USE    IP BLOCKS (observed /26)
+  kdash-node                     role:control-~ 192.0.2.2        10.42.0.0/24          254     4     0 ░░░░░░░░░░  10.42.0.0/26
+
+► SERVICES ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  SERVICE                              TYPE                   CLUSTER IP       EXTERNAL / LB            PORTS
+  app-server                           ClusterIP              10.43.241.91     -                        80/TCP
+  kdash-secrets-live                   ClusterIP              10.43.19.114     -                        80/TCP
+  missing-backend                      ClusterIP              10.43.180.253    -                        80/TCP
+
+► POD IP ASSIGNMENTS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  POD IP           POD                                          NODE                       HOST IP          WORKLOAD                     NOTE
+  10.42.0.34       app-server-678fc869dd-vtr2x                  kdash-node                 192.0.2.2        app-server
+  10.42.0.35       app-server-678fc869dd-5klc9                  kdash-node                 192.0.2.2        app-server
+  10.42.0.36       z-crash                                      kdash-node                 192.0.2.2        z-crash                      CrashLoopBackOff
+  10.42.0.43       kdash-secrets-live-consumer                  kdash-node                 192.0.2.2        kdash-secrets-live-consumer
+  -                completed-check-vxjp9                        kdash-node                 192.0.2.2        completed-check              NO_IP
+  -                z-pending                                    (unscheduled)              -                z-pending                    NO_IP
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ legend IP blocks are derived from live pod IPs (Calico-style /26 per node).  CIDR# = node podCIDR addresses, NSIPS = this namespace uses.  HOST_NETWORK pods share the n›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-workloads_kdash-e2e_20261216-180234.log | ○ LIVE 18:02:39  next 2s  data 2s old  fetch 0.0s  AUDITED | ip
+
+================================================================================
+ THE WHOLE IP POOL VIEW (22 lines, every line and column - nothing cut)
+================================================================================
+► POD SUBNETS (observed, /24) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  SUBNET                 PODS  NODES
+  10.42.0.0/24              4  kdash-node
+
+► NODE IP BLOCKS (per worker node) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  NODE                           POOL           NODE IP          POD CIDR            CIDR# NSIPS  HOST CIDR USE    IP BLOCKS (observed /26)
+  kdash-node                     role:control-~ 192.0.2.2        10.42.0.0/24          254     4     0 ░░░░░░░░░░  10.42.0.0/26
+
+► SERVICES ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  SERVICE                              TYPE                   CLUSTER IP       EXTERNAL / LB            PORTS
+  app-server                           ClusterIP              10.43.241.91     -                        80/TCP
+  kdash-secrets-live                   ClusterIP              10.43.19.114     -                        80/TCP
+  missing-backend                      ClusterIP              10.43.180.253    -                        80/TCP
+
+► POD IP ASSIGNMENTS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  POD IP           POD                                          NODE                       HOST IP          WORKLOAD                     NOTE
+  10.42.0.34       app-server-678fc869dd-vtr2x                  kdash-node                 192.0.2.2        app-server
+  10.42.0.35       app-server-678fc869dd-5klc9                  kdash-node                 192.0.2.2        app-server
+  10.42.0.36       z-crash                                      kdash-node                 192.0.2.2        z-crash                      CrashLoopBackOff
+  10.42.0.43       kdash-secrets-live-consumer                  kdash-node                 192.0.2.2        kdash-secrets-live-consumer
+  -                completed-check-vxjp9                        kdash-node                 192.0.2.2        completed-check              NO_IP
+  -                z-pending                                    (unscheduled)              -                z-pending                    NO_IP
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view MEMORY (5) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:02:45 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:02:43 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort mem ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 27s/30s   session 18:02:16 up 27s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 27s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ MEMORY   live namespace memory dashboard
+┌─ USAGE and RISK ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ MEMORY used      0Mi  req     36Mi  lim    288Mi   used/req    0.0%  used/lim    0.0%  ░░░░░░░░░░░░░░░░░░░░░░░░                                                        │
+│ window 18:02:16 -> 18:02:43 IST (UTC+05:30)   27s, all since kdash started   samples 13 every 2s   z: 15m 1h 6h 24h all                                                │
+│ CPU    used       4m  req      65m  lim     650m   used/req    6.2%  used/lim    0.6%  ░░░░░░░░░░░░░                                                                   │
+│ risk  >=90% of limit 0   no limit 1   over request 0   OOMKilled before 0   restarts 31                                                                                │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+► TIMELINE  18:02:16 -> 18:02:43 IST  (all since kdash started, host clock) ────────────────────────────────────────────────────────────────────────────────────────────
+   MEMORY used - namespace                                                               CPU used - namespace
+     1Mi┤                 ·                   ·                 ·                           5m┤                 ·                   ·                 ·
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+     1Mi┤                 ·                   ·                 ·                           2m┤        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+     0Mi└┴────────────────┴───────────────────┴─────────────────┴──────────────────┴        0m└┴────────────────┴───────────────────┴─────────────────┴──────────────────┴
+         18:02:16                         18:02:29                          18:02:43           18:02:16                         18:02:29                          18:02:43
+  events                                                                                events
+  now 0Mi  min 0Mi  avg 0Mi  max 0Mi @ 18:02:43                                         now 4m  min 4m  avg 4m  max 4m @ 18:02:43
+  request 36Mi (above)  limit 288Mi (above)  0% of limit                                request 65m (above)  limit 650m (above)  1% of limit
+  EVENTS 1 in window   ! 0 critical   ^ 0 warning
+  18:02:16       - SESSION          kdash-e2e                                kdash 4.40.1 started on vm by kdtest - filter .*
+
+► POD MEMORY HEATMAP  % of each pod memory limit over time (18:02:16 -> 18:02:43 IST) ──────────────────────────────────────────────────────────────────────────────────
+  POD  (5)                    │18:02:16                                             18:02:29                                              18:02:43 │  %LIM now  RST
+  app-server-678fc869dd-5klc9 │            ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │   0.0 now
+  app-server-678fc869dd-vtr2x │            ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │   0.0 now
+  completed-check-vxjp9       │                                                                                                                    │   0.0 now
+  z-crash                     │                                                                                                                    │   0.0 now
+  z-pending                   │                                                                                                                    │   0.0 now
+                               18:02:16                                             18:02:29                                              18:02:43
+                               ░ < 50%  ▒ < 75%  ▓ < 90%  █ >= 90% of limit  ! restart   1 pod(s) without memory limit not shown
+
+► MEMORY BY WORKER NODE ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  NODE                         POOL          NS USED    ALLOC   NS% NODE%  node memory                           ns trend
+  kdash-node                   role:contro~      0Mi   8024Mi   0.0  21.2  ▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░  ░░░░░░░░░░░░░
+
+► PODS BY MEMORY USED ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ legend node bar: █ this namespace  ▓ other ns used  ▒ other ns requested  ░ free allocatable.  trend: last 13 polls.  metrics refresh about every 15 s.
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-ip_kdash-e2e_20261216-180239.log | ○ LIVE 18:02:45  next 2s  data 2s old  fetch 0.0s  AUDITED | ? help
+
+================================================================================
+ THE WHOLE MEMORY VIEW (60 lines, every line and column - nothing cut)
+================================================================================
+► TIMELINE  18:02:16 -> 18:02:43 IST  (all since kdash started, host clock) ────────────────────────────────────────────────────────────────────────────────────────────
+   MEMORY used - namespace                                                               CPU used - namespace
+     1Mi┤                 ·                   ·                 ·                           5m┤                 ·                   ·                 ·
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+     1Mi┤                 ·                   ·                 ·                           2m┤        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+        │                 ·                   ·                 ·                             │        ███████████████████████████████████████████████████████████████████
+     0Mi└┴────────────────┴───────────────────┴─────────────────┴──────────────────┴        0m└┴────────────────┴───────────────────┴─────────────────┴──────────────────┴
+         18:02:16                         18:02:29                          18:02:43           18:02:16                         18:02:29                          18:02:43
+  events                                                                                events
+  now 0Mi  min 0Mi  avg 0Mi  max 0Mi @ 18:02:43                                         now 4m  min 4m  avg 4m  max 4m @ 18:02:43
+  request 36Mi (above)  limit 288Mi (above)  0% of limit                                request 65m (above)  limit 650m (above)  1% of limit
+  EVENTS 1 in window   ! 0 critical   ^ 0 warning
+  18:02:16       - SESSION          kdash-e2e                                kdash 4.40.1 started on vm by kdtest - filter .*
+
+► POD MEMORY HEATMAP  % of each pod memory limit over time (18:02:16 -> 18:02:43 IST) ──────────────────────────────────────────────────────────────────────────────────
+  POD  (5)                    │18:02:16                                             18:02:29                                              18:02:43 │  %LIM now  RST
+  app-server-678fc869dd-5klc9 │            ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │   0.0 now
+  app-server-678fc869dd-vtr2x │            ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │   0.0 now
+  completed-check-vxjp9       │                                                                                                                    │   0.0 now
+  z-crash                     │                                                                                                                    │   0.0 now
+  z-pending                   │                                                                                                                    │   0.0 now
+                               18:02:16                                             18:02:29                                              18:02:43
+                               ░ < 50%  ▒ < 75%  ▓ < 90%  █ >= 90% of limit  ! restart   1 pod(s) without memory limit not shown
+
+► MEMORY BY WORKER NODE ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  NODE                         POOL          NS USED    ALLOC   NS% NODE%  node memory                           ns trend
+  kdash-node                   role:contro~      0Mi   8024Mi   0.0  21.2  ▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░  ░░░░░░░░░░░░░
+
+► PODS BY MEMORY USED ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  POD                         NODE                           USED      REQ      LIM  %REQ  %LIM MEM/LIM  RST  RISK
+  app-server-678fc869dd-5klc9 kdash-node                      0Mi     12Mi     96Mi   0.0   0.0 ░░░░░░░░   0
+  app-server-678fc869dd-vtr2x kdash-node                      0Mi     12Mi     96Mi   0.0   0.0 ░░░░░░░░   0
+  kdash-secrets-live-consumer kdash-node                      0Mi        -        -     -     - n/a        0  NO_LIMIT
+  completed-check-vxjp9       kdash-node                        -      4Mi     32Mi     -     - n/a        0
+  z-crash                     kdash-node                        -      4Mi     32Mi     -     - n/a       31
+  z-pending                   (unscheduled)                     -      4Mi     32Mi     -     - n/a        0
+
+► OOM RISK  (>= 90% of memory limit) ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  none
+
+► MEMORY GROWTH FORECAST  (linear trend of the last 30m, a restart starts the trend again) ─────────────────────────────────────────────────────────────────────────────
+  no pod memory is growing  (0 pod(s) with enough samples since 17:32:43)
+
+► RECENT OOMKilled  (last container termination) ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  none
+
+► NO MEMORY LIMIT  (unbounded containers) ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  kdash-secrets-live-consumer
+
+► MEMORY BY WORKLOAD ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  KIND        WORKLOAD                       PODS     USED      REQ      LIM  %LIM MEM/LIM
+  Deployment  app-server                        2      0Mi     24Mi    192Mi   0.0 ░░░░░░░░
+  Pod         kdash-secrets-live-consumer       1      0Mi        -        -     - n/a
+  Job         completed-check                   1        -      4Mi     32Mi     - n/a
+  Pod         z-crash                           1        -      4Mi     32Mi     - n/a
+  Pod         z-pending                         1        -      4Mi     32Mi     - n/a
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view NET & DISK IO (6) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:02:50 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:02:47 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 31s/30s   session 18:02:16 up 31s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 31s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ NETWORK & DISK IO   ingress (in = received) and egress (out = sent), disk read / write and IOPS, per worker node and pod
+ ! no IO source readable with your rights - metrics-server only has CPU and memory
+   to enable: --prom-url http://<prometheus>:9090 (curl from this host)  |  --prom-svc [ns/]<prometheus-service>:<port> (needs services/proxy)  |  nodes/proxy (kubelet)
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ nothing to show yet
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-mem_kdash-e2e_20261216-180245.log | ● LIVE 18:02:50  next 1s  data 5s old  fetch 0.0s  AUDITED | io
+
+================================================================================
+ THE WHOLE NET & DISK IO VIEW (1 lines, every line and column - nothing cut)
+================================================================================
+ nothing to show yet
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view ALERTS (7) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:02:56 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:02:55 IST
+┌─ SCOPE ──────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ────────┐
+│ match .*   sort cpu ▼ high first                     │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                 │
+│ poll 2s  spec 6s/30s   session 18:02:16 up 39s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0         │
+└──────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴─────────────────────────────┘
+ DATA ● pods fresh 6s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ ALERTS   live critical summary of every section, with the action for each signal
+┌─ ALERT STATE ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   CRITICAL    2 critical   4 warning   0 new   0 cleared in 5 min   rules run every refresh (2s) on live data  │  thresholds mem 90%  net 100MiB/s  iops 3000          │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+► SECTIONS ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ● PODS       4/6 ready  rst 31  1 crit 1 warn                                      ● MEMORY     0Mi / 288Mi lim  0.0%  0 >=90%  1 no-limit  ░░░░░░░░░░░░
+  ● NODES      1 hosting  0 NotReady  max node mem 22.1% kdash-node                  ● WORKLOADS  5  0 degraded  1 HA risk  0 rolling
+  ● IP         4 pod IPs  2 no IP  0 duplicate  3 svc                                ● TRAFFIC    no IO source (-)
+
+► ACTIVE ALERTS  6 (2 critical, 4 warning)   critical first, NEW first, action under each ──────────────────────────────────────────────────────────────────────────────
+    AGE    SECTION   OBJECT                         SIGNAL             LIVE VALUE                           TREND
+  ! NEW    PODS      z-crash                        CrashLoopBackOff   restarts 31, ready 0/1
+                   ↳ kubectl -n kdash-e2e logs z-crash --previous --all-containers --tail=100
+  ! NEW    WORKLOADS Pod/z-pending                  UNSCHEDULED        1 pod(s) not placed
+                   ↳ kubectl -n kdash-e2e get events --field-selector reason=FailedScheduling
+  ^ NEW    PODS      z-pending                      Pending            node (unscheduled)
+                   ↳ kubectl -n kdash-e2e get events --field-selector involvedObject.name=z-pending
+  ^ NEW    MEMORY    1 pod(s)                       NO_MEM_LIMIT       can grow until the node runs out
+                   ↳ kubectl -n kdash-e2e get pods -o custom-columns=POD:.metadata.name,LIM:.spec.containers[*].resources.limits.memory
+  ^ NEW    WORKLOADS Deployment/app-server          HA_RISK            2 replicas on 1 node
+                   ↳ kubectl -n kdash-e2e get pods -o wide | grep app-server   (topologySpreadConstraints)
+  ^ NEW    IP        z-pending                      NO_IP              status Pending
+                   ↳ kubectl -n kdash-e2e describe pod z-pending
+
+► LIVE TOP CONSUMERS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  memory % of limit                                       CPU % of limit                                          traffic in+out
+    0.0 app-server-678fc869dd-5klc9                         0.8 app-server-678fc869dd-5klc9                       no per-pod IO (-)
+    0.0 app-server-678fc869dd-vtr2x                         0.8 app-server-678fc869dd-vtr2x
+
+
+
+
+► EVENTS  last hour ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  EVENTS 1 in window   ! 0 critical   ^ 0 warning
+  18:02:16       - SESSION          kdash-e2e                                kdash 4.40.1 started on vm by kdtest - filter .*
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ legend ! critical  ^ warning  NEW = first seen in the last 30 s, AGE = active for.  ↳ = action.  Thresholds: KDASH_ALERT_MEM (%), KDASH_ALERT_NET_MBPS, KDASH_ALERT_IOPS›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-io_kdash-e2e_20261216-180250.log | ● LIVE 18:02:56  next 1s  data 1s old  fetch 0.0s  AUDITED | alerts
+
+================================================================================
+ THE WHOLE ALERTS VIEW (31 lines, every line and column - nothing cut)
+================================================================================
+► SECTIONS ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ● PODS       4/6 ready  rst 31  1 crit 1 warn                                      ● MEMORY     0Mi / 288Mi lim  0.0%  0 >=90%  1 no-limit  ░░░░░░░░░░░░
+  ● NODES      1 hosting  0 NotReady  max node mem 22.1% kdash-node                  ● WORKLOADS  5  0 degraded  1 HA risk  0 rolling
+  ● IP         4 pod IPs  2 no IP  0 duplicate  3 svc                                ● TRAFFIC    no IO source (-)
+
+► ACTIVE ALERTS  6 (2 critical, 4 warning)   critical first, NEW first, action under each ──────────────────────────────────────────────────────────────────────────────
+    AGE    SECTION   OBJECT                         SIGNAL             LIVE VALUE                           TREND
+  ! NEW    PODS      z-crash                        CrashLoopBackOff   restarts 31, ready 0/1
+                   ↳ kubectl -n kdash-e2e logs z-crash --previous --all-containers --tail=100
+  ! NEW    WORKLOADS Pod/z-pending                  UNSCHEDULED        1 pod(s) not placed
+                   ↳ kubectl -n kdash-e2e get events --field-selector reason=FailedScheduling
+  ^ NEW    PODS      z-pending                      Pending            node (unscheduled)
+                   ↳ kubectl -n kdash-e2e get events --field-selector involvedObject.name=z-pending
+  ^ NEW    MEMORY    1 pod(s)                       NO_MEM_LIMIT       can grow until the node runs out
+                   ↳ kubectl -n kdash-e2e get pods -o custom-columns=POD:.metadata.name,LIM:.spec.containers[*].resources.limits.memory
+  ^ NEW    WORKLOADS Deployment/app-server          HA_RISK            2 replicas on 1 node
+                   ↳ kubectl -n kdash-e2e get pods -o wide | grep app-server   (topologySpreadConstraints)
+  ^ NEW    IP        z-pending                      NO_IP              status Pending
+                   ↳ kubectl -n kdash-e2e describe pod z-pending
+
+► LIVE TOP CONSUMERS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  memory % of limit                                       CPU % of limit                                          traffic in+out
+    0.0 app-server-678fc869dd-5klc9                         0.8 app-server-678fc869dd-5klc9                       no per-pod IO (-)
+    0.0 app-server-678fc869dd-vtr2x                         0.8 app-server-678fc869dd-vtr2x
+
+
+
+
+► EVENTS  last hour ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  EVENTS 1 in window   ! 0 critical   ^ 0 warning
+  18:02:16       - SESSION          kdash-e2e                                kdash 4.40.1 started on vm by kdtest - filter .*
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view SERVICES (8) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:01 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:01 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 12s/30s   session 18:02:16 up 45s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 12s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ SERVICES AND BACKENDS   observed configuration and readiness - reachability is not tested
+
+DATA SOURCES
+┌───────────┬──────────────┬──────┬─────────────────────────────────────────────────────────┐
+│ SOURCE    │ STATE        │ READ │ DETAIL                                                  │
+├───────────┼──────────────┼──────┼─────────────────────────────────────────────────────────┤
+│ services  │ ● collecting │    - │ first read in progress; values appear when it completes │
+│ pods      │ ● collecting │    - │ first read in progress; values appear when it completes │
+│ endpoints │ ● collecting │    - │ first read in progress; values appear when it completes │
+│ ingresses │ ● collecting │    - │ first read in progress; values appear when it completes │
+└───────────┴──────────────┴──────┴─────────────────────────────────────────────────────────┘
+
+SERVICES   source unknown
+  no Services in this scope (source unknown)
+
+FINDINGS   critical first - the next commands for each are listed below the table
+  nothing wrong found in the collected Services and routes
+
+BACKENDS   selector and the Ready pods it selects (first 3)
+  no selector-based Services
+
+INGRESS ROUTES
+  unknown - ingresses source unknown
+
+  Readiness is what the API reports. DNS, ingress controllers, NetworkPolicy, routing, TLS and application responses are not tested.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-alerts_kdash-e2e_20261216-180256.log | ○ LIVE 18:03:01  next 2s  data 0s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE SERVICES VIEW (25 lines, every line and column - nothing cut)
+================================================================================
+ SERVICES AND BACKENDS   observed configuration and readiness - reachability is not tested
+
+DATA SOURCES
+┌───────────┬──────────────┬──────┬─────────────────────────────────────────────────────────┐
+│ SOURCE    │ STATE        │ READ │ DETAIL                                                  │
+├───────────┼──────────────┼──────┼─────────────────────────────────────────────────────────┤
+│ services  │ ● collecting │    - │ first read in progress; values appear when it completes │
+│ pods      │ ● collecting │    - │ first read in progress; values appear when it completes │
+│ endpoints │ ● collecting │    - │ first read in progress; values appear when it completes │
+│ ingresses │ ● collecting │    - │ first read in progress; values appear when it completes │
+└───────────┴──────────────┴──────┴─────────────────────────────────────────────────────────┘
+
+SERVICES   source unknown
+  no Services in this scope (source unknown)
+
+FINDINGS   critical first - the next commands for each are listed below the table
+  nothing wrong found in the collected Services and routes
+
+BACKENDS   selector and the Ready pods it selects (first 3)
+  no selector-based Services
+
+INGRESS ROUTES
+  unknown - ingresses source unknown
+
+  Readiness is what the API reports. DNS, ingress controllers, NetworkPolicy, routing, TLS and application responses are not tested.
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view STORAGE (9) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:07 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:04 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 15s/30s   session 18:02:16 up 48s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 15s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ PERSISTENT STORAGE   claims, volumes and classes - capacity is allocation; usage only from kubelet volume samples
+
+DATA SOURCES
+┌────────────────┬───────────┬────────┬─────────────────────────────────────────────────────────────────────────┐
+│ SOURCE         │ STATE     │   READ │ DETAIL                                                                  │
+├────────────────┼───────────┼────────┼─────────────────────────────────────────────────────────────────────────┤
+│ pvcs           │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ pods           │ ● ok      │ 5s ago │ read succeeded                                                          │
+│ pvs            │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ storageclasses │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ volume-metrics │ ● unknown │ 4s ago │ no configured or existing Prometheus source; measured PVC usage unknown │
+└────────────────┴───────────┴────────┴─────────────────────────────────────────────────────────────────────────┘
+
+PERSISTENT VOLUME CLAIMS  2 claims   USED / USE% need kubelet volume samples (Prometheus) - none here
+┌───────────┬───────────┬─────────┬──────────┬──────┬──────┬────────┬─────────────────────────────────┬─────────────────────────────────────────────────┬────────────────┐
+│ CLAIM     │ STATUS    │ REQUEST │ CAPACITY │ USED │ USE% │ ACCESS │ CLASS                           │ PODS                                            │ VOLUME         │
+├───────────┼───────────┼─────────┼──────────┼──────┼──────┼────────┼─────────────────────────────────┼─────────────────────────────────────────────────┼────────────────┤
+│ app-data  │ ● Bound   │    64Mi │     64Mi │    - │    - │ RWX    │ -                               │ app-server-678fc869dd-vtr2x, app-server-        │ kdash-e2e-data │
+│           │           │         │          │      │      │        │                                 │ 678fc869dd-5klc9                                │                │
+│ z-unbound │ ● Pending │    32Mi │        - │    - │    - │ RWO    │ kdash-e2e-intentionally-missing │ z-pending                                       │ unbound        │
+└───────────┴───────────┴─────────┴──────────┴──────┴──────┴────────┴─────────────────────────────────┴─────────────────────────────────────────────────┴────────────────┘
+
+FINDINGS  2 findings   critical first - the next commands for each are listed below the table
+┌───┬────────────┬───────────┬──────────────────────────────────────────────────────────────┐
+│ # │ SEVERITY   │ OBJECT    │ FINDING                                                      │
+├───┼────────────┼───────────┼──────────────────────────────────────────────────────────────┤
+│ 1 │ ● CRITICAL │ z-unbound │ claim is Pending - not bound to a volume                     │
+│ 2 │ ● WARNING  │ z-unbound │ storage class kdash-e2e-intentionally-missing does not exist │
+└───┴────────────┴───────────┴──────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  read = only reads, CHANGE = modifies the cluster or a node (printed only)  -  Enter runs the read commands of a finding now
+
+  #1  CRITICAL  z-unbound  claim is Pending - not bound to a volume
+      read   kubectl --context kdash-local -n kdash-e2e describe pvc z-unbound  # the provisioner's reason is in the events
+      read   kubectl --context kdash-local get storageclass kdash-e2e-intentionally-missing -o wide  # provisioner and binding mode
+
+  #2  WARNING  z-unbound  storage class kdash-e2e-intentionally-missing does not exist
+      read   kubectl --context kdash-local get storageclass  # classes that exist
+      note   storageClassName cannot be changed on an existing claim: create the class kdash-e2e-intentionally-missing, or recreate the claim with an existing class
+
+
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-services_kdash-e2e_20261216-180301.log | ○ LIVE 18:03:07  next 2s  data 4s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE STORAGE VIEW (83 lines, every line and column - nothing cut)
+================================================================================
+ PERSISTENT STORAGE   claims, volumes and classes - capacity is allocation; usage only from kubelet volume samples
+
+DATA SOURCES
+┌────────────────┬───────────┬────────┬─────────────────────────────────────────────────────────────────────────┐
+│ SOURCE         │ STATE     │   READ │ DETAIL                                                                  │
+├────────────────┼───────────┼────────┼─────────────────────────────────────────────────────────────────────────┤
+│ pvcs           │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ pods           │ ● ok      │ 5s ago │ read succeeded                                                          │
+│ pvs            │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ storageclasses │ ● ok      │ 4s ago │ read succeeded                                                          │
+│ volume-metrics │ ● unknown │ 4s ago │ no configured or existing Prometheus source; measured PVC usage unknown │
+└────────────────┴───────────┴────────┴─────────────────────────────────────────────────────────────────────────┘
+
+PERSISTENT VOLUME CLAIMS  2 claims   USED / USE% need kubelet volume samples (Prometheus) - none here
+┌───────────┬───────────┬─────────┬──────────┬──────┬──────┬────────┬─────────────────────────────────┬─────────────────────────────────────────────────┬────────────────┐
+│ CLAIM     │ STATUS    │ REQUEST │ CAPACITY │ USED │ USE% │ ACCESS │ CLASS                           │ PODS                                            │ VOLUME         │
+├───────────┼───────────┼─────────┼──────────┼──────┼──────┼────────┼─────────────────────────────────┼─────────────────────────────────────────────────┼────────────────┤
+│ app-data  │ ● Bound   │    64Mi │     64Mi │    - │    - │ RWX    │ -                               │ app-server-678fc869dd-vtr2x, app-server-        │ kdash-e2e-data │
+│           │           │         │          │      │      │        │                                 │ 678fc869dd-5klc9                                │                │
+│ z-unbound │ ● Pending │    32Mi │        - │    - │    - │ RWO    │ kdash-e2e-intentionally-missing │ z-pending                                       │ unbound        │
+└───────────┴───────────┴─────────┴──────────┴──────┴──────┴────────┴─────────────────────────────────┴─────────────────────────────────────────────────┴────────────────┘
+
+FINDINGS  2 findings   critical first - the next commands for each are listed below the table
+┌───┬────────────┬───────────┬──────────────────────────────────────────────────────────────┐
+│ # │ SEVERITY   │ OBJECT    │ FINDING                                                      │
+├───┼────────────┼───────────┼──────────────────────────────────────────────────────────────┤
+│ 1 │ ● CRITICAL │ z-unbound │ claim is Pending - not bound to a volume                     │
+│ 2 │ ● WARNING  │ z-unbound │ storage class kdash-e2e-intentionally-missing does not exist │
+└───┴────────────┴───────────┴──────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  read = only reads, CHANGE = modifies the cluster or a node (printed only)  -  Enter runs the read commands of a finding now
+
+  #1  CRITICAL  z-unbound  claim is Pending - not bound to a volume
+      read   kubectl --context kdash-local -n kdash-e2e describe pvc z-unbound  # the provisioner's reason is in the events
+      read   kubectl --context kdash-local get storageclass kdash-e2e-intentionally-missing -o wide  # provisioner and binding mode
+
+  #2  WARNING  z-unbound  storage class kdash-e2e-intentionally-missing does not exist
+      read   kubectl --context kdash-local get storageclass  # classes that exist
+      note   storageClassName cannot be changed on an existing claim: create the class kdash-e2e-intentionally-missing, or recreate the claim with an existing class
+
+
+MOUNTS  3 mounts   declared in pod specs - a declaration does not prove the mount succeeded
+┌───────────┬─────────────────────────────┬────────────┬───────────┬────────────┬────────────┐
+│ CLAIM     │ POD                         │ POD STATUS │ CONTAINER │ MOUNT PATH │ MODE       │
+├───────────┼─────────────────────────────┼────────────┼───────────┼────────────┼────────────┤
+│ app-data  │ app-server-678fc869dd-5klc9 │ ● Running  │ app       │ /data      │ read-write │
+│ app-data  │ app-server-678fc869dd-vtr2x │ ● Running  │ app       │ /data      │ read-write │
+│ z-unbound │ z-pending                   │ ● Pending  │ pending   │ /data      │ read-write │
+└───────────┴─────────────────────────────┴────────────┴───────────┴────────────┴────────────┘
+
+PERSISTENT VOLUMES  1 volume   bound to the claims above
+┌────────────────┬─────────┬──────────┬─────────┬───────┬────────────────────┬────────┐
+│ VOLUME         │ STATUS  │ CAPACITY │ RECLAIM │ CLASS │ CLAIM              │ DRIVER │
+├────────────────┼─────────┼──────────┼─────────┼───────┼────────────────────┼────────┤
+│ kdash-e2e-data │ ● Bound │     64Mi │ Retain  │ -     │ kdash-e2e/app-data │ -      │
+└────────────────┴─────────┴──────────┴─────────┴───────┴────────────────────┴────────┘
+
+STORAGE CLASSES  1 class
+┌────────────┬───────────────────────┬──────────────────────┬───────────┬─────────┬───────────┐
+│ CLASS      │ PROVISIONER           │ BINDING              │ EXPANSION │ RECLAIM │ USED HERE │
+├────────────┼───────────────────────┼──────────────────────┼───────────┼─────────┼───────────┤
+│ local-path │ rancher.io/local-path │ WaitForFirstConsumer │ no        │ Delete  │ no        │
+└────────────┴───────────────────────┴──────────────────────┴───────────┴─────────┴───────────┘
+
+STORAGE EVENTS  8 events   newest first, up to 15
+┌───────────┬───────────┬─────────────────────────────────┬────────────────────┬───────┬─────────────────────────────────────────────────────────────────────────────────┐
+│ LAST SEEN │ TYPE      │ OBJECT                          │ REASON             │ COUNT │ MESSAGE                                                                         │
+├───────────┼───────────┼─────────────────────────────────┼────────────────────┼───────┼─────────────────────────────────────────────────────────────────────────────────┤
+│ 39s       │ ● Warning │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │   122 │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found         │
+│ 5m        │ ● Warning │ Pod/z-pending                   │ FailedScheduling   │     6 │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not  │
+│           │           │                                 │                    │       │ found                                                                           │
+│ 34m       │ ● Warning │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │   102 │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found         │
+│ 54m       │ ● Warning │ Pod/z-pending                   │ FailedScheduling   │     2 │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not  │
+│           │           │                                 │                    │       │ found                                                                           │
+│ 1h02m     │ ● Warning │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │    62 │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found         │
+│ 1h12m     │ ● Warning │ Pod/z-pending                   │ FailedScheduling   │     2 │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not  │
+│           │           │                                 │                    │       │ found                                                                           │
+│ 1h17m     │ ● Warning │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │     7 │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found         │
+│ 1h19m     │ ● Warning │ Pod/z-pending                   │ FailedScheduling   │     1 │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not  │
+│           │           │                                 │                    │       │ found                                                                           │
+└───────────┴───────────┴─────────────────────────────────┴────────────────────┴───────┴─────────────────────────────────────────────────────────────────────────────────┘
+
+  Allocation (request / capacity) and measured filesystem usage can differ; a missing sample never means zero usage.
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view EVENTS (E) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:12 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:12 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 23s/30s   session 18:02:16 up 56s       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 23s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ KUBERNETES EVENTS   API events, newest first - local session changes are recorded separately
+
+DATA SOURCES   context kdash-local
+┌────────┬───────┬─────────┬───────────┬────────────────┐
+│ SOURCE │ STATE │    READ │ SCOPE     │ DETAIL         │
+├────────┼───────┼─────────┼───────────┼────────────────┤
+│ events │ ● ok  │ 13s ago │ kdash-e2e │ read succeeded │
+└────────┴───────┴─────────┴───────────┴────────────────┘
+
+EVENTS  52 events   12 warning, 40 normal
+┌───────────┬───────────┬────────────────────┬──────────────────────────────────┬───────┬────────────┬───────────────────────────────────────────────────────────────────┐
+│ LAST SEEN │ TYPE      │ REASON             │ OBJECT                           │ COUNT │ FIRST SEEN │ MESSAGE                                                           │
+├───────────┼───────────┼────────────────────┼──────────────────────────────────┼───────┼────────────┼───────────────────────────────────────────────────────────────────┤
+│ 47s       │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │   122 │ 30m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing"     │
+│           │           │                    │                                  │       │            │ not found                                                         │
+│ 1m        │ ● Warning │ BackOff            │ Pod/z-crash                      │    28 │ 30m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+│ 3m        │ ● Normal  │ Created            │ Pod/z-crash                      │    10 │ 30m ago    │ Container created                                                 │
+│ 3m        │ ● Normal  │ Pulled             │ Pod/z-crash                      │    10 │ 30m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 3m        │ ● Normal  │ Started            │ Pod/z-crash                      │    10 │ 30m ago    │ Container started                                                 │
+│ 5m        │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     6 │ 30m ago    │ 0/1 nodes are available: pod has unbound immediate                │
+│           │           │                    │                                  │       │            │ PersistentVolumeClaims. not found                                 │
+│ 32m       │ ● Warning │ BackOff            │ Pod/z-crash                      │    27 │ 59m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+│ 32m       │ ● Normal  │ Created            │ Pod/z-crash                      │    10 │ 59m ago    │ Container created                                                 │
+│ 32m       │ ● Normal  │ Pulled             │ Pod/z-crash                      │    10 │ 59m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 32m       │ ● Normal  │ Started            │ Pod/z-crash                      │    10 │ 59m ago    │ Container started                                                 │
+│ 34m       │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │   102 │ 59m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing"     │
+│           │           │                    │                                  │       │            │ not found                                                         │
+│ 48m       │ ● Normal  │ Created            │ Pod/kdash-secrets-live-consumer  │     1 │ 48m ago    │ Container created                                                 │
+│ 48m       │ ● Normal  │ Pulled             │ Pod/kdash-secrets-live-consumer  │     1 │ 48m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 48m       │ ● Normal  │ Started            │ Pod/kdash-secrets-live-consumer  │     1 │ 48m ago    │ Container started                                                 │
+│ 48m       │ ● Normal  │ Scheduled          │ Pod/kdash-secrets-live-consumer  │     1 │ 48m ago    │ Successfully assigned kdash-e2e/kdash-secrets-live-consumer to    │
+│           │           │                    │                                  │       │            │ kdash-node                                                        │
+│ 54m       │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     2 │ 59m ago    │ 0/1 nodes are available: pod has unbound immediate                │
+│           │           │                    │                                  │       │            │ PersistentVolumeClaims. not found                                 │
+│ 1h00m     │ ● Warning │ BackOff            │ Pod/z-crash                      │    18 │ 1h17m ago  │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-storage_kdash-e2e_20261216-180307.log | ● LIVE 18:03:12  next 1s  data 1s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE EVENTS VIEW (92 lines, every line and column - nothing cut)
+================================================================================
+ KUBERNETES EVENTS   API events, newest first - local session changes are recorded separately
+
+DATA SOURCES   context kdash-local
+┌────────┬───────┬─────────┬───────────┬────────────────┐
+│ SOURCE │ STATE │    READ │ SCOPE     │ DETAIL         │
+├────────┼───────┼─────────┼───────────┼────────────────┤
+│ events │ ● ok  │ 13s ago │ kdash-e2e │ read succeeded │
+└────────┴───────┴─────────┴───────────┴────────────────┘
+
+EVENTS  52 events   12 warning, 40 normal
+┌───────────┬───────────┬────────────────────┬──────────────────────────────────┬───────┬────────────┬───────────────────────────────────────────────────────────────────┐
+│ LAST SEEN │ TYPE      │ REASON             │ OBJECT                           │ COUNT │ FIRST SEEN │ MESSAGE                                                           │
+├───────────┼───────────┼────────────────────┼──────────────────────────────────┼───────┼────────────┼───────────────────────────────────────────────────────────────────┤
+│ 47s       │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │   122 │ 30m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing"     │
+│           │           │                    │                                  │       │            │ not found                                                         │
+│ 1m        │ ● Warning │ BackOff            │ Pod/z-crash                      │    28 │ 30m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+│ 3m        │ ● Normal  │ Created            │ Pod/z-crash                      │    10 │ 30m ago    │ Container created                                                 │
+│ 3m        │ ● Normal  │ Pulled             │ Pod/z-crash                      │    10 │ 30m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 3m        │ ● Normal  │ Started            │ Pod/z-crash                      │    10 │ 30m ago    │ Container started                                                 │
+│ 5m        │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     6 │ 30m ago    │ 0/1 nodes are available: pod has unbound immediate                │
+│           │           │                    │                                  │       │            │ PersistentVolumeClaims. not found                                 │
+│ 32m       │ ● Warning │ BackOff            │ Pod/z-crash                      │    27 │ 59m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+│ 32m       │ ● Normal  │ Created            │ Pod/z-crash                      │    10 │ 59m ago    │ Container created                                                 │
+│ 32m       │ ● Normal  │ Pulled             │ Pod/z-crash                      │    10 │ 59m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 32m       │ ● Normal  │ Started            │ Pod/z-crash                      │    10 │ 59m ago    │ Container started                                                 │
+│ 34m       │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │   102 │ 59m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing"     │
+│           │           │                    │                                  │       │            │ not found                                                         │
+│ 48m       │ ● Normal  │ Created            │ Pod/kdash-secrets-live-consumer  │     1 │ 48m ago    │ Container created                                                 │
+│ 48m       │ ● Normal  │ Pulled             │ Pod/kdash-secrets-live-consumer  │     1 │ 48m ago    │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 48m       │ ● Normal  │ Started            │ Pod/kdash-secrets-live-consumer  │     1 │ 48m ago    │ Container started                                                 │
+│ 48m       │ ● Normal  │ Scheduled          │ Pod/kdash-secrets-live-consumer  │     1 │ 48m ago    │ Successfully assigned kdash-e2e/kdash-secrets-live-consumer to    │
+│           │           │                    │                                  │       │            │ kdash-node                                                        │
+│ 54m       │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     2 │ 59m ago    │ 0/1 nodes are available: pod has unbound immediate                │
+│           │           │                    │                                  │       │            │ PersistentVolumeClaims. not found                                 │
+│ 1h00m     │ ● Warning │ BackOff            │ Pod/z-crash                      │    18 │ 1h17m ago  │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+│ 1h01m     │ ● Normal  │ Created            │ Pod/z-crash                      │     8 │ 1h17m ago  │ Container created                                                 │
+│ 1h01m     │ ● Normal  │ Pulled             │ Pod/z-crash                      │     8 │ 1h17m ago  │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 1h01m     │ ● Normal  │ Started            │ Pod/z-crash                      │     8 │ 1h17m ago  │ Container started                                                 │
+│ 1h02m     │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │    62 │ 1h17m ago  │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing"     │
+│           │           │                    │                                  │       │            │ not found                                                         │
+│ 1h12m     │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     2 │ 1h17m ago  │ 0/1 nodes are available: pod has unbound immediate                │
+│           │           │                    │                                  │       │            │ PersistentVolumeClaims. not found                                 │
+│ 1h17m     │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │     7 │ 1h19m ago  │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing"     │
+│           │           │                    │                                  │       │            │ not found                                                         │
+│ 1h18m     │ ● Warning │ BackOff            │ Pod/z-crash                      │     3 │ 1h19m ago  │ Back-off restarting failed container crash in pod z-crash_kdash-  │
+│           │           │                    │                                  │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                         │
+│ 1h18m     │ ● Normal  │ Created            │ Pod/z-crash                      │     4 │ 1h19m ago  │ Container created                                                 │
+│ 1h18m     │ ● Normal  │ Pulled             │ Pod/z-crash                      │     4 │ 1h19m ago  │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 1h18m     │ ● Normal  │ Started            │ Pod/z-crash                      │     4 │ 1h19m ago  │ Container started                                                 │
+│ 1h19m     │ ● Normal  │ Completed          │ Job/completed-check              │     1 │ 1h19m ago  │ Job completed                                                     │
+│ 1h19m     │ ● Normal  │ Created            │ Pod/app-server-678fc869dd-5klc9  │     1 │ 1h19m ago  │ Container created                                                 │
+│ 1h19m     │ ● Normal  │ Created            │ Pod/app-server-678fc869dd-5klc9  │     1 │ 1h19m ago  │ Container created                                                 │
+│ 1h19m     │ ● Normal  │ Pulled             │ Pod/app-server-678fc869dd-5klc9  │     1 │ 1h19m ago  │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 1h19m     │ ● Normal  │ Pulled             │ Pod/app-server-678fc869dd-5klc9  │     1 │ 1h19m ago  │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 1h19m     │ ● Normal  │ Started            │ Pod/app-server-678fc869dd-5klc9  │     1 │ 1h19m ago  │ Container started                                                 │
+│ 1h19m     │ ● Normal  │ Started            │ Pod/app-server-678fc869dd-5klc9  │     1 │ 1h19m ago  │ Container started                                                 │
+│ 1h19m     │ ● Normal  │ Created            │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 1h19m ago  │ Container created                                                 │
+│ 1h19m     │ ● Normal  │ Created            │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 1h19m ago  │ Container created                                                 │
+│ 1h19m     │ ● Normal  │ Pulled             │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 1h19m ago  │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 1h19m     │ ● Normal  │ Pulled             │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 1h19m ago  │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 1h19m     │ ● Normal  │ Started            │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 1h19m ago  │ Container started                                                 │
+│ 1h19m     │ ● Normal  │ Started            │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 1h19m ago  │ Container started                                                 │
+│ 1h19m     │ ● Normal  │ Created            │ Pod/completed-check-vxjp9        │     1 │ 1h19m ago  │ Container created                                                 │
+│ 1h19m     │ ● Normal  │ Pulled             │ Pod/completed-check-vxjp9        │     1 │ 1h19m ago  │ Container image "busybox:1.36" already present on machine and     │
+│           │           │                    │                                  │       │            │ can be accessed by the pod                                        │
+│ 1h19m     │ ● Normal  │ Started            │ Pod/completed-check-vxjp9        │     1 │ 1h19m ago  │ Container started                                                 │
+│ 1h19m     │ ● Normal  │ Scheduled          │ Pod/completed-check-vxjp9        │     1 │ 1h19m ago  │ Successfully assigned kdash-e2e/completed-check-vxjp9 to kdash-   │
+│           │           │                    │                                  │       │            │ node                                                              │
+│ 1h19m     │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     1 │ 1h19m ago  │ 0/1 nodes are available: pod has unbound immediate                │
+│           │           │                    │                                  │       │            │ PersistentVolumeClaims. not found                                 │
+│ 1h19m     │ ● Normal  │ Scheduled          │ Pod/z-crash                      │     1 │ 1h19m ago  │ Successfully assigned kdash-e2e/z-crash to kdash-node             │
+│ 1h19m     │ ● Normal  │ Scheduled          │ Pod/app-server-678fc869dd-5klc9  │     1 │ 1h19m ago  │ Successfully assigned kdash-e2e/app-server-678fc869dd-5klc9 to    │
+│           │           │                    │                                  │       │            │ kdash-node                                                        │
+│ 1h19m     │ ● Normal  │ Scheduled          │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 1h19m ago  │ Successfully assigned kdash-e2e/app-server-678fc869dd-vtr2x to    │
+│           │           │                    │                                  │       │            │ kdash-node                                                        │
+│ 1h19m     │ ● Normal  │ ScalingReplicaSet  │ Deployment/app-server            │     1 │ 1h19m ago  │ Scaled up replica set app-server-678fc869dd from 0 to 2           │
+│ 1h19m     │ ● Normal  │ SuccessfulCreate   │ ReplicaSet/app-server-678fc869dd │     1 │ 1h19m ago  │ Created pod: app-server-678fc869dd-5klc9                          │
+│ 1h19m     │ ● Normal  │ SuccessfulCreate   │ ReplicaSet/app-server-678fc869dd │     1 │ 1h19m ago  │ Created pod: app-server-678fc869dd-vtr2x                          │
+│ 1h19m     │ ● Normal  │ SuccessfulCreate   │ Job/completed-check              │     1 │ 1h19m ago  │ Created pod: completed-check-vxjp9                                │
+└───────────┴───────────┴────────────────────┴──────────────────────────────────┴───────┴────────────┴───────────────────────────────────────────────────────────────────┘
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view WHY (!) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:18 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:16 IST
+┌─ SCOPE ──────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ────────┐
+│ match .*   sort cpu ▼ high first                     │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                 │
+│ poll 2s  spec 27s/30s   session 18:02:16 up 1m       │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0         │
+└──────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴─────────────────────────────┘
+ DATA ● pods fresh 27s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ WHY - INCIDENT EVIDENCE   warning events grouped into possible explanations - timing alone does not establish a cause
+
+DATA SOURCES   context kdash-local
+┌────────┬───────┬─────────┬───────────┬────────────────┐
+│ SOURCE │ STATE │    READ │ SCOPE     │ DETAIL         │
+├────────┼───────┼─────────┼───────────┼────────────────┤
+│ events │ ● ok  │ 17s ago │ kdash-e2e │ read succeeded │
+└────────┴───────┴─────────┴───────────┴────────────────┘
+
+PODS NEEDING ATTENTION  2 pods   4 other pods are Running and ready - from the dashboard model
+┌───────────┬────────────────────┬───────┬──────────┬───────────────┐
+│ POD       │ STATUS             │ READY │ RESTARTS │ NODE          │
+├───────────┼────────────────────┼───────┼──────────┼───────────────┤
+│ z-crash   │ ● CrashLoopBackOff │   0/1 │       31 │ kdash-node    │
+│ z-pending │ ● Pending          │   0/1 │        0 │ (unscheduled) │
+└───────────┴────────────────────┴───────┴──────────┴───────────────┘
+
+WARNING EVIDENCE  3 items   one row per object and category, newest first, up to 20
+┌───┬───────────┬─────────────────────────────────┬────────────────────┬───────┬────────────┬────────────────────────────────────────────────────────────────────────────┐
+│ # │ LAST SEEN │ OBJECT                          │ REASON             │ COUNT │ CATEGORY   │ MESSAGE                                                                    │
+├───┼───────────┼─────────────────────────────────┼────────────────────┼───────┼────────────┼────────────────────────────────────────────────────────────────────────────┤
+│ 1 │ 51s       │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │   122 │ storage    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found    │
+│ 2 │ 1m        │ Pod/z-crash                     │ BackOff            │    28 │ restart    │ Back-off restarting failed container crash in pod z-crash_kdash-           │
+│   │           │                                 │                    │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                                  │
+│ 3 │ 5m        │ Pod/z-pending                   │ FailedScheduling   │     6 │ scheduling │ 0/1 nodes are available: pod has unbound immediate                         │
+│   │           │                                 │                    │       │            │ PersistentVolumeClaims. not found                                          │
+└───┴───────────┴─────────────────────────────────┴────────────────────┴───────┴────────────┴────────────────────────────────────────────────────────────────────────────┘
+
+POSSIBLE EXPLANATIONS  3 categories   hypotheses to check, not conclusions
+┌────────────┬──────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CATEGORY   │ EVIDENCE │ POSSIBLE EXPLANATION                                                                                   │
+├────────────┼──────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ storage    │ #1       │ volume binding, provisioning, attachment or mounting may block startup - not evidence of a full volume │
+│ restart    │ #2       │ a container may be exiting repeatedly - the event alone does not say why                               │
+│ scheduling │ #3       │ scheduler constraints, capacity or an unbound claim may block placement - read the scheduler message   │
+└────────────┴──────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  printed only - kdash never runs them; read = only reads, CHANGE = modifies the cluster
+
+  #1    evidence #1  (WARNING EVIDENCE above)
+      read   kubectl --context kdash-local -n kdash-e2e describe persistentvolumeclaim z-unbound
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-events_kdash-e2e_20261216-180312.log | ● LIVE 18:03:18  next 1s  data 3s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE WHY VIEW (61 lines, every line and column - nothing cut)
+================================================================================
+ WHY - INCIDENT EVIDENCE   warning events grouped into possible explanations - timing alone does not establish a cause
+
+DATA SOURCES   context kdash-local
+┌────────┬───────┬─────────┬───────────┬────────────────┐
+│ SOURCE │ STATE │    READ │ SCOPE     │ DETAIL         │
+├────────┼───────┼─────────┼───────────┼────────────────┤
+│ events │ ● ok  │ 17s ago │ kdash-e2e │ read succeeded │
+└────────┴───────┴─────────┴───────────┴────────────────┘
+
+PODS NEEDING ATTENTION  2 pods   4 other pods are Running and ready - from the dashboard model
+┌───────────┬────────────────────┬───────┬──────────┬───────────────┐
+│ POD       │ STATUS             │ READY │ RESTARTS │ NODE          │
+├───────────┼────────────────────┼───────┼──────────┼───────────────┤
+│ z-crash   │ ● CrashLoopBackOff │   0/1 │       31 │ kdash-node    │
+│ z-pending │ ● Pending          │   0/1 │        0 │ (unscheduled) │
+└───────────┴────────────────────┴───────┴──────────┴───────────────┘
+
+WARNING EVIDENCE  3 items   one row per object and category, newest first, up to 20
+┌───┬───────────┬─────────────────────────────────┬────────────────────┬───────┬────────────┬────────────────────────────────────────────────────────────────────────────┐
+│ # │ LAST SEEN │ OBJECT                          │ REASON             │ COUNT │ CATEGORY   │ MESSAGE                                                                    │
+├───┼───────────┼─────────────────────────────────┼────────────────────┼───────┼────────────┼────────────────────────────────────────────────────────────────────────────┤
+│ 1 │ 51s       │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │   122 │ storage    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found    │
+│ 2 │ 1m        │ Pod/z-crash                     │ BackOff            │    28 │ restart    │ Back-off restarting failed container crash in pod z-crash_kdash-           │
+│   │           │                                 │                    │       │            │ e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963)                                  │
+│ 3 │ 5m        │ Pod/z-pending                   │ FailedScheduling   │     6 │ scheduling │ 0/1 nodes are available: pod has unbound immediate                         │
+│   │           │                                 │                    │       │            │ PersistentVolumeClaims. not found                                          │
+└───┴───────────┴─────────────────────────────────┴────────────────────┴───────┴────────────┴────────────────────────────────────────────────────────────────────────────┘
+
+POSSIBLE EXPLANATIONS  3 categories   hypotheses to check, not conclusions
+┌────────────┬──────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CATEGORY   │ EVIDENCE │ POSSIBLE EXPLANATION                                                                                   │
+├────────────┼──────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ storage    │ #1       │ volume binding, provisioning, attachment or mounting may block startup - not evidence of a full volume │
+│ restart    │ #2       │ a container may be exiting repeatedly - the event alone does not say why                               │
+│ scheduling │ #3       │ scheduler constraints, capacity or an unbound claim may block placement - read the scheduler message   │
+└────────────┴──────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  printed only - kdash never runs them; read = only reads, CHANGE = modifies the cluster
+
+  #1    evidence #1  (WARNING EVIDENCE above)
+      read   kubectl --context kdash-local -n kdash-e2e describe persistentvolumeclaim z-unbound
+      read   kubectl --context kdash-local -n kdash-e2e get pvc
+
+  #2    evidence #2  (WARNING EVIDENCE above)
+      read   kubectl --context kdash-local -n kdash-e2e describe pod z-crash
+      read   kubectl --context kdash-local -n kdash-e2e logs z-crash --all-containers --previous --tail=100
+
+  #3    evidence #3  (WARNING EVIDENCE above)
+      read   kubectl --context kdash-local -n kdash-e2e describe pod z-pending
+
+  >   storage  volume problems  see key 9 STORAGE: its findings carry their own next commands
+
+  >   restart  crash loop  what usually fixes it
+      note   the previous logs (above) show the exit reason; a config or Secret change is the usual cause - compare with the last rollout:
+      read   kubectl --context kdash-local -n kdash-e2e rollout history deployment/DEPLOYMENT  # what changed and when
+
+  >   scheduling  pods not placed  what usually fixes it
+      read   kubectl --context kdash-local describe nodes | grep -A 8 'Allocated resources'  # free capacity per node
+      note   reduce requests, add capacity, or fix the nodeSelector / affinity / taint tolerations the scheduler message names
+
+  Compare current readiness, resource identities, logs and workload conditions before deciding on a change.
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view CERTIFICATES (C) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:23 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:23 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 4s/30s   session 18:02:16 up 1m07s      │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 4s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ CERTIFICATES AND LOGINS   expiry of the TLS certificates and logins this cluster and your access depend on - TLS handshakes only, nothing is changed
+
+Checking certificates in the background (TLS handshakes to the API, nodes and ingress hosts)...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-explain_kdash-e2e_20261216-180318.log | ○ LIVE 18:03:23  next 2s  data 0s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE CERTIFICATES VIEW (3 lines, every line and column - nothing cut)
+================================================================================
+ CERTIFICATES AND LOGINS   expiry of the TLS certificates and logins this cluster and your access depend on - TLS handshakes only, nothing is changed
+
+Checking certificates in the background (TLS handshakes to the API, nodes and ingress hosts)...
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view RUNBOOKS (R) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:29 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:26 IST
+┌─ SCOPE ───────────────────────────────────────────────┬─ POD HEALTH ────────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                      │ ! pods 4/6 ready   restarts 31              │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 7s/30s   session 18:02:16 up 1m10s      │ OOM risk 0   OOMKilled 0   no-limit 1       │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└───────────────────────────────────────────────────────┴─────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 7s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ RUNBOOK - etcd-restore   printed procedures with your cluster's names filled in - kdash never runs them
+runbooks:  [1 etcd-restore]   2 cert-rotate    3 node-notready    4 api-unreachable    5 oidc-login    [ ] previous / next   (kdash --runbook NAME)
+
+Reading snapshots and nodes in the background...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-certs_kdash-e2e_20261216-180323.log | ○ LIVE 18:03:29  next 2s  data 3s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE RUNBOOKS VIEW (4 lines, every line and column - nothing cut)
+================================================================================
+ RUNBOOK - etcd-restore   printed procedures with your cluster's names filled in - kdash never runs them
+runbooks:  [1 etcd-restore]   2 cert-rotate    3 node-notready    4 api-unreachable    5 oidc-login    [ ] previous / next   (kdash --runbook NAME)
+
+Reading snapshots and nodes in the background...
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view CHECK NOW (K) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:35 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:34 IST
+┌─ SCOPE ────────────────────────────────────────────────┬─ POD HEALTH ───────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                       │ ! pods 4/6 ready   restarts 31             │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 15s/30s   session 18:02:16 up 1m18s      │ OOM risk 0   OOMKilled 0   no-limit 1      │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└────────────────────────────────────────────────────────┴────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 15s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ CHECK NOW   everything kdash can see that is wrong right now - most severe first, with the commands to check and fix it
+
+Checking API, nodes, pods, services, storage, certificates, Secrets and etcd snapshots...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-runbook_kdash-e2e_20261216-180329.log | ● LIVE 18:03:34  next 1s  data 1s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE CHECK NOW VIEW (3 lines, every line and column - nothing cut)
+================================================================================
+ CHECK NOW   everything kdash can see that is wrong right now - most severe first, with the commands to check and fix it
+
+Checking API, nodes, pods, services, storage, certificates, Secrets and etcd snapshots...
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view FMEA (M) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:40 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:38 IST
+┌─ SCOPE ────────────────────────────────────────────────┬─ POD HEALTH ───────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                       │ ! pods 4/6 ready   restarts 31             │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 19s/30s   session 18:02:16 up 1m22s      │ OOM risk 0   OOMKilled 0   no-limit 1      │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└────────────────────────────────────────────────────────┴────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 19s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ FMEA   failure modes of every object you can read, ranked by Action Priority (AIAG-VDA) - S severity, O occurrence, D detection
+
+Checking your access (kubectl auth can-i), then scoring every failure mode ...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+M fmea | / search | > export | : access | Enter run checks | t kind | s sort AP/RPN/S | r re-score | K check | C certs | R runbooks | j/k scroll | h/l pan | q quit
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-check_kdash-e2e_20261216-180334.log | ● LIVE 18:03:40  next 1s  data 3s old  fetch 0.0s  AUDITED | fmea
+
+================================================================================
+ THE WHOLE FMEA VIEW (3 lines, every line and column - nothing cut)
+================================================================================
+ FMEA   failure modes of every object you can read, ranked by Action Priority (AIAG-VDA) - S severity, O occurrence, D detection
+
+Checking your access (kubectl auth can-i), then scoring every failure mode ...
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view SECRETS MAP (Y) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:46 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:45 IST
+┌─ SCOPE ────────────────────────────────────────────────┬─ POD HEALTH ───────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                       │ ! pods 4/6 ready   restarts 31             │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 26s/30s   session 18:02:16 up 1m29s      │ OOM risk 0   OOMKilled 0   no-limit 1      │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└────────────────────────────────────────────────────────┴────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 27s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ SECRETS   certificates and keys in Secrets: expiry, who manages them, who uses them and where the files are - values are never read
+
+  0 EXPIRED   2 CRITICAL (<= 7 d)   0 WARNING (<= 30 d)   2 certificates   3 secrets   user system:admin - read 19s ago - r re-reads
+
+ACCESS   user system:admin, scope kdash-e2e - only what your RBAC allows is read
+┌───────────┬────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ SOURCE    │ ACCESS │ USED FOR                                                                                                            │
+├───────────┼────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ secrets   │ ● ok   │ names, types, key names, certificates (private keys and other values are dropped by kubectl before kdash sees them) │
+│ pods      │ ● ok   │ volume mounts, env, envFrom, imagePullSecrets, node and pod UID (host path)                                         │
+│ ingresses │ ● ok   │ TLS secretName per host                                                                                             │
+│ services  │ ● ok   │ which Services front the workloads that use a Secret                                                                │
+└───────────┴────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+CERTIFICATES IN SECRETS  2 certificates   soonest expiry first; "#2" after a key = further certificate in the same file (its chain)
+┌───┬──────────┬──────┬──────────────────┬─────────────────────────────┬─────────┬──────────────────────────────────────────┬────────┬─────────────────────────────────┐
+│ # │ STATE    │ DAYS │ EXPIRES (UTC)    │ SECRET                      │ KEY     │ SUBJECT (CN)                             │ ISSUER │ USED BY                         │
+├───┼──────────┼──────┼──────────────────┼─────────────────────────────┼─────────┼──────────────────────────────────────────┼────────┼─────────────────────────────────┤
+│ 1 │ CRITICAL │    1 │ 2026-12-18 11:47 │ kdash-secrets-live-mismatch │ tls.crt │ kdash-secrets-live-match.example.invalid │ (self) │ no pod or ingress               │
+│ 2 │ CRITICAL │    1 │ 2026-12-18 11:47 │ kdash-secrets-live-valid    │ tls.crt │ kdash-secrets-live-match.example.invalid │ (self) │ pod/kdash-secrets-live-consumer │
+└───┴──────────┴──────┴──────────────────┴─────────────────────────────┴─────────┴──────────────────────────────────────────┴────────┴─────────────────────────────────┘
+
+CERTIFICATE DETAILS   same # as above; CHAIN = is it signed by the ca.crt or the intermediates stored with it; the private key is never read
+┌───┬─────────────────────────────┬─────────┬──────┬────────┬─────────────────┬────────────────────┬────────────┬──────────────────┬─────────────────────────────────────┐
+│ # │ SECRET                      │ KEY     │ ROLE │ ALGO   │ PRIVATE KEY     │ CHAIN (signatures) │ MANAGED BY │ SHA-256          │ SAN (names the certificate is       │
+│   │                             │         │      │        │                 │                    │            │                  │ valid for)                          │
+├───┼─────────────────────────────┼─────────┼──────┼────────┼─────────────────┼────────────────────┼────────────┼──────────────────┼─────────────────────────────────────┤
+│ 1 │ kdash-secrets-live-mismatch │ tls.crt │ CA   │ EC 256 │ tls.key present │ -                  │ manual     │ 42ff18a196e38247 │ kdash-secrets-live-                 │
+│   │                             │         │      │        │                 │                    │            │                  │ match.example.invalid               │
+│ 2 │ kdash-secrets-live-valid    │ tls.crt │ CA   │ EC 256 │ tls.key present │ -                  │ manual     │ 42ff18a196e38247 │ kdash-secrets-live-                 │
+│   │                             │         │      │        │                 │                    │            │                  │ match.example.invalid               │
+└───┴─────────────────────────────┴─────────┴──────┴────────┴─────────────────┴────────────────────┴────────────┴──────────────────┴─────────────────────────────────────┘
+
+WHERE EACH SECRET IS USED  2 uses   one row per workload and way of use; volumes follow a rotation by themselves, env and subPath need a restart
+┌───────────────────────────┬───────────────────────────────┬────────────────────┬────────┬───────────┬────────────────────────────────┬──────┬──────────────────────────┐
+│ SECRET                    │ USED BY                       │ SERVICE            │ HOW    │ CONTAINER │ FILES IN THE CONTAINER         │ PODS │ AFTER A ROTATION         │
+├───────────────────────────┼───────────────────────────────┼────────────────────┼────────┼───────────┼────────────────────────────────┼──────┼──────────────────────────┤
+│ kdash-secrets-live-opaque │ pod/kdash-secrets-live-       │ kdash-secrets-live │ env    │ consumer  │ $SYNTHETIC_SECRET <- canary    │    1 │ ● restart needed (env)   │
+│                           │ consumer                      │                    │        │           │                                │      │                          │
+│ kdash-secrets-live-valid  │ pod/kdash-secrets-live-       │ kdash-secrets-live │ volume │ consumer  │ /fixture/tls/{tls.crt,tls.key} │    1 │ ● auto-sync by the       │
+│                           │ consumer                      │                    │        │           │                                │      │ kubelet                  │
+Y secrets | / search | > export | Enter run checks | r re-read | C certs (endpoints, nodes) | M fmea | K check | j/k scroll | h/l pan (wide tables) | : commands | q quit
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-fmea_kdash-e2e_20261216-180340.log | ● LIVE 18:03:46  next 1s  data 1s old  fetch 0.0s  AUDITED | ? help
+
+================================================================================
+ THE WHOLE SECRETS MAP VIEW (84 lines, every line and column - nothing cut)
+================================================================================
+ SECRETS   certificates and keys in Secrets: expiry, who manages them, who uses them and where the files are - values are never read
+
+  0 EXPIRED   2 CRITICAL (<= 7 d)   0 WARNING (<= 30 d)   2 certificates   3 secrets   user system:admin - read 19s ago - r re-reads
+
+ACCESS   user system:admin, scope kdash-e2e - only what your RBAC allows is read
+┌───────────┬────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ SOURCE    │ ACCESS │ USED FOR                                                                                                            │
+├───────────┼────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ secrets   │ ● ok   │ names, types, key names, certificates (private keys and other values are dropped by kubectl before kdash sees them) │
+│ pods      │ ● ok   │ volume mounts, env, envFrom, imagePullSecrets, node and pod UID (host path)                                         │
+│ ingresses │ ● ok   │ TLS secretName per host                                                                                             │
+│ services  │ ● ok   │ which Services front the workloads that use a Secret                                                                │
+└───────────┴────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+CERTIFICATES IN SECRETS  2 certificates   soonest expiry first; "#2" after a key = further certificate in the same file (its chain)
+┌───┬──────────┬──────┬──────────────────┬─────────────────────────────┬─────────┬──────────────────────────────────────────┬────────┬─────────────────────────────────┐
+│ # │ STATE    │ DAYS │ EXPIRES (UTC)    │ SECRET                      │ KEY     │ SUBJECT (CN)                             │ ISSUER │ USED BY                         │
+├───┼──────────┼──────┼──────────────────┼─────────────────────────────┼─────────┼──────────────────────────────────────────┼────────┼─────────────────────────────────┤
+│ 1 │ CRITICAL │    1 │ 2026-12-18 11:47 │ kdash-secrets-live-mismatch │ tls.crt │ kdash-secrets-live-match.example.invalid │ (self) │ no pod or ingress               │
+│ 2 │ CRITICAL │    1 │ 2026-12-18 11:47 │ kdash-secrets-live-valid    │ tls.crt │ kdash-secrets-live-match.example.invalid │ (self) │ pod/kdash-secrets-live-consumer │
+└───┴──────────┴──────┴──────────────────┴─────────────────────────────┴─────────┴──────────────────────────────────────────┴────────┴─────────────────────────────────┘
+
+CERTIFICATE DETAILS   same # as above; CHAIN = is it signed by the ca.crt or the intermediates stored with it; the private key is never read
+┌───┬─────────────────────────────┬─────────┬──────┬────────┬─────────────────┬────────────────────┬────────────┬──────────────────┬─────────────────────────────────────┐
+│ # │ SECRET                      │ KEY     │ ROLE │ ALGO   │ PRIVATE KEY     │ CHAIN (signatures) │ MANAGED BY │ SHA-256          │ SAN (names the certificate is       │
+│   │                             │         │      │        │                 │                    │            │                  │ valid for)                          │
+├───┼─────────────────────────────┼─────────┼──────┼────────┼─────────────────┼────────────────────┼────────────┼──────────────────┼─────────────────────────────────────┤
+│ 1 │ kdash-secrets-live-mismatch │ tls.crt │ CA   │ EC 256 │ tls.key present │ -                  │ manual     │ 42ff18a196e38247 │ kdash-secrets-live-                 │
+│   │                             │         │      │        │                 │                    │            │                  │ match.example.invalid               │
+│ 2 │ kdash-secrets-live-valid    │ tls.crt │ CA   │ EC 256 │ tls.key present │ -                  │ manual     │ 42ff18a196e38247 │ kdash-secrets-live-                 │
+│   │                             │         │      │        │                 │                    │            │                  │ match.example.invalid               │
+└───┴─────────────────────────────┴─────────┴──────┴────────┴─────────────────┴────────────────────┴────────────┴──────────────────┴─────────────────────────────────────┘
+
+WHERE EACH SECRET IS USED  2 uses   one row per workload and way of use; volumes follow a rotation by themselves, env and subPath need a restart
+┌───────────────────────────┬───────────────────────────────┬────────────────────┬────────┬───────────┬────────────────────────────────┬──────┬──────────────────────────┐
+│ SECRET                    │ USED BY                       │ SERVICE            │ HOW    │ CONTAINER │ FILES IN THE CONTAINER         │ PODS │ AFTER A ROTATION         │
+├───────────────────────────┼───────────────────────────────┼────────────────────┼────────┼───────────┼────────────────────────────────┼──────┼──────────────────────────┤
+│ kdash-secrets-live-opaque │ pod/kdash-secrets-live-       │ kdash-secrets-live │ env    │ consumer  │ $SYNTHETIC_SECRET <- canary    │    1 │ ● restart needed (env)   │
+│                           │ consumer                      │                    │        │           │                                │      │                          │
+│ kdash-secrets-live-valid  │ pod/kdash-secrets-live-       │ kdash-secrets-live │ volume │ consumer  │ /fixture/tls/{tls.crt,tls.key} │    1 │ ● auto-sync by the       │
+│                           │ consumer                      │                    │        │           │                                │      │ kubelet                  │
+└───────────────────────────┴───────────────────────────────┴────────────────────┴────────┴───────────┴────────────────────────────────┴──────┴──────────────────────────┘
+
+FILES ON THE NODES  1 file   tmpfs under /var/lib/kubelet, readable by root on that node; THIS HOST compares the file with the Secret when kdash runs there
+┌──────────────────────────┬─────────────────────────────┬────────────┬─────────────────┬────────────────────────────────────────────────────────────────────────────────┐
+│ SECRET                   │ POD                         │ NODE       │ THIS HOST       │ KUBELET PATH ON THE NODE                                                       │
+├──────────────────────────┼─────────────────────────────┼────────────┼─────────────────┼────────────────────────────────────────────────────────────────────────────────┤
+│ kdash-secrets-live-valid │ kdash-secrets-live-consumer │ kdash-node │ ● not this host │ /var/lib/kubelet/pods/cda753fe-b408-4b8d-b516-c3820c9d0549/volumes/            │
+│                          │                             │            │                 │ kubernetes.io~secret/public-tls                                                │
+└──────────────────────────┴─────────────────────────────┴────────────┴─────────────────┴────────────────────────────────────────────────────────────────────────────────┘
+
+ALL SECRETS  3 secrets   what each Secret holds, by key name and kind; Helm release payloads are left out
+┌─────────────────────────────┬───────────────────┬─────┬────────────┬───────┬─────────┬─────────────────┬─────────────────────────────────────────────────────────────┐
+│ SECRET                      │ TYPE              │ AGE │ MANAGED BY │ CERTS │ USED BY │ NOTE            │ KEYS (name = kind, size) - never the value                  │
+├─────────────────────────────┼───────────────────┼─────┼────────────┼───────┼─────────┼─────────────────┼─────────────────────────────────────────────────────────────┤
+│ kdash-secrets-live-mismatch │ kubernetes.io/tls │  0d │ manual     │     1 │       0 │ unused in scope │ tls.crt = cert, 738 B; tls.key = private key (PKCS8), 243 B │
+│ kdash-secrets-live-opaque   │ Opaque            │  0d │ manual     │     0 │       1 │ -               │ canary = value, 42 B                                        │
+│ kdash-secrets-live-valid    │ kubernetes.io/tls │  0d │ manual     │     1 │       1 │ -               │ tls.crt = cert, 738 B; tls.key = private key (PKCS8), 243 B │
+└─────────────────────────────┴───────────────────┴─────┴────────────┴───────┴─────────┴─────────────────┴─────────────────────────────────────────────────────────────┘
+
+FINDINGS  2 findings   Enter runs the read commands of a row; CHANGE commands are only printed
+┌───┬──────────┬─────────────────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ # │ SEVERITY │ SECRET                      │ FINDING                                                                                           │
+├───┼──────────┼─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 1 │ CRITICAL │ kdash-secrets-live-mismatch │ CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed by hand │
+│ 2 │ CRITICAL │ kdash-secrets-live-valid    │ CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed by hand │
+└───┴──────────┴─────────────────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  read = only reads, CHANGE = modifies the cluster or a node (printed only)  -  Enter runs the read commands of a finding now
+
+  #1  CRITICAL  kdash-e2e/kdash-secrets-live-mismatch  CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed
+      read   kubectl --context kdash-local -n kdash-e2e describe secret kdash-secrets-live-mismatch  # type, key names and sizes (never the values)
+      read   kubectl --context kdash-local -n kdash-e2e get secret kdash-secrets-live-mismatch -o custom-columns=NAME:.metadata.name,TYPE:.type,OWNER:.metadata.ownerReferences[*].name,CREATED:.metadata.creationTimestamp  # type, owner and age
+      note   inspect the certificate: kubectl --context kdash-local -n kdash-e2e get secret kdash-secrets-live-mismatch -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -noout -subject -issuer -dates
+      note   cert-manager: cmctl renew <certificate> -n kdash-e2e (or delete the Secret: it is issued again). By hand: replace it with the next line
+      CHANGE kubectl --context kdash-local -n kdash-e2e create secret tls kdash-secrets-live-mismatch --cert=NEW.crt --key=NEW.key --dry-run=client -o yaml | kubectl apply -f -  # then restart the workloads marked "restart needed" in WHERE USED
+
+  #2  CRITICAL  kdash-e2e/kdash-secrets-live-valid  CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed
+      read   kubectl --context kdash-local -n kdash-e2e describe secret kdash-secrets-live-valid  # type, key names and sizes (never the values)
+      read   kubectl --context kdash-local -n kdash-e2e get secret kdash-secrets-live-valid -o custom-columns=NAME:.metadata.name,TYPE:.type,OWNER:.metadata.ownerReferences[*].name,CREATED:.metadata.creationTimestamp  # type, owner and age
+      note   inspect the certificate: kubectl --context kdash-local -n kdash-e2e get secret kdash-secrets-live-valid -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -noout -subject -issuer -dates
+      note   cert-manager: cmctl renew <certificate> -n kdash-e2e (or delete the Secret: it is issued again). By hand: replace it with the next line
+      CHANGE kubectl --context kdash-local -n kdash-e2e create secret tls kdash-secrets-live-valid --cert=NEW.crt --key=NEW.key --dry-run=client -o yaml | kubectl apply -f -  # then restart the workloads marked "restart needed" in WHERE USED
+
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view ACCESS (: access) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:53 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:49 IST
+┌─ SCOPE ────────────────────────────────────────────────┬─ POD HEALTH ───────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                       │ ! pods 4/6 ready   restarts 31             │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 30s/30s   session 18:02:16 up 1m33s      │ OOM risk 0   OOMKilled 0   no-limit 1      │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└────────────────────────────────────────────────────────┴────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 30s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ ACCESS   what you may read, checked with kubectl auth whoami / can-i - every FMEA check runs only where this allows
+
+Checking your access ...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+M fmea | / search | > export | : access | Enter run checks | t kind | s sort AP/RPN/S | r re-score | K check | C certs | R runbooks | j/k scroll | h/l pan | q quit
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-secrets_kdash-e2e_20261216-180346.log | ○ LIVE 18:03:53  next 2s  data 6s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE ACCESS VIEW (3 lines, every line and column - nothing cut)
+================================================================================
+ ACCESS   what you may read, checked with kubectl auth whoami / can-i - every FMEA check runs only where this allows
+
+Checking your access ...
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : namespace list | 6 of 6
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:04:04 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (49 rows, as you saw it)
+================================================================================
+ KDASH │ SELECT NAMESPACE │ context kdash-local                                                                                                   6 of 6 │ now: kdash-e2e
+ namespaces from the API   ● 6 you can open   ● 0 no access
+ / filters by name   recent namespaces are listed first
+┌─────┬────────────────────────────┬─────────────┬───────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   # │ NAMESPACE                  │ ACCESS      │  PODS │ NOTE                                                                                                         │
+├─────┼────────────────────────────┼─────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│   1 │ kdash-e2e                  │ open        │     5 │ current, recent                                                                                              │
+│   2 │ default                    │ open        │     - │                                                                                                              │
+│   3 │ kdash-e2e-secrets-keycheck │ open        │     - │                                                                                                              │
+│   4 │ kube-node-lease            │ open        │     - │                                                                                                              │
+│   5 │ kube-public                │ open        │     - │                                                                                                              │
+│   6 │ kube-system                │ open        │     3 │                                                                                                              │
+└─────┴────────────────────────────┴─────────────┴───────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+── choose a namespace ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 1 / 6 · audited ──
+┌─ MOVE ──────────────────┬─ FIND ────────────────────┬─ LEAVE ────────────────────────────┬─ CHOOSE ───────────────────────────────────────────────────────────────────┐
+│ j/k ↑↓     move         │ /  filter by name         │ q / Esc  cancel, stay on kdash-e2e │ Enter  open kdash-e2e                                                      │
+│ PgUp/PgDn  page         │ t  type a name not listed │ Q        quit kdash                │ A      all namespaces at once                                              │
+│ g / G      first / last │ r  re-check access        │ >        export to a log           │ d      open kdash-e2e + always use it for kdash-local                      │
+│ 12         go to row 12 │    6 namespaces           │          n reopens this list       │ x      forget the default (none saved)                                     │
+└─────────────────────────┴───────────────────────────┴────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+ THE WHOLE NAMESPACE LIST (7 lines, every line and column - nothing cut)
+================================================================================
+#  NAMESPACE                   ACCESS  PODS  NOTE
+1  kdash-e2e                   open    5     current, recent
+2  default                     open    -
+3  kdash-e2e-secrets-keycheck  open    -
+4  kube-node-lease             open    -
+5  kube-public                 open    -
+6  kube-system                 open    3
+
+# end of export
+
+# kdash 4.40.1 - quick export (key >)
+# screen   : pod list | 6 of 6 pods | sort name
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:04:08 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH │ SELECT POD │ READ-ONLY │ context kdash-local │ namespace kdash-e2e                                                                                   6 of 6 pods
+ pods    ● CrashLoopBackOff 1  ● Pending 1  ● Running 3  ● Succeeded 1
+ / search   view all (u)   X enables shell / upload / download   sort name
+┌─────────────────────────────────────────────────────────────────────────────┬──────────────────┬───────┬─────┬────────┬─────────┬───────┬─────────────────────────────┐
+│ POD                                                                         │ STATUS           │ READY │ RST │    CPU │     MEM │  %LIM │ NODE                        │
+├─────────────────────────────────────────────────────────────────────────────┼──────────────────┼───────┼─────┼────────┼─────────┼───────┼─────────────────────────────┤
+│ app-server-678fc869dd-5klc9                                                 │ Running          │ 2/2   │   0 │     2m │     0Mi │    0% │ kdash-node                  │
+│ app-server-678fc869dd-vtr2x                                                 │ Running          │ 2/2   │   0 │     2m │     0Mi │    0% │ kdash-node                  │
+│ completed-check-vxjp9                                                       │ Succeeded        │ 0/1   │   0 │      - │       - │     - │ kdash-node                  │
+│ kdash-secrets-live-consumer                                                 │ Running          │ 1/1   │   0 │     0m │     0Mi │     - │ kdash-node                  │
+│ z-crash                                                                     │ CrashLoopBackOff │ 0/1   │  31 │      - │       - │     - │ kdash-node  last-exit Error │
+│ z-pending                                                                   │ Pending          │ 0/1   │   0 │      - │       - │     - │ (unscheduled)               │
+└─────────────────────────────────────────────────────────────────────────────┴──────────────────┴───────┴─────┴────────┴─────────┴───────┴─────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+── 1 / 6   1 failing   1 pending / starting ──────────────────────────────────────────────────────────────────────────────────────────────────────── live · refresh 2s ──
+┌─ MOVE ──────────────────┬─ FIND ─────────────┬─ INSPECT ───────────────────┬─ SHELL · FILES ─────┬─ LEAVE ────────────────────────────────────────────────────────────┐
+│ j/k ↑↓     move         │ /  search          │ Enter  summary              │ S  shell            │ q / Q  back / quit                                                 │
+│ PgUp/PgDn  page         │ u  needs attention │ l / p  logs / previous logs │ U  upload           │ >      export to a log                                             │
+│ g / G      first / last │ s  sort: name      │ d / e  describe / events    │ D  download         │ r      refresh now                                                 │
+│ 12         go to row 12 │ F  filters         │ w / c  why / containers     │ X  enable S / U / D │ ?      all keys                                                    │
+└─────────────────────────┴────────────────────┴─────────────────────────────┴─────────────────────┴────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+ THE WHOLE POD LIST (7 lines, every line and column - nothing cut)
+================================================================================
+POD                          STATUS            READY  RESTARTS  CPU  MEM  %LIMIT  NODE
+app-server-678fc869dd-5klc9  Running           2/2    0         2m   0Mi  0%      kdash-node
+app-server-678fc869dd-vtr2x  Running           2/2    0         2m   0Mi  0%      kdash-node
+completed-check-vxjp9        Succeeded         0/1    0         -    -    -       kdash-node
+kdash-secrets-live-consumer  Running           1/1    0         0m   0Mi  -       kdash-node
+z-crash                      CrashLoopBackOff  0/1    31        -    -    -       kdash-node  last-exit Error
+z-pending                    Pending           0/1    0         -    -    -       (unscheduled)
+
+# end of export

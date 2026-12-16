@@ -1,0 +1,7 @@
+POD,NODE,WORKLOAD,NET_RX_Bps,NET_TX_Bps,DISK_R_Bps,DISK_W_Bps,DISK_R_IOPS,DISK_W_IOPS
+app-server-678fc869dd-5klc9,kdash-node,Deployment/app-server,,,,,,
+app-server-678fc869dd-vtr2x,kdash-node,Deployment/app-server,,,,,,
+completed-check-vxjp9,kdash-node,Job/completed-check,,,,,,
+kdash-secrets-live-consumer,kdash-node,Pod/kdash-secrets-live-consumer,,,,,,
+z-crash,kdash-node,Pod/z-crash,,,,,,
+z-pending,(unscheduled),Pod/z-pending,,,,,,

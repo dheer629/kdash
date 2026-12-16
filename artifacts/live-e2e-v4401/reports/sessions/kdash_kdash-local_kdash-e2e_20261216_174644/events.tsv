@@ -1,0 +1,3 @@
+EPOCH	SEVERITY	KIND	OBJECT	MESSAGE
+1797423404	info	SESSION	kdash-e2e	kdash 4.40.1 started on vm by kdtest - filter .*
+1797423438	info	SESSION	kdash-e2e	kdash stopped after 34s

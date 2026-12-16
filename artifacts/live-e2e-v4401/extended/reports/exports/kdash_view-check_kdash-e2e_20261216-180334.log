@@ -1,0 +1,68 @@
+# kdash 4.40.1 - quick export (key >)
+# screen   : dashboard, view CHECK NOW (K) | pod filter .* | sort cpu
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:03:35 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 18:03:34 IST
+┌─ SCOPE ────────────────────────────────────────────────┬─ POD HEALTH ───────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort cpu ▼ high first                       │ ! pods 4/6 ready   restarts 31             │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 2s  spec 15s/30s   session 18:02:16 up 1m18s      │ OOM risk 0   OOMKilled 0   no-limit 1      │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└────────────────────────────────────────────────────────┴────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 15s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ CHECK NOW   everything kdash can see that is wrong right now - most severe first, with the commands to check and fix it
+
+Checking API, nodes, pods, services, storage, certificates, Secrets and etcd snapshots...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+K check | / search | > export | Enter run checks | L login | 8 services | 9 storage | E events | ! why | C certs | R runbooks [ ] | M fmea | Y secrets | j/k scroll | h/l›
+ exported to /var/tmp/kdash-extended-exports-urfgi4ly/kdash_view-runbook_kdash-e2e_20261216-180329.log | ● LIVE 18:03:34  next 1s  data 1s old  fetch 0.0s  AUDITED
+
+================================================================================
+ THE WHOLE CHECK NOW VIEW (3 lines, every line and column - nothing cut)
+================================================================================
+ CHECK NOW   everything kdash can see that is wrong right now - most severe first, with the commands to check and fix it
+
+Checking API, nodes, pods, services, storage, certificates, Secrets and etcd snapshots...
+
+# end of export

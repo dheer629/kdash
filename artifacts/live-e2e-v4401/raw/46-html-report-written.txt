@@ -1,0 +1,50 @@
+ KDASH │ SELECT POD │ READ-ONLY │ context kdash-local │ namespace kdash-e2e                                                                                   1 of 6 pods
+ pods    ● CrashLoopBackOff 1  ● Pending 1  ● Running 3  ● Succeeded 1
+ filter app-server-678fc869dd-5klc9   view all (u)   X enables shell / upload / download   sort name
+┌─────────────────────────────────────────────────────────────────────────────┬──────────────────┬───────┬─────┬────────┬─────────┬───────┬─────────────────────────────┐
+│ POD                                                                         │ STATUS           │ READY │ RST │    CPU │     MEM │  %LIM │ NODE                        │
+├─────────────────────────────────────────────────────────────────────────────┼──────────────────┼───────┼─────┼────────┼─────────┼───────┼─────────────────────────────┤
+│ app-server-678fc869dd-5klc9                                                 │ Running          │ 2/2   │   0 │     2m │     0Mi │    0% │ kdash-node                  │
+└─────────────────────────────────────────────────────────────────────────────┴──────────────────┴───────┴─────┴────────┴─────────┴───────┴─────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+── 1 / 1   1 failing   1 pending / starting ──────────────────────────────────────────────────────────────────────────────────────────────────────── live · refresh 3s ──
+┌─ MOVE ──────────────────┬─ FIND ─────────────┬─ INSPECT ───────────────────┬─ SHELL · FILES ─────┬─ LEAVE ────────────────────────────────────────────────────────────┐
+│ j/k ↑↓     move         │ /  search          │ Enter  summary              │ S  shell            │ q / Q  back / quit                                                 │
+│ PgUp/PgDn  page         │ u  needs attention │ l / p  logs / previous logs │ U  upload           │ >      export to a log                                             │
+│ g / G      first / last │ s  sort: name      │ d / e  describe / events    │ D  download         │ r      refresh now                                                 │
+│ 12         go to row 12 │ F  filters         │ w / c  why / containers     │ X  enable S / U / D │ ?      all keys                                                    │
+└─────────────────────────┴────────────────────┴─────────────────────────────┴─────────────────────┴────────────────────────────────────────────────────────────────────┘

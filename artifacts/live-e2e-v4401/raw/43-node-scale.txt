@@ -1,0 +1,50 @@
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e                                                          read-only │ audited │ Dheeraj V
+  1 PODS   2 NODE POOLS   3 WORKLOADS   4 IP POOL   5 MEMORY   6 NET & DISK IO   7 ALERTS   8 SVCS   9 STOR   E EVENTS   ! WHY   2026-12-16 17:43:32 IST
+┌─ SCOPE ────────────────────────────────────────────────┬─ POD HEALTH ───────────────────────────────┬─ USAGE vs LIMITS ───────────────────┬─ WORKLOADS · EVENTS ───────┐
+│ match .*   sort mem ▲ low first                        │ ! pods 4/6 ready   restarts 27             │ cpu      4m ░░░░░░░░   1% lim       │ workloads 5                │
+│ poll 3s  spec 25s/30s   session 17:40:07 up 3m25s      │ OOM risk 0   OOMKilled 0   no-limit 1      │ mem     0Mi ░░░░░░░░   0% lim       │ events 15m ! 0  ^ 0        │
+└────────────────────────────────────────────────────────┴────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────┘
+ DATA ● pods fresh 25s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ NODE POOLS   this namespace vs the whole cluster, per pool and worker node
+┌─ NAMESPACE vs CLUSTER ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ namespace  6 pods on 1 of 1 nodes   mem used 0Mi  req 36Mi  lim 288Mi   cpu used 4m  req 65m  lim 650m                                                                 │
+│ cluster    1 nodes  2 pools   alloc mem 8024Mi  cpu 2000m   used mem 1787Mi (22.3%)  cpu 1288m (64.4%)                                                                 │
+│ requests   9 pods in 2 namespaces   requested mem 182Mi (2.3% of cluster)  cpu 360m (18.0%)   used mem 40Mi  cpu 9m (pod metrics)                                      │
+│            namespace share of cluster   mem used 0.0%  req 0.4%   cpu used 0.2%  req 3.2%   pool label node-role                                                       │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+► NAMESPACE vs CLUSTER  share of pool allocatable:   █ used   ▒ requested, not used   ░ free   zoom off - Z: auto zoom
+POOL [ns nodes/all]                 ALLOC │ THIS NAMESPACE  kdash-e2e                        used / req  │ WHOLE CLUSTER  all namespaces                    used / req
+role:control-plane [1/1]    mem    8024Mi │ ▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.0% /  0.4% │ ██████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  22.3% /  2.2%
+                            cpu     2000m │ █▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.2% /  3.0% │ ████████████████████████████░░░░░░░░░░░░░░░░  64.4% / 17.8%
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CLUSTER TOTAL               mem    8024Mi │ ▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.0% /  0.4% │ ██████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  22.3% /  2.3%
+                            cpu     2000m │ █▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.2% /  3.2% │ ████████████████████████████░░░░░░░░░░░░░░░░  64.4% / 18.0%
+
+► WORKER NODES RUNNING THIS NAMESPACE  grouped by pool ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 │       CPU millicores       │                   MEMORY GiB                   │             node memory
+POOL [ns nodes/all] / NODE STATUS    PODS ns/all │ nsUsed  nsReq  alloc   %al │  nsUsed   nsReq   nsLim   alloc   %al node% clReq% │ █ ns ▓ other ns used ░ free
+► role:control-plane [1/1]                   5/8 │      4     60   2000   0.2 │     0.0     0.0     0.2     7.8   0.0  22.3    2.2 │ ▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░
+  kdash-node               Ready             5/8 │      4     60   2000   0.2 │     0.0     0.0     0.2     7.8   0.0  22.3    2.2 │ ▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░
+      ip 192.0.2.2   podCIDR 10.42.0.0/24   roles control-plane   ns-ready 4/5   ns-restarts 27   namespaces 2   cluster-req mem 178Mi cpu 355m   node-cpu 1288m (64%)   ›
+
+► unscheduled pods                           1/1 │      -      5      -     - │       -     0.0     0.0       -     -     -      - │ n/a
+  (unscheduled)            -                 1/1 │      -      5      -     - │       -     0.0     0.0       -     -     -      - │ n/a
+      ip -   podCIDR -   roles -   ns-ready 0/1   ns-restarts 0   namespaces 1   cluster-req mem 4Mi cpu 5m
+
+► NAMESPACES  usage and requests of each namespace in the cluster (top 20 by sort key) - bar: share of the memory used by all of them
+  NAMESPACE                           PODS rdy  WKLD NODES  CPU used   CPU req  MEM used   MEM req   MEM lim   %used  %clMem │ share of memory used
+  ► kdash-e2e                              3/5     4     1        2m       60m       1Mi      32Mi     256Mi     2.5     0.4 │ █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+  kube-system                              4/4     4     1        7m      300m      39Mi     150Mi    30.0Gi    97.5     1.9 │ █████████████████████████████░
+
+
+
+
+
+
+
+
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+NAMESPACE (1 nodes)                            6 │      4     65   2000   0.2 │     0.0     0.0     0.3     7.8   0.0  22.3      - │ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+ legend nsUsed/nsReq/nsLim = this namespace.  alloc = allocatable.  %al = namespace share.  node% = whole node used.  clReq% = requested by all namespaces.
+ NODE POOLS bars: true scale | ○ LIVE 17:43:33  next 1s  data 2s old  spec 26/30s  fetch 0.0s  poll 3s  AUDITED | nodes | ? help  1-9 view  n ns  s sort(mem rev)

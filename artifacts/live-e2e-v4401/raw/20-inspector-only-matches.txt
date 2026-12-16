@@ -1,0 +1,50 @@
+ KDASH │ POD DETAIL │ kdash-local │ kdash-e2e                                                                                                                        LOGS
+┌─ LOGS ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── READ-ONLY / audited ─┐
+│ POD        app-server-678fc869dd-5klc9                                                                                                                                │
+│ CONTAINER  app   ● Running   ready   restarts 0   busybox:1.36                                                                                                        │
+└─ rows 1-38 / 1758 · 1758 shown · only /WARN (1758) · 3516 lines 397.5 KiB since 2026-12-16 16:43:58, whole log: 3 rotated files from kdash-node + the current~ ───────┘
+2026-12-16T16:43:58.309000517+05:30 2026-12-16T11:13:58+00:00 WARN request=0 demonstration warning from live workload
+2026-12-16T16:44:00.31013182+05:30 2026-12-16T11:14:00+00:00 WARN request=1 demonstration warning from live workload
+2026-12-16T16:44:02.315152812+05:30 2026-12-16T11:14:02+00:00 WARN request=2 demonstration warning from live workload
+2026-12-16T16:44:04.314820797+05:30 2026-12-16T11:14:04+00:00 WARN request=3 demonstration warning from live workload
+2026-12-16T16:44:06.315650888+05:30 2026-12-16T11:14:06+00:00 WARN request=4 demonstration warning from live workload
+2026-12-16T16:44:08.316679043+05:30 2026-12-16T11:14:08+00:00 WARN request=5 demonstration warning from live workload
+2026-12-16T16:44:10.317820212+05:30 2026-12-16T11:14:10+00:00 WARN request=6 demonstration warning from live workload
+2026-12-16T16:44:12.319017507+05:30 2026-12-16T11:14:12+00:00 WARN request=7 demonstration warning from live workload
+2026-12-16T16:44:14.32156582+05:30 2026-12-16T11:14:14+00:00 WARN request=8 demonstration warning from live workload
+2026-12-16T16:44:16.322007533+05:30 2026-12-16T11:14:16+00:00 WARN request=9 demonstration warning from live workload
+2026-12-16T16:44:18.323711632+05:30 2026-12-16T11:14:18+00:00 WARN request=10 demonstration warning from live workload
+2026-12-16T16:44:20.325045529+05:30 2026-12-16T11:14:20+00:00 WARN request=11 demonstration warning from live workload
+2026-12-16T16:44:22.325378762+05:30 2026-12-16T11:14:22+00:00 WARN request=12 demonstration warning from live workload
+2026-12-16T16:44:24.327630435+05:30 2026-12-16T11:14:24+00:00 WARN request=13 demonstration warning from live workload
+2026-12-16T16:44:26.327807692+05:30 2026-12-16T11:14:26+00:00 WARN request=14 demonstration warning from live workload
+2026-12-16T16:44:28.329540713+05:30 2026-12-16T11:14:28+00:00 WARN request=15 demonstration warning from live workload
+2026-12-16T16:44:30.330051172+05:30 2026-12-16T11:14:30+00:00 WARN request=16 demonstration warning from live workload
+2026-12-16T16:44:32.331064507+05:30 2026-12-16T11:14:32+00:00 WARN request=17 demonstration warning from live workload
+2026-12-16T16:44:34.331615198+05:30 2026-12-16T11:14:34+00:00 WARN request=18 demonstration warning from live workload
+2026-12-16T16:44:36.332527549+05:30 2026-12-16T11:14:36+00:00 WARN request=19 demonstration warning from live workload
+2026-12-16T16:44:38.333707687+05:30 2026-12-16T11:14:38+00:00 WARN request=20 demonstration warning from live workload
+2026-12-16T16:44:40.334422143+05:30 2026-12-16T11:14:40+00:00 WARN request=21 demonstration warning from live workload
+2026-12-16T16:44:42.335165853+05:30 2026-12-16T11:14:42+00:00 WARN request=22 demonstration warning from live workload
+2026-12-16T16:44:44.338865978+05:30 2026-12-16T11:14:44+00:00 WARN request=23 demonstration warning from live workload
+2026-12-16T16:44:46.337149812+05:30 2026-12-16T11:14:46+00:00 WARN request=24 demonstration warning from live workload
+2026-12-16T16:44:48.3377108+05:30 2026-12-16T11:14:48+00:00 WARN request=25 demonstration warning from live workload
+2026-12-16T16:44:50.338859935+05:30 2026-12-16T11:14:50+00:00 WARN request=26 demonstration warning from live workload
+2026-12-16T16:44:52.339674298+05:30 2026-12-16T11:14:52+00:00 WARN request=27 demonstration warning from live workload
+2026-12-16T16:44:54.34076516+05:30 2026-12-16T11:14:54+00:00 WARN request=28 demonstration warning from live workload
+2026-12-16T16:44:56.342799956+05:30 2026-12-16T11:14:56+00:00 WARN request=29 demonstration warning from live workload
+2026-12-16T16:44:58.343483041+05:30 2026-12-16T11:14:58+00:00 WARN request=30 demonstration warning from live workload
+2026-12-16T16:45:00.344547789+05:30 2026-12-16T11:15:00+00:00 WARN request=31 demonstration warning from live workload
+2026-12-16T16:45:02.346178638+05:30 2026-12-16T11:15:02+00:00 WARN request=32 demonstration warning from live workload
+2026-12-16T16:45:04.346246935+05:30 2026-12-16T11:15:04+00:00 WARN request=33 demonstration warning from live workload
+2026-12-16T16:45:06.347249919+05:30 2026-12-16T11:15:06+00:00 WARN request=34 demonstration warning from live workload
+2026-12-16T16:45:08.348547519+05:30 2026-12-16T11:15:08+00:00 WARN request=35 demonstration warning from live workload
+2026-12-16T16:45:10.349684658+05:30 2026-12-16T11:15:10+00:00 WARN request=36 demonstration warning from live workload
+2026-12-16T16:45:12.350892198+05:30 2026-12-16T11:15:12+00:00 WARN request=37 demonstration warning from live workload
+┌─ PANES ─────┬─ LOGS ────────┬─ ATTACH ──────┬─ READ ───────┬─ MOVE ────────────────┬─ FIND ──────────────┬─ OTHER ────────────────────────────────────────────────────┐
+│ s  summary  │ l  logs       │ S  shell      │ W  wrap off  │ j/k         scroll    │ /    find           │ r  reload                                                  │
+│ d  describe │ p  prev logs  │ U  upload     │ J  JSON on   │ g/G         top / end │ &    only matches   │ ?  keys                                                    │
+│ e  events   │ c  container  │ D  download   │ L  level all │ left/right  pan       │ n/N  next / prev    │ q  back                                                    │
+│ !  why      │ f  follow off │ >  export log │ +  4x lines  │ A           all lines │ F    all pods' logs │ Q  quit                                                    │
+└─────────────┴───────────────┴───────────────┴──────────────┴───────────────────────┴─────────────────────┴────────────────────────────────────────────────────────────┘
+ match 1/1758
