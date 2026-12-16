@@ -31,7 +31,10 @@ and ShellCheck 0.9.0.
 - `tests/test-transfer.sh` and `tests/test-transfer-verification.sh` fail in
   this workspace. They fail the same way on the unchanged 4.39.0 `main`: the
   workspace's `tar` saves archived symbolic links as plain files, and these
-  suites check links. GitHub CI runs them with the standard `tar`.
+  suites check links.
+- GitHub CI on the pull request (Ubuntu runner, standard `tar`) passes all 21
+  fixture suites, including both transfer suites and the uninstaller suite. Its
+  only failure is the pending live evidence below.
 - ShellCheck at warning level: no findings in `kdash`. The installer has
   one SC1090 notice for its configuration `source`, as 4.39.0 had.
 - Clean install, twice, for a new user with its own aliases in `~/.bashrc`:
