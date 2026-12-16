@@ -1,0 +1,173 @@
+# kdash 4.40.1 - quick export (key >)
+# screen   : pod detail, pane describe | pod kdash-e2e/app-server-678fc869dd-5klc9 | container app
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:05:03 +0530 by kdtest on vm (session 20261216-180412-13485)
+# note     : logs and describe output can hold sensitive values (tokens, addresses, payloads) - review before sharing
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (50 rows, as you saw it)
+================================================================================
+ KDASH │ POD DETAIL │ kdash-local │ kdash-e2e                                                                                                                    DESCRIBE
+┌─ DESCRIBE ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── READ-ONLY / audited ─┐
+│ POD        app-server-678fc869dd-5klc9                                                                                                                                │
+│ CONTAINER  app   ● Running   ready   restarts 0   busybox:1.36                                                                                                        │
+└─ rows 1-38 / 107 · 107 lines ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+Name:             app-server-678fc869dd-5klc9
+Namespace:        kdash-e2e
+Priority:         0
+Service Account:  default
+Node:             kdash-node/192.0.2.2
+Start Time:       Wed, 16 Dec 2026 16:43:57 +0530
+Labels:           app=kdash-e2e
+                  pod-template-hash=678fc869dd
+                  role=server
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.35
+IPs: ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  IP:           10.42.0.35
+Controlled By:  ReplicaSet/app-server-678fc869dd
+Containers: ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  app:
+    Container ID:  containerd://df1dbe561e304d88dfe178dc7f04632d4cf690ae57d77d3908e7c7cf737abb24
+    Image:         busybox:1.36
+    Image ID:      docker.io/library/busybox@sha256:bc3d0bb4fec745d614c4ed21c96250013cee451fd6a97a589d9080ea355e7316
+    Port:          8080/TCP
+    Host Port:     0/TCP
+    Command:
+      sh
+      -c
+    Args:
+      mkdir -p /tmp/kdash-transfer /data
+      printf 'live Kubernetes dashboard validation\n' > /data/index.html
+      printf 'seed file from a real running container\n' > /tmp/kdash-transfer/seed.txt
+      httpd -p 8080 -h /data
+      i=0
+      while :; do
+        echo "$(date -Iseconds) INFO request=$i service=app-server healthy=true"
+        echo "$(date -Iseconds) WARN request=$i demonstration warning from live workload"
+        i=$((i+1)); sleep 2
+      done
+
+    State:          Running
+┌─ PANES ─────┬─ LOGS ────────┬─ ATTACH ──────┬─ READ ───────┬─ MOVE ────────────────┬─ FIND ──────────────┬─ OTHER ────────────────────────────────────────────────────┐
+│ s  summary  │ l  logs       │ S  shell      │ W  wrap on   │ j/k         scroll    │ /    find           │ r  reload                                                  │
+│ d  describe │ p  prev logs  │ U  upload     │ J  JSON off  │ g/G         top / end │ &    only matches   │ ?  keys                                                    │
+│ e  events   │ c  container  │ D  download   │ L  level all │ left/right  pan       │ n/N  next / prev    │ q  back                                                    │
+│ !  why      │ f  follow off │ >  export log │ +  4x lines  │ A           all lines │ F    all pods' logs │ Q  quit                                                    │
+└─────────────┴───────────────┴───────────────┴──────────────┴───────────────────────┴─────────────────────┴────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+ THE WHOLE DESCRIBE PANE (107 lines, every line and column - nothing cut)
+================================================================================
+Name:             app-server-678fc869dd-5klc9
+Namespace:        kdash-e2e
+Priority:         0
+Service Account:  default
+Node:             kdash-node/192.0.2.2
+Start Time:       Wed, 16 Dec 2026 16:43:57 +0530
+Labels:           app=kdash-e2e
+                  pod-template-hash=678fc869dd
+                  role=server
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.35
+IPs:
+  IP:           10.42.0.35
+Controlled By:  ReplicaSet/app-server-678fc869dd
+Containers:
+  app:
+    Container ID:  containerd://df1dbe561e304d88dfe178dc7f04632d4cf690ae57d77d3908e7c7cf737abb24
+    Image:         busybox:1.36
+    Image ID:      docker.io/library/busybox@sha256:bc3d0bb4fec745d614c4ed21c96250013cee451fd6a97a589d9080ea355e7316
+    Port:          8080/TCP
+    Host Port:     0/TCP
+    Command:
+      sh
+      -c
+    Args:
+      mkdir -p /tmp/kdash-transfer /data
+      printf 'live Kubernetes dashboard validation\n' > /data/index.html
+      printf 'seed file from a real running container\n' > /tmp/kdash-transfer/seed.txt
+      httpd -p 8080 -h /data
+      i=0
+      while :; do
+        echo "$(date -Iseconds) INFO request=$i service=app-server healthy=true"
+        echo "$(date -Iseconds) WARN request=$i demonstration warning from live workload"
+        i=$((i+1)); sleep 2
+      done
+
+    State:          Running
+      Started:      Wed, 16 Dec 2026 16:43:58 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  64Mi
+    Requests:
+      cpu:        20m
+      memory:     8Mi
+    Readiness:    http-get http://:8080/ delay=0s timeout=1s period=3s successThreshold=1 failureThreshold=3
+    Environment:  <none>
+    Mounts:
+      /data from data (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-7cwfq (ro)
+  sidecar:
+    Container ID:  containerd://ec1456ef8968f27f064c6bcce24f10d9b927dec66dc2076c2d47b1e80cb01e4d
+    Image:         busybox:1.36
+    Image ID:      docker.io/library/busybox@sha256:bc3d0bb4fec745d614c4ed21c96250013cee451fd6a97a589d9080ea355e7316
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+      -c
+      while :; do echo "$(date -Iseconds) INFO sidecar heartbeat"; sleep 3; done
+    State:          Running
+      Started:      Wed, 16 Dec 2026 16:43:58 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     50m
+      memory:  32Mi
+    Requests:
+      cpu:        5m
+      memory:     4Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-7cwfq (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       True
+  ContainersReady             True
+  PodScheduled                True
+Volumes:
+  data:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  app-data
+    ReadOnly:   false
+  kube-api-access-7cwfq:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  81m   default-scheduler  Successfully assigned kdash-e2e/app-server-678fc869dd-5klc9 to kdash-node
+  Normal  Pulled     81m   kubelet            spec.containers{app}: Container image "busybox:1.36" already present on machine and can be accessed by the pod
+  Normal  Created    81m   kubelet            spec.containers{app}: Container created
+  Normal  Started    81m   kubelet            spec.containers{app}: Container started
+  Normal  Pulled     81m   kubelet            spec.containers{sidecar}: Container image "busybox:1.36" already present on machine and can be accessed by the pod
+  Normal  Created    81m   kubelet            spec.containers{sidecar}: Container created
+  Normal  Started    81m   kubelet            spec.containers{sidecar}: Container started
+
+# end of export

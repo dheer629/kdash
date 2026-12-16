@@ -1,0 +1,247 @@
+{
+  "version": "4.40.1",
+  "source_sha256": "a436545df958abb623a99fcfab7bd7c251e8519c50aabf8f3297544223dd43c9",
+  "report": "reports/kdash_namespace_report_kdash-local_kdash-e2e_20261216_173709.html",
+  "report_sha256": "18e10e1a8942043d4c1f6de91aa9521fe375a8ae439ddf2ab299b4928a168ecc",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "html-real-workloads",
+      "status": "PASS",
+      "detail": "actual fixture workload present"
+    },
+    {
+      "name": "html-tab-overview",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-pods",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-nodes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-workloads",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-ip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-mem",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-io",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-history",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-search",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-theme",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-timezone",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-sort",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-csv-download",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-json-download",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-history-charts",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-fmea",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-combined-fmea-real-data",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-combined-fmea-search",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-combined-fmea-sort",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-combined-fmea-csv",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-tab-secrets",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-combined-secrets-real-data",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-combined-secrets-search",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-combined-secrets-sort",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-combined-secrets-csv",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-no-script-errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-fmea-real-rows",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-fmea-no-script-errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-secrets-real-data",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-secrets-no-values",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-secrets-tables",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "html-secrets-no-script-errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "samples/html4401/screenshots/overview.png",
+      "sha256": "57e0c40cae1664536c76b5b9e2b29308bcb998837349c85448562573c2d8a565",
+      "tab": "overview"
+    },
+    {
+      "file": "samples/html4401/screenshots/pods.png",
+      "sha256": "77a3341a8b121ce61805c0f145f5513cef3be727e3cbfd517a5d3bb37c15e1ef",
+      "tab": "pods"
+    },
+    {
+      "file": "samples/html4401/screenshots/nodes.png",
+      "sha256": "90b346bf1bd70c127b38622cc17aaa1d254e4f14ecb63dfb8000f24c6a920b05",
+      "tab": "nodes"
+    },
+    {
+      "file": "samples/html4401/screenshots/workloads.png",
+      "sha256": "96a8d10b35b9ee1a5d9ac4f971e79b7e747d0b020325da3478c1056b520a9ec1",
+      "tab": "workloads"
+    },
+    {
+      "file": "samples/html4401/screenshots/ip.png",
+      "sha256": "1a8fec22fc0f11230b13c3836c482d7b2408f8c47f0e834d61115c7e7f775c2d",
+      "tab": "ip"
+    },
+    {
+      "file": "samples/html4401/screenshots/mem.png",
+      "sha256": "f55f94c5f4c2c277bef54b3a22a9d4ea08b086302d961c4524f9d43707580d57",
+      "tab": "mem"
+    },
+    {
+      "file": "samples/html4401/screenshots/io.png",
+      "sha256": "d379e7e8f59633c19588caae84b97179daf118e22214a59e4882c185b832fd27",
+      "tab": "io"
+    },
+    {
+      "file": "samples/html4401/screenshots/history.png",
+      "sha256": "7c4c16c03b9388b04ffc413990e2fa03118e40c53c60932308345c780fbd47b5",
+      "tab": "history"
+    },
+    {
+      "file": "samples/html4401/screenshots/combined-fmea.png",
+      "sha256": "48a70cfa3384f0e5f7feedba0b4e3bb3dd62beb5e6820a2dbc31e36acf03a606",
+      "tab": "combined-fmea"
+    },
+    {
+      "file": "samples/html4401/screenshots/combined-secrets.png",
+      "sha256": "082a140b6b9bcc6923fdd798d9980d9899317dd19cd62a010c84a077e2c9454b",
+      "tab": "combined-secrets"
+    },
+    {
+      "file": "samples/html4401/screenshots/fmea.png",
+      "sha256": "c4d661a4747236953f1020a5eacb1cd93da626b17e5210ec85ba80172c6cd400",
+      "tab": "fmea"
+    },
+    {
+      "file": "samples/html4401/screenshots/secrets.png",
+      "sha256": "5a7b5ec885ad83470b0f793c2c3799b611fde5916109cfafe2ef83b6c247463b",
+      "tab": "secrets"
+    }
+  ],
+  "errors": [],
+  "additional_reports": [
+    {
+      "report": "reports/fmea/fmea_kdash-local_kdash-e2e_20261216_173923.html",
+      "sha256": "73c9a93765dceb58d92a8e5b48d2cb32718a8a676170cdd1dbb0c2bdd7bc9f3d"
+    },
+    {
+      "report": "secrets/reports/secrets/secrets_kdash-local_kdash-e2e_20261216_171727.html",
+      "sha256": "70ca70a61cd48a54b464c69157267a91cc9d7c082ddde90e7345fed96ecb9582"
+    }
+  ]
+}

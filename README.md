@@ -66,8 +66,8 @@ Events view and the HTML menu is on Ctrl-E. 4.39.0 added pinned column labels,
 tables in the pod inspector, coloured logs, paged help and batched audit
 verification.
 
-The live validation below was recorded with 4.39.0. The 4.40.1 fixture suites
-pass; its live run is recorded before the `v4.40.1` tag is created.
+The live validation below was recorded with the installed 4.40.1: 327 live
+checks, 31 Secrets checks, 33 browser checks and all 21 fixture suites pass.
 
 Install the source checkout:
 
@@ -86,7 +86,7 @@ Older releases remain available alongside the current source.
 [how they are built](RELEASES.md).
 | Version | Date | Highlights | Download |
 |---|---|---|---|
-| **4.40.1** | 2026-12-16 | search box keeps only the matching rows of every view, case-insensitive search, `e` for Events and Ctrl-E for the HTML menu | tagged after its live validation |
+| **4.40.1** | 2026-12-16 | search box keeps only the matching rows of every view, case-insensitive search, `e` for Events and Ctrl-E for the HTML menu | [release](https://github.com/dheer629/kdash/releases/tag/v4.40.1) |
 | **4.39.0** | 2026-11-26 | pinned table headers, structured pod detail, coloured logs and paged help, batched audit verification | [release](https://github.com/dheer629/kdash/releases/tag/v4.39.0) |
 | **4.37.0** | 2026-11-19 | whole-view search, cross-container and rotated logs, quick exports, terminal performance and certificate coverage | [source commit](https://github.com/dheer629/kdash/tree/c739a9fe27ac6330fc1a4f6b46b05910ad4f78c3) · [source archive](https://github.com/dheer629/kdash/archive/c739a9fe27ac6330fc1a4f6b46b05910ad4f78c3.tar.gz) |
 | **4.32.0** | 2026-11-13 | secrets map (`Y`, `--secrets`): certificates, keys, expiry, usage and rotation restart paths, never reads secrets | [source commit](https://github.com/dheer629/kdash/tree/195a0f107ab9f26400ef0ef064df99f571488efa) · [source archive](https://github.com/dheer629/kdash/archive/195a0f107ab9f26400ef0ef064df99f571488efa.tar.gz) |
@@ -115,71 +115,66 @@ kdash --version                                    # kdash 4.14.0
 ## Screenshots
 
 <!-- CURRENT_LIVE_RESULT -->
-Run `live-e2e-v4390` records **324 passed live checks**, **33 passed browser checks** and **136 CLI terminal screenshots**, with companion ANSI replays, from the installed kdash 4.39.0 in namespace `kdash-e2e`.
-[Inspect the recorded checks](artifacts/live-e2e-v4390/checks.tsv).
+Run `live-e2e-v4401` records **327 passed live checks**, **33 passed browser checks** and **137 CLI terminal screenshots**, with companion ANSI replays, from the installed kdash 4.40.1 in namespace `kdash-e2e`.
+[Inspect the recorded checks](artifacts/live-e2e-v4401/checks.tsv).
 <!-- END_CURRENT_LIVE_RESULT -->
 
+The run covers 200 baseline checks plus 127 extension checks, 31 Secrets checks,
+33 browser checks and all 21 fixture suites. The whole-log check read real
+kubelet-rotated files alongside the current one.
 
-
-
-
-
-
-
-
-The run covers 200 baseline checks plus 124 extension checks, 31 Secrets checks,
-33 browser checks and all 20 fixture suites. The whole-log check read a real
-kubelet-rotated file (the fixture container exceeds the 10 MiB rotation size)
-alongside the current one.
-
-
-The current gallery is [`samples/cli_4390/`](samples/cli_4390/README.md), captured
-from the installed **kdash 4.39.0** against the Kubernetes cluster running in local
-Ubuntu WSL. It includes the new dashboard and inspector layouts, SECRETS MAP
-(`Y`), FMEA (`M`), ACCESS (`: access`), RUNBOOK, CHECK and CERTIFICATES screens,
-the interactive-mode toggle (`X`) in the dashboard and pod detail, and the full
-transfer and inspector flows. The cluster uses certificate authentication and
-the OIDC flow tests use controlled helpers. The dedicated `kdash-e2e`
-namespace supplies real running workloads, services, storage and failure cases.
-The gallery publishes actual live xterm window screenshots alongside faithful
-cell-by-cell ANSI replays from the installed CLI running in WSL. Replay images
-use [`scripts/capture-terminal.py`](scripts/capture-terminal.py). Original
+The current gallery is [`samples/cli_4401/`](samples/cli_4401/README.md), captured
+from the installed **kdash 4.40.1** against a single-node k3s cluster in the
+release build workspace (context `kdash-local`). It shows the search box keeping
+only the matching rows of every view, the dashboard and inspector layouts,
+SECRETS MAP (`Y`), FMEA (`M`), ACCESS (`: access`), RUNBOOK, CHECK and
+CERTIFICATES screens, the interactive-mode toggle (`X`) in the dashboard and pod
+detail, and the full transfer and inspector flows. The cluster uses certificate
+authentication and the OIDC flow tests use controlled helpers. The dedicated
+`kdash-e2e` namespace supplies real running workloads, services, storage and
+failure cases. The gallery publishes actual live xterm window screenshots
+alongside faithful cell-by-cell ANSI replays. Replay images use
+[`scripts/capture-terminal.py`](scripts/capture-terminal.py). Original
 ANSI/plain-text screens, geometry and screenshot hashes are retained with the
-run. The actual cluster context, workload names, namespace names, measured values
-and timestamps are preserved. The evidence removes personal workstation paths
-where needed. Older galleries retain their own redaction notes.
+run, and [its notes](artifacts/live-e2e-v4401/REDACTION.md) list the cluster
+settings. The cluster context, workload names, namespace names, measured values
+and timestamps are preserved.
 The [evidence index](artifacts/README.md) explains the run results and coverage.
-The [feature checklist](docs/VALIDATION-4.39.0.md) maps the release to
+The [feature checklist](docs/VALIDATION-4.40.1.md) maps the release to
 its checks, captures and any environmental limits.
+
+| Search box: only matching rows | Find only (Tab): every row stays |
+|---|---|
+| <img src="samples/cli_4401/100-dashboard-search.png" width="450" alt="Dashboard search box keeping only the app-server rows, with the matching and hidden row counts"> | <img src="samples/cli_4401/103-search-find-mode.png" width="450" alt="Search box in find-only mode highlighting matches while every row stays"> |
 
 | View | Live screen | View | Live screen |
 |---|---|---|---|
-| 1 PODS | [pods](samples/cli_4390/01-pods.png) | 2 NODE POOLS | [nodes](samples/cli_4390/02-nodes.png) |
-| 3 WORKLOADS | [workloads](samples/cli_4390/03-workloads.png) | 4 IP POOL | [IP](samples/cli_4390/04-ip.png) |
-| 5 MEMORY | [memory](samples/cli_4390/05-mem.png) | 6 NET & DISK IO | [IO](samples/cli_4390/06-io.png) |
-| 7 ALERTS | [alerts](samples/cli_4390/07-alerts.png) | 8 SERVICES | [services](samples/cli_4390/08-services.png) |
-| 9 STORAGE | [storage](samples/cli_4390/09-storage.png) | E / ! | [Events](samples/cli_4390/10-events.png) / [explanations](samples/cli_4390/11-explain.png) |
+| 1 PODS | [pods](samples/cli_4401/01-pods.png) | 2 NODE POOLS | [nodes](samples/cli_4401/02-nodes.png) |
+| 3 WORKLOADS | [workloads](samples/cli_4401/03-workloads.png) | 4 IP POOL | [IP](samples/cli_4401/04-ip.png) |
+| 5 MEMORY | [memory](samples/cli_4401/05-mem.png) | 6 NET & DISK IO | [IO](samples/cli_4401/06-io.png) |
+| 7 ALERTS | [alerts](samples/cli_4401/07-alerts.png) | 8 SERVICES | [services](samples/cli_4401/08-services.png) |
+| 9 STORAGE | [storage](samples/cli_4401/09-storage.png) | E / ! | [Events](samples/cli_4401/10-events.png) / [explanations](samples/cli_4401/11-explain.png) |
 
 | Framed namespace selection | Framed pod selection |
 |---|---|
-| <img src="samples/cli_4390/12-namespace-picker.png" width="450" alt="Live namespace picker with access status, selected row and grouped key panel"> | <img src="samples/cli_4390/14-pod-picker.png" width="450" alt="Live pod picker with aligned resource columns, status counts and selected row"> |
+| <img src="samples/cli_4401/12-namespace-picker.png" width="450" alt="Live namespace picker with access status, selected row and grouped key panel"> | <img src="samples/cli_4401/14-pod-picker.png" width="450" alt="Live pod picker with aligned resource columns, status counts and selected row"> |
 
 | Inspector summary | Log search |
 |---|---|
-| <img src="samples/cli_4390/17-inspector-summary.png" width="450" alt="Pod inspector with aligned condition and container tables"> | <img src="samples/cli_4390/19-inspector-find.png" width="450" alt="Inspector showing highlighted matches from actual container logs"> |
+| <img src="samples/cli_4401/17-inspector-summary.png" width="450" alt="Pod inspector with aligned condition and container tables"> | <img src="samples/cli_4401/19-inspector-find.png" width="450" alt="Inspector showing highlighted matches from actual container logs"> |
 
 | Container download browser | Local upload browser |
 |---|---|
-| <img src="samples/cli_4390/49-download-review.png" width="450" alt="Live container file browser with framed file listing and action panel"> | <img src="samples/cli_4390/27-upload-browser.png" width="450" alt="Local file browser used for a real upload to the WSL Kubernetes pod"> |
+| <img src="samples/cli_4401/49-download-review.png" width="450" alt="Live container file browser with framed file listing and action panel"> | <img src="samples/cli_4401/27-upload-browser.png" width="450" alt="Local file browser used for a real upload to the Kubernetes pod"> |
 
-See the [complete gallery and manifest](samples/cli_4390/README.md) for every
+See the [complete gallery and manifest](samples/cli_4401/README.md) for every
 captured control, theme, narrow layout, report and transfer step, and
-[`samples/html4390/`](samples/html4390/README.md) for the generated HTML reports.
+[`samples/html4401/`](samples/html4401/README.md) for the generated HTML reports.
 Missing metrics and denied reads appear as unavailable.
 
 | Generated HTML overview | Recorded memory and CPU |
 |---|---|
-| <img src="samples/html4390/screenshots/overview.png" width="450" alt="Browser screenshot of the live WSL namespace report"> | <img src="samples/html4390/screenshots/mem.png" width="450" alt="Browser screenshot of measured memory and CPU history"> |
+| <img src="samples/html4401/screenshots/overview.png" width="450" alt="Browser screenshot of the live namespace report"> | <img src="samples/html4401/screenshots/mem.png" width="450" alt="Browser screenshot of measured memory and CPU history"> |
 
 The release-time [4.27.4 terminal gallery](samples/cli_4274/README.md),
 [HTML reports](samples/html4274/README.md) and
@@ -187,6 +182,7 @@ The release-time [4.27.4 terminal gallery](samples/cli_4274/README.md),
 separately from this refreshed capture set.
 
 Earlier galleries retain their capture versions.
+[4.39.0 terminal](samples/cli_4390/README.md), [4.39.0 HTML](samples/html4390/README.md),
 [4.37.0 terminal](samples/cli_4370/README.md), [4.37.0 HTML](samples/html4370/README.md),
 [4.32.0 terminal](samples/cli_4320/README.md), [4.32.0 HTML](samples/html4320/README.md),
 [4.27.3 terminal](samples/cli_4273/README.md), [4.27.3 HTML](samples/html4273/README.md),
@@ -972,11 +968,11 @@ kdash offers the typed-path `kubectl cp` flow. Both routes need `tar` in the ima
 the browser also needs a usable `sh`. Names and paths are passed as arguments rather
 than evaluated as host shell commands.
 
-The [4.39.0 gallery](samples/cli_4390/README.md) shows the
-[shell pod list](samples/cli_4390/25-shell-picker.png),
-[shell inside the container](samples/cli_4390/26-shell-inside.png),
-[download browser](samples/cli_4390/49-download-review.png) and
-[upload browser](samples/cli_4390/27-upload-browser.png). The gallery's manifest
+The [4.40.1 gallery](samples/cli_4401/README.md) shows the
+[shell pod list](samples/cli_4401/25-shell-picker.png),
+[shell inside the container](samples/cli_4401/26-shell-inside.png),
+[download browser](samples/cli_4401/49-download-review.png) and
+[upload browser](samples/cli_4401/27-upload-browser.png). The gallery's manifest
 pairs each image with its raw live screen. Earlier typed-path and browser flows
 remain in the [4.14.0](samples/cli_414/README.md) and
 [4.19.2](samples/cli_419/README.md) historical galleries.

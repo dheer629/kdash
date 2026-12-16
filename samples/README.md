@@ -1,39 +1,34 @@
 # kdash samples
 
 <!-- CURRENT_LIVE_RESULT -->
-Run `live-e2e-v4390` records **324 passed live checks**, **33 passed browser checks** and **136 CLI terminal screenshots**, with companion ANSI replays, from the installed kdash 4.39.0 in namespace `kdash-e2e`.
-[Inspect the recorded checks](../artifacts/live-e2e-v4390/checks.tsv).
+Run `live-e2e-v4401` records **327 passed live checks**, **33 passed browser checks** and **137 CLI terminal screenshots**, with companion ANSI replays, from the installed kdash 4.40.1 in namespace `kdash-e2e`.
+[Inspect the recorded checks](../artifacts/live-e2e-v4401/checks.tsv).
 <!-- END_CURRENT_LIVE_RESULT -->
 
+The 137 published screenshots comprise 91 baseline views, 41 extension scenarios
+(row-filter search, full logs, exports, themes, compatibility, terminal design and
+the audit table) and 5 Secrets-map screens. Every capture links its raw ANSI
+screen and native xterm grab. The 327 live checks are 200 baseline plus 127
+extension checks; 31 Secrets checks, 33 browser checks and all 21 fixture suites
+pass alongside them.
 
-
-
-
-
-
-
-
-The 136 published screenshots comprise 91 baseline views, 40 extension scenarios
-(search, full logs, exports, themes, compatibility, terminal design and the audit
-table) and 5 Secrets-map screens. Every capture links its raw ANSI screen and
-native xterm grab. The 324 live checks are 200 baseline plus 124 extension checks;
-31 Secrets checks, 33 browser checks and all 20 fixture suites pass alongside them.
-
-
-The current **4.39.0** terminal gallery is [`cli_4390/`](cli_4390/README.md),
-captured from the installed utility against real Kubernetes workloads in local WSL.
-Its raw ANSI/plain-text screens and verification results are indexed by
+The current **4.40.1** terminal gallery is [`cli_4401/`](cli_4401/README.md),
+captured from the installed utility against real Kubernetes workloads on a
+single-node k3s cluster in the release build workspace. Its raw ANSI/plain-text
+screens and verification results are indexed by
 [`../artifacts/latest-e2e.txt`](../artifacts/latest-e2e.txt). The corresponding
-report files are in [`html4390/`](html4390/README.md). The `native/` gallery contains
-live WSL xterm screenshots. Companion PNGs replay saved ANSI captures.
+report files are in [`html4401/`](html4401/README.md). The `native/` gallery
+contains live xterm screenshots. Companion PNGs replay saved ANSI captures.
 
-New captures show column headers pinned while scrolling, paged help, the
-restyled command palette, pod detail tables and log severity colours. The
-gallery also covers dashboard views, reports, Secrets, FMEA, Access, and
-interactive shell and file-transfer flows.
-[4.39.0 feature checklist](../docs/VALIDATION-4.39.0.md)
+New captures show the search box keeping only the matching rows of every view,
+its find-only mode (Tab), the no-match and invalid-pattern states and the row
+filter kept while switching views. The gallery also covers dashboard views,
+reports, Secrets, FMEA, Access, and interactive shell and file-transfer flows.
+[4.40.1 feature checklist](../docs/VALIDATION-4.40.1.md)
 
-Earlier versions include the [4.37.0 terminal gallery](cli_4370/README.md),
+Earlier versions include the [4.39.0 terminal gallery](cli_4390/README.md),
+[4.39.0 HTML reports](html4390/README.md),
+[4.37.0 terminal gallery](cli_4370/README.md),
 [4.37.0 HTML reports](html4370/README.md),
 [4.32.0 terminal gallery](cli_4320/README.md) and
 [4.32.0 HTML reports](html4320/README.md).

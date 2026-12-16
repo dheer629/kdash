@@ -1,0 +1,50 @@
+ KDASH │ POD DETAIL │ kdash-local │ kdash-e2e                                                                                                                        LOGS
+┌─ LOGS ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── READ-ONLY / audited ─┐
+│ POD        app-server-678fc869dd-5klc9                                                                                                                                │
+│ CONTAINER  app   ● Running   ready   restarts 0   busybox:1.36                                                                                                        │
+└─ rows 1-38 / 2806 · 2806 lines 319.0 KiB since 2026-12-16 17:17:50, whole log: 3 rotated files from kdash-node + the current file ────────────────────────────────────┘
+2026-12-16T17:17:50.375680839+05:30 2026-12-16T11:47:50+00:00 INFO request=1015 service=app-server healthy=true
+2026-12-16T17:17:50.375778566+05:30 2026-12-16T11:47:50+00:00 WARN request=1015 demonstration warning from live workload
+2026-12-16T17:17:52.382829573+05:30 2026-12-16T11:47:52+00:00 INFO request=1016 service=app-server healthy=true
+2026-12-16T17:17:52.382844167+05:30 2026-12-16T11:47:52+00:00 WARN request=1016 demonstration warning from live workload
+2026-12-16T17:17:54.379128538+05:30 2026-12-16T11:47:54+00:00 INFO request=1017 service=app-server healthy=true
+2026-12-16T17:17:54.379676776+05:30 2026-12-16T11:47:54+00:00 WARN request=1017 demonstration warning from live workload
+2026-12-16T17:17:56.380330259+05:30 2026-12-16T11:47:56+00:00 INFO request=1018 service=app-server healthy=true
+2026-12-16T17:17:56.380787381+05:30 2026-12-16T11:47:56+00:00 WARN request=1018 demonstration warning from live workload
+2026-12-16T17:17:58.38410713+05:30 2026-12-16T11:47:58+00:00 INFO request=1019 service=app-server healthy=true
+2026-12-16T17:17:58.384449273+05:30 2026-12-16T11:47:58+00:00 WARN request=1019 demonstration warning from live workload
+2026-12-16T17:18:00.385001038+05:30 2026-12-16T11:48:00+00:00 INFO request=1020 service=app-server healthy=true
+2026-12-16T17:18:00.387209502+05:30 2026-12-16T11:48:00+00:00 WARN request=1020 demonstration warning from live workload
+2026-12-16T17:18:02.388011755+05:30 2026-12-16T11:48:02+00:00 INFO request=1021 service=app-server healthy=true
+2026-12-16T17:18:02.388340956+05:30 2026-12-16T11:48:02+00:00 WARN request=1021 demonstration warning from live workload
+2026-12-16T17:18:04.390220584+05:30 2026-12-16T11:48:04+00:00 INFO request=1022 service=app-server healthy=true
+2026-12-16T17:18:04.390238954+05:30 2026-12-16T11:48:04+00:00 WARN request=1022 demonstration warning from live workload
+2026-12-16T17:18:06.391232434+05:30 2026-12-16T11:48:06+00:00 INFO request=1023 service=app-server healthy=true
+2026-12-16T17:18:06.391316756+05:30 2026-12-16T11:48:06+00:00 WARN request=1023 demonstration warning from live workload
+2026-12-16T17:18:08.392111902+05:30 2026-12-16T11:48:08+00:00 INFO request=1024 service=app-server healthy=true
+2026-12-16T17:18:08.392595429+05:30 2026-12-16T11:48:08+00:00 WARN request=1024 demonstration warning from live workload
+2026-12-16T17:18:10.393108659+05:30 2026-12-16T11:48:10+00:00 INFO request=1025 service=app-server healthy=true
+2026-12-16T17:18:10.393553001+05:30 2026-12-16T11:48:10+00:00 WARN request=1025 demonstration warning from live workload
+2026-12-16T17:18:12.3957781+05:30 2026-12-16T11:48:12+00:00 INFO request=1026 service=app-server healthy=true
+2026-12-16T17:18:12.395788637+05:30 2026-12-16T11:48:12+00:00 WARN request=1026 demonstration warning from live workload
+2026-12-16T17:18:14.395103283+05:30 2026-12-16T11:48:14+00:00 INFO request=1027 service=app-server healthy=true
+2026-12-16T17:18:14.398847173+05:30 2026-12-16T11:48:14+00:00 WARN request=1027 demonstration warning from live workload
+2026-12-16T17:18:16.397646914+05:30 2026-12-16T11:48:16+00:00 INFO request=1028 service=app-server healthy=true
+2026-12-16T17:18:16.39822434+05:30 2026-12-16T11:48:16+00:00 WARN request=1028 demonstration warning from live workload
+2026-12-16T17:18:18.398998217+05:30 2026-12-16T11:48:18+00:00 INFO request=1029 service=app-server healthy=true
+2026-12-16T17:18:18.399306654+05:30 2026-12-16T11:48:18+00:00 WARN request=1029 demonstration warning from live workload
+2026-12-16T17:18:20.399972324+05:30 2026-12-16T11:48:20+00:00 INFO request=1030 service=app-server healthy=true
+2026-12-16T17:18:20.400293517+05:30 2026-12-16T11:48:20+00:00 WARN request=1030 demonstration warning from live workload
+2026-12-16T17:18:22.403454126+05:30 2026-12-16T11:48:22+00:00 INFO request=1031 service=app-server healthy=true
+2026-12-16T17:18:22.403592615+05:30 2026-12-16T11:48:22+00:00 WARN request=1031 demonstration warning from live workload
+2026-12-16T17:18:24.404378993+05:30 2026-12-16T11:48:24+00:00 INFO request=1032 service=app-server healthy=true
+2026-12-16T17:18:24.40460764+05:30 2026-12-16T11:48:24+00:00 WARN request=1032 demonstration warning from live workload
+2026-12-16T17:18:26.405611551+05:30 2026-12-16T11:48:26+00:00 INFO request=1033 service=app-server healthy=true
+2026-12-16T17:18:26.405691915+05:30 2026-12-16T11:48:26+00:00 WARN request=1033 demonstration warning from live workload
+┌─ PANES ─────┬─ LOGS ────────┬─ ATTACH ──────┬─ READ ───────┬─ MOVE ────────────────┬─ FIND ──────────────┬─ OTHER ────────────────────────────────────────────────────┐
+│ s  summary  │ l  logs       │ S  shell      │ W  wrap on   │ j/k         scroll    │ /    find           │ r  reload                                                  │
+│ d  describe │ p  prev logs  │ U  upload     │ J  JSON off  │ g/G         top / end │ &    only matches   │ ?  keys                                                    │
+│ e  events   │ c  container  │ D  download   │ L  level all │ left/right  pan       │ n/N  next / prev    │ q  back                                                    │
+│ !  why      │ f  follow off │ >  export log │ +  4x lines  │ A           all lines │ F    all pods' logs │ Q  quit                                                    │
+└─────────────┴───────────────┴───────────────┴──────────────┴───────────────────────┴─────────────────────┴────────────────────────────────────────────────────────────┘
+ reading the whole log, older rotated files too when allowed (up to 256.0 MiB)

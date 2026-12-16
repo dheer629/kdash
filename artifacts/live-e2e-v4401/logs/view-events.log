@@ -1,0 +1,66 @@
+KUBERNETES EVENTS  -  API events, newest first - local session changes are recorded separately
+
+DATA SOURCES   context kdash-local
+┌────────┬───────┬────────┬───────────┬────────────────┐
+│ SOURCE │ STATE │   READ │ SCOPE     │ DETAIL         │
+├────────┼───────┼────────┼───────────┼────────────────┤
+│ events │ ● ok  │ 1s ago │ kdash-e2e │ read succeeded │
+└────────┴───────┴────────┴───────────┴────────────────┘
+
+EVENTS  52 events   12 warning, 40 normal
+┌───────────┬───────────┬────────────────────┬──────────────────────────────────┬───────┬────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ LAST SEEN │ TYPE      │ REASON             │ OBJECT                           │ COUNT │ FIRST SEEN │ MESSAGE                                                                                                   │
+├───────────┼───────────┼────────────────────┼──────────────────────────────────┼───────┼────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 2s        │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │    15 │ 3m ago     │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found                                   │
+│ 6s        │ ● Warning │ BackOff            │ Pod/z-crash                      │     6 │ 3m ago     │ Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963) │
+│ 10s       │ ● Normal  │ Created            │ Pod/z-crash                      │     5 │ 3m ago     │ Container created                                                                                         │
+│ 10s       │ ● Normal  │ Pulled             │ Pod/z-crash                      │     5 │ 3m ago     │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 10s       │ ● Normal  │ Started            │ Pod/z-crash                      │     5 │ 3m ago     │ Container started                                                                                         │
+│ 3m        │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     1 │ 3m ago     │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found                      │
+│ 5m        │ ● Warning │ BackOff            │ Pod/z-crash                      │    27 │ 31m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963) │
+│ 5m        │ ● Normal  │ Created            │ Pod/z-crash                      │    10 │ 31m ago    │ Container created                                                                                         │
+│ 5m        │ ● Normal  │ Pulled             │ Pod/z-crash                      │    10 │ 31m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 5m        │ ● Normal  │ Started            │ Pod/z-crash                      │    10 │ 31m ago    │ Container started                                                                                         │
+│ 6m        │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │   102 │ 31m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found                                   │
+│ 21m       │ ● Normal  │ Created            │ Pod/kdash-secrets-live-consumer  │     1 │ 21m ago    │ Container created                                                                                         │
+│ 21m       │ ● Normal  │ Pulled             │ Pod/kdash-secrets-live-consumer  │     1 │ 21m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 21m       │ ● Normal  │ Started            │ Pod/kdash-secrets-live-consumer  │     1 │ 21m ago    │ Container started                                                                                         │
+│ 21m       │ ● Normal  │ Scheduled          │ Pod/kdash-secrets-live-consumer  │     1 │ 21m ago    │ Successfully assigned kdash-e2e/kdash-secrets-live-consumer to kdash-node                                 │
+│ 26m       │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     2 │ 31m ago    │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found                      │
+│ 32m       │ ● Warning │ BackOff            │ Pod/z-crash                      │    18 │ 49m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963) │
+│ 34m       │ ● Normal  │ Created            │ Pod/z-crash                      │     8 │ 49m ago    │ Container created                                                                                         │
+│ 34m       │ ● Normal  │ Pulled             │ Pod/z-crash                      │     8 │ 49m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 34m       │ ● Normal  │ Started            │ Pod/z-crash                      │     8 │ 49m ago    │ Container started                                                                                         │
+│ 34m       │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │    62 │ 49m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found                                   │
+│ 45m       │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     2 │ 50m ago    │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found                      │
+│ 50m       │ ● Warning │ ProvisioningFailed │ PersistentVolumeClaim/z-unbound  │     7 │ 51m ago    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found                                   │
+│ 50m       │ ● Warning │ BackOff            │ Pod/z-crash                      │     3 │ 51m ago    │ Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963) │
+│ 50m       │ ● Normal  │ Created            │ Pod/z-crash                      │     4 │ 51m ago    │ Container created                                                                                         │
+│ 50m       │ ● Normal  │ Pulled             │ Pod/z-crash                      │     4 │ 51m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 50m       │ ● Normal  │ Started            │ Pod/z-crash                      │     4 │ 51m ago    │ Container started                                                                                         │
+│ 51m       │ ● Normal  │ Completed          │ Job/completed-check              │     1 │ 51m ago    │ Job completed                                                                                             │
+│ 51m       │ ● Normal  │ Created            │ Pod/app-server-678fc869dd-5klc9  │     1 │ 51m ago    │ Container created                                                                                         │
+│ 51m       │ ● Normal  │ Created            │ Pod/app-server-678fc869dd-5klc9  │     1 │ 51m ago    │ Container created                                                                                         │
+│ 51m       │ ● Normal  │ Pulled             │ Pod/app-server-678fc869dd-5klc9  │     1 │ 51m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 51m       │ ● Normal  │ Pulled             │ Pod/app-server-678fc869dd-5klc9  │     1 │ 51m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 51m       │ ● Normal  │ Started            │ Pod/app-server-678fc869dd-5klc9  │     1 │ 51m ago    │ Container started                                                                                         │
+│ 51m       │ ● Normal  │ Started            │ Pod/app-server-678fc869dd-5klc9  │     1 │ 51m ago    │ Container started                                                                                         │
+│ 51m       │ ● Normal  │ Created            │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 51m ago    │ Container created                                                                                         │
+│ 51m       │ ● Normal  │ Created            │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 51m ago    │ Container created                                                                                         │
+│ 51m       │ ● Normal  │ Pulled             │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 51m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 51m       │ ● Normal  │ Pulled             │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 51m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 51m       │ ● Normal  │ Started            │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 51m ago    │ Container started                                                                                         │
+│ 51m       │ ● Normal  │ Started            │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 51m ago    │ Container started                                                                                         │
+│ 51m       │ ● Normal  │ Created            │ Pod/completed-check-vxjp9        │     1 │ 51m ago    │ Container created                                                                                         │
+│ 51m       │ ● Normal  │ Pulled             │ Pod/completed-check-vxjp9        │     1 │ 51m ago    │ Container image "busybox:1.36" already present on machine and can be accessed by the pod                  │
+│ 51m       │ ● Normal  │ Started            │ Pod/completed-check-vxjp9        │     1 │ 51m ago    │ Container started                                                                                         │
+│ 51m       │ ● Normal  │ Scheduled          │ Pod/completed-check-vxjp9        │     1 │ 51m ago    │ Successfully assigned kdash-e2e/completed-check-vxjp9 to kdash-node                                       │
+│ 51m       │ ● Warning │ FailedScheduling   │ Pod/z-pending                    │     1 │ 51m ago    │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found                      │
+│ 51m       │ ● Normal  │ Scheduled          │ Pod/z-crash                      │     1 │ 51m ago    │ Successfully assigned kdash-e2e/z-crash to kdash-node                                                     │
+│ 51m       │ ● Normal  │ Scheduled          │ Pod/app-server-678fc869dd-5klc9  │     1 │ 51m ago    │ Successfully assigned kdash-e2e/app-server-678fc869dd-5klc9 to kdash-node                                 │
+│ 51m       │ ● Normal  │ Scheduled          │ Pod/app-server-678fc869dd-vtr2x  │     1 │ 51m ago    │ Successfully assigned kdash-e2e/app-server-678fc869dd-vtr2x to kdash-node                                 │
+│ 51m       │ ● Normal  │ ScalingReplicaSet  │ Deployment/app-server            │     1 │ 51m ago    │ Scaled up replica set app-server-678fc869dd from 0 to 2                                                   │
+│ 51m       │ ● Normal  │ SuccessfulCreate   │ ReplicaSet/app-server-678fc869dd │     1 │ 51m ago    │ Created pod: app-server-678fc869dd-5klc9                                                                  │
+│ 51m       │ ● Normal  │ SuccessfulCreate   │ ReplicaSet/app-server-678fc869dd │     1 │ 51m ago    │ Created pod: app-server-678fc869dd-vtr2x                                                                  │
+│ 51m       │ ● Normal  │ SuccessfulCreate   │ Job/completed-check              │     1 │ 51m ago    │ Created pod: completed-check-vxjp9                                                                        │
+└───────────┴───────────┴────────────────────┴──────────────────────────────────┴───────┴────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────┘

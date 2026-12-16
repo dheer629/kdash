@@ -1,0 +1,7 @@
+P	app-server-678fc869dd-5klc9	kdash-node	Running	2/2	0	-	Deployment/app-server	0
+P	app-server-678fc869dd-vtr2x	kdash-node	Running	2/2	0	-	Deployment/app-server	0
+P	completed-check-vxjp9	kdash-node	Succeeded	0/1	0	-	Job/completed-check	0
+P	kdash-secrets-live-consumer	kdash-node	Running	1/1	0	-	Pod/kdash-secrets-live-consumer	0
+P	z-crash	kdash-node	NotReady	0/1	29	Error	Pod/z-crash	0
+P	z-pending	(unscheduled)	Pending	0/1	0	-	Pod/z-pending	0
+N	kdash-node	-	Ready

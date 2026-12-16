@@ -1,0 +1,3 @@
+OK      ./audit/audit_202612.log  (457 events, chain intact)
+OK      ./extended/audit/audit_202612.log  (224 events, chain intact)
+OK      ./secrets/audit/audit_202612.log  (78 events, chain intact)

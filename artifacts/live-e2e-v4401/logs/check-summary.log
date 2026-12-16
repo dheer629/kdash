@@ -1,0 +1,74 @@
+CHECK NOW  -  everything kdash can see that is wrong right now - most severe first, with the commands to check and fix it
+
+ 5 CRITICAL  3 WARNING  (checked 0s ago - r re-checks now)
+
+AREAS  8 areas
+┌──────────────┬────────────┬──────────┬───────────────────────────────────────────────────────────────┐
+│ AREA         │ STATUS     │ FINDINGS │ DETAIL                                                        │
+├──────────────┼────────────┼──────────┼───────────────────────────────────────────────────────────────┤
+│ api          │ ● OK       │        0 │ pods read 6s ago                                              │
+│ nodes        │ ● OK       │        0 │ 1 of 1 Ready                                                  │
+│ pods         │ ● CRITICAL │        2 │ 6 pods in the dashboard scope                                 │
+│ services     │ ● CRITICAL │        1 │ services ok, endpoints ok, ingresses ok                       │
+│ storage      │ ● CRITICAL │        2 │ claims ok, volumes ok                                         │
+│ certificates │ ● OK       │        0 │ quick check (C for nodes, kubelets, ingress)                  │
+│ secrets      │ ● CRITICAL │        2 │ 2 certificates in 3 Secrets - Y shows who uses them and where │
+│ etcd         │ ● WARNING  │        1 │ 0 snapshots, 0 usable                                         │
+└──────────────┴────────────┴──────────┴───────────────────────────────────────────────────────────────┘
+
+FINDINGS  8 findings   critical first - Enter runs the read commands of one now (CHANGE commands are never run)
+┌───┬────────────┬──────────┬─────────────────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ # │ SEVERITY   │ AREA     │ OBJECT                      │ FINDING                                                                                           │
+├───┼────────────┼──────────┼─────────────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 1 │ ● CRITICAL │ pods     │ z-crash                     │ CrashLoopBackOff, 26 restarts (last: Error)                                                       │
+│ 2 │ ● CRITICAL │ services │ missing-backend             │ selector app=does-not-exist matches no pod in this scope                                          │
+│ 3 │ ● CRITICAL │ storage  │ z-unbound                   │ claim is Pending - not bound to a volume                                                          │
+│ 4 │ ● CRITICAL │ secrets  │ kdash-secrets-live-mismatch │ CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed by hand │
+│ 5 │ ● CRITICAL │ secrets  │ kdash-secrets-live-valid    │ CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed by hand │
+│ 6 │ ● WARNING  │ pods     │ z-pending                   │ Pending                                                                                           │
+│ 7 │ ● WARNING  │ etcd     │ snapshots                   │ no etcd snapshots exist                                                                           │
+│ 8 │ ● WARNING  │ storage  │ z-unbound                   │ storage class kdash-e2e-intentionally-missing does not exist                                      │
+└───┴────────────┴──────────┴─────────────────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  -  read = only reads, CHANGE = modifies the cluster or a node (printed only)  -  kdash --check --run N runs the read commands of finding N
+
+  #1  CRITICAL  z-crash  CrashLoopBackOff, 26 restarts (last: Error)
+      read   kubectl --context kdash-local -n kdash-e2e logs z-crash --all-containers --previous --tail=100  # why the last run ended
+      read   kubectl --context kdash-local -n kdash-e2e describe pod z-crash  # exit codes, reasons and events
+
+  #2  CRITICAL  missing-backend  selector app=does-not-exist matches no pod in this scope
+      read   kubectl --context kdash-local -n kdash-e2e get service missing-backend -o jsonpath='{.spec.selector}{"\n"}'  # what the Service selects
+      read   kubectl --context kdash-local -n kdash-e2e get pods --show-labels  # labels the pods really have
+      CHANGE kubectl --context kdash-local -n kdash-e2e edit service missing-backend  # make spec.selector match the pod labels (or fix the labels on the workload)
+
+  #3  CRITICAL  z-unbound  claim is Pending - not bound to a volume
+      read   kubectl --context kdash-local -n kdash-e2e describe pvc z-unbound  # the provisioner's reason is in the events
+      read   kubectl --context kdash-local get storageclass kdash-e2e-intentionally-missing -o wide  # provisioner and binding mode
+
+  #4  CRITICAL  kdash-secrets-live-mismatch  CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed 
+      read   kubectl --context kdash-local -n kdash-e2e describe secret kdash-secrets-live-mismatch  # type, key names and sizes (never the values)
+      read   kubectl --context kdash-local -n kdash-e2e get secret kdash-secrets-live-mismatch -o custom-columns=NAME:.metadata.name,TYPE:.type,OWNER:.metadata.ownerReferences[*].name,CREATED:.metadata.creationTimestamp  # type, owner and age
+      note   inspect the certificate: kubectl --context kdash-local -n kdash-e2e get secret kdash-secrets-live-mismatch -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -noout -subject -issuer -dates
+      note   cert-manager: cmctl renew <certificate> -n kdash-e2e (or delete the Secret: it is issued again). By hand: replace it with the next line
+      CHANGE kubectl --context kdash-local -n kdash-e2e create secret tls kdash-secrets-live-mismatch --cert=NEW.crt --key=NEW.key --dry-run=client -o yaml | kubectl apply -f -  # then restart the workloads marked "restart needed" in WHERE USED
+
+  #5  CRITICAL  kdash-secrets-live-valid  CA certificate kdash-secrets-live-match.example.invalid (tls.crt) expires in 1 d; managed 
+      read   kubectl --context kdash-local -n kdash-e2e describe secret kdash-secrets-live-valid  # type, key names and sizes (never the values)
+      read   kubectl --context kdash-local -n kdash-e2e get secret kdash-secrets-live-valid -o custom-columns=NAME:.metadata.name,TYPE:.type,OWNER:.metadata.ownerReferences[*].name,CREATED:.metadata.creationTimestamp  # type, owner and age
+      note   inspect the certificate: kubectl --context kdash-local -n kdash-e2e get secret kdash-secrets-live-valid -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -noout -subject -issuer -dates
+      note   cert-manager: cmctl renew <certificate> -n kdash-e2e (or delete the Secret: it is issued again). By hand: replace it with the next line
+      CHANGE kubectl --context kdash-local -n kdash-e2e create secret tls kdash-secrets-live-valid --cert=NEW.crt --key=NEW.key --dry-run=client -o yaml | kubectl apply -f -  # then restart the workloads marked "restart needed" in WHERE USED
+
+  #6  WARNING  z-pending  Pending
+      read   kubectl --context kdash-local -n kdash-e2e describe pod z-pending  # the scheduler's message is in the events
+      read   kubectl --context kdash-local -n kdash-e2e get pvc  # an unbound claim also keeps a pod Pending
+
+  #7  WARNING  snapshots  no etcd snapshots exist
+      read   kubectl --context kdash-local get etcdsnapshotfiles.k3s.cattle.io -o wide  # all snapshots with status
+      read   [on a server] sudo journalctl -u rke2-server --since -24h --no-pager | grep -i snapshot | tail -n 20  # snapshot job errors
+      note   restore procedure (and which snapshot it would use): kdash --runbook etcd-restore
+
+  #8  WARNING  z-unbound  storage class kdash-e2e-intentionally-missing does not exist
+      read   kubectl --context kdash-local get storageclass  # classes that exist
+      note   storageClassName cannot be changed on an existing claim: create the class kdash-e2e-intentionally-missing, or recreate the claim with an existing class
+

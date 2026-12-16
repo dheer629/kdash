@@ -1,0 +1,5 @@
+EPOCH	SEVERITY	KIND	OBJECT	MESSAGE
+1797423517	info	SESSION	kdash-e2e	kdash 4.40.1 started on vm by kdtest - filter .*
+1797423551	bad	STATUS	z-crash	CrashLoopBackOff -> NotReady on kdash-node
+1797423551	warn	RESTART	z-crash	restarts +1 (now 29), last exit Error
+1797423587	info	SESSION	kdash-e2e	kdash stopped after 70s

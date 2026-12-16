@@ -1,0 +1,22 @@
+# ip
+POD,POD_IP,NODE,POOL,HOST_IP,KIND,WORKLOAD,STATUS,NOTE
+app-server-678fc869dd-vtr2x,10.42.0.34,kdash-node,role:control-plane,192.0.2.2,Deployment,app-server,Running,
+app-server-678fc869dd-5klc9,10.42.0.35,kdash-node,role:control-plane,192.0.2.2,Deployment,app-server,Running,
+z-crash,10.42.0.36,kdash-node,role:control-plane,192.0.2.2,Pod,z-crash,NotReady,
+kdash-secrets-live-consumer,10.42.0.43,kdash-node,role:control-plane,192.0.2.2,Pod,kdash-secrets-live-consumer,Running,
+completed-check-vxjp9,,kdash-node,role:control-plane,192.0.2.2,Job,completed-check,Succeeded,NO_IP
+z-pending,,(unscheduled),(none),,Pod,z-pending,Pending,NO_IP
+
+# subnets
+SUBNET,PODS,NODES
+10.42.0.0/24,4,kdash-node
+
+# ipblocks
+NODE,POOL,INTERNAL_IP,POD_CIDR,CIDR_ADDRESSES,NS_PODS_WITH_IP,HOST_NETWORK_PODS,IP_BLOCKS_OBSERVED
+kdash-node,role:control-plane,192.0.2.2,10.42.0.0/24,254,4,0,10.42.0.0/26
+
+# services
+NAMESPACE,SERVICE,TYPE,CLUSTER_IP,EXTERNAL_IPS,LB_INGRESS,PORTS
+kdash-e2e,app-server,ClusterIP,10.43.241.91,,,80/TCP
+kdash-e2e,kdash-secrets-live,ClusterIP,10.43.19.114,,,80/TCP
+kdash-e2e,missing-backend,ClusterIP,10.43.180.253,,,80/TCP

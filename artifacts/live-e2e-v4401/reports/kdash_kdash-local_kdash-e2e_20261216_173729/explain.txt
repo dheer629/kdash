@@ -1,0 +1,59 @@
+WHY - INCIDENT EVIDENCE  -  warning events grouped into possible explanations - timing alone does not establish a cause
+
+DATA SOURCES   context kdash-local
+┌────────┬───────┬────────┬───────────┬────────────────┐
+│ SOURCE │ STATE │   READ │ SCOPE     │ DETAIL         │
+├────────┼───────┼────────┼───────────┼────────────────┤
+│ events │ ● ok  │ 1s ago │ kdash-e2e │ read succeeded │
+└────────┴───────┴────────┴───────────┴────────────────┘
+
+PODS NEEDING ATTENTION  2 pods   4 other pods are Running and ready - from the dashboard model
+┌───────────┬────────────────────┬───────┬──────────┬───────────────┐
+│ POD       │ STATUS             │ READY │ RESTARTS │ NODE          │
+├───────────┼────────────────────┼───────┼──────────┼───────────────┤
+│ z-crash   │ ● CrashLoopBackOff │   0/1 │       26 │ kdash-node    │
+│ z-pending │ ● Pending          │   0/1 │        0 │ (unscheduled) │
+└───────────┴────────────────────┴───────┴──────────┴───────────────┘
+
+WARNING EVIDENCE  3 items   one row per object and category, newest first, up to 20
+┌───┬───────────┬─────────────────────────────────┬────────────────────┬───────┬────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ # │ LAST SEEN │ OBJECT                          │ REASON             │ COUNT │ CATEGORY   │ MESSAGE                                                                                                   │
+├───┼───────────┼─────────────────────────────────┼────────────────────┼───────┼────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 1 │ 6s        │ PersistentVolumeClaim/z-unbound │ ProvisioningFailed │    22 │ storage    │ storageclass.storage.k8s.io "kdash-e2e-intentionally-missing" not found                                   │
+│ 2 │ 7s        │ Pod/z-pending                   │ FailedScheduling   │     2 │ scheduling │ 0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found                      │
+│ 3 │ 26s       │ Pod/z-crash                     │ BackOff            │     7 │ restart    │ Back-off restarting failed container crash in pod z-crash_kdash-e2e(84270f8f-15fb-4f37-8b85-4beaff9f3963) │
+└───┴───────────┴─────────────────────────────────┴────────────────────┴───────┴────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+POSSIBLE EXPLANATIONS  3 categories   hypotheses to check, not conclusions
+┌────────────┬──────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ CATEGORY   │ EVIDENCE │ POSSIBLE EXPLANATION                                                                                   │
+├────────────┼──────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ storage    │ #1       │ volume binding, provisioning, attachment or mounting may block startup - not evidence of a full volume │
+│ scheduling │ #2       │ scheduler constraints, capacity or an unbound claim may block placement - read the scheduler message   │
+│ restart    │ #3       │ a container may be exiting repeatedly - the event alone does not say why                               │
+└────────────┴──────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+NEXT COMMANDS  -  printed only - kdash never runs them; read = only reads, CHANGE = modifies the cluster
+
+  #1    evidence #1  (WARNING EVIDENCE above)
+      read   kubectl --context kdash-local -n kdash-e2e describe persistentvolumeclaim z-unbound
+      read   kubectl --context kdash-local -n kdash-e2e get pvc
+
+  #2    evidence #2  (WARNING EVIDENCE above)
+      read   kubectl --context kdash-local -n kdash-e2e describe pod z-pending
+
+  #3    evidence #3  (WARNING EVIDENCE above)
+      read   kubectl --context kdash-local -n kdash-e2e describe pod z-crash
+      read   kubectl --context kdash-local -n kdash-e2e logs z-crash --all-containers --previous --tail=100
+
+  >   storage  volume problems  see key 9 STORAGE: its findings carry their own next commands
+
+  >   scheduling  pods not placed  what usually fixes it
+      read   kubectl --context kdash-local describe nodes | grep -A 8 'Allocated resources'  # free capacity per node
+      note   reduce requests, add capacity, or fix the nodeSelector / affinity / taint tolerations the scheduler message names
+
+  >   restart  crash loop  what usually fixes it
+      note   the previous logs (above) show the exit reason; a config or Secret change is the usual cause - compare with the last rollout:
+      read   kubectl --context kdash-local -n kdash-e2e rollout history deployment/DEPLOYMENT  # what changed and when
+
+  Compare current readiness, resource identities, logs and workload conditions before deciding on a change.

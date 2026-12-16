@@ -18,6 +18,7 @@ import shlex
 import shutil
 import stat
 import tempfile
+import time
 
 import pyte
 
@@ -108,8 +109,15 @@ def main():
     def exported(session, name, tokens, title=None):
         before = set(exports.glob("kdash_*.log")) if exports.exists() else set()
         live.key(session, ">", delay=2)
-        after = set(exports.glob("kdash_*.log"))
-        created = sorted(p for p in after - before if not p.name.startswith("kdash_session_"))
+        # A panel view that is still collecting writes its export a moment later:
+        # wait up to ten more seconds for the new file instead of failing at once.
+        for _ in range(20):
+            after = set(exports.glob("kdash_*.log")) if exports.exists() else set()
+            created = sorted(p for p in after - before if not p.name.startswith("kdash_session_"))
+            if created:
+                time.sleep(0.5)  # let the writer finish the file it just created
+                break
+            time.sleep(0.5)
         body = created[-1].read_text() if created else ""
         passed = bool(created) and all(token in body for token in tokens) and "\x1b" not in body
         passed = passed and stat.S_IMODE(created[-1].stat().st_mode) == 0o600
@@ -134,26 +142,43 @@ def main():
         live.key(s, "/")
         live.text(s, "app-server", enter=False, delay=2)
         body = live.screen(s)
-        record("dashboard-live-search", "matching line" in body and "app-server" in body,
-               "in-place find counts matching lines before Enter")
-        capture(s, "dashboard-search", "In-place dashboard search counts real matching lines", "matching line")
+        # 4.40: the search box keeps only the matching rows of every view (row filter);
+        # Tab switches to find only, Tab again to the pod-name filter.
+        record("dashboard-live-search", "matching row" in body and "app-server" in body,
+               "in-place search counts the matching rows before Enter")
+        record("dashboard-row-filter", "Job completed-check" not in body and "Pod z-crash" not in body,
+               "rows of other workloads are hidden while the pattern matches app-server")
+        capture(s, "dashboard-search", "The search box keeps only the matching rows of the live view", "matching row")
         live.key(s, "Enter", "n", "N", delay=2)
-        record("dashboard-search-navigation", "matching line" in live.screen(s) and "SELECT NAMESPACE" not in live.screen(s),
+        record("dashboard-search-navigation", "matching row" in live.screen(s) and "SELECT NAMESPACE" not in live.screen(s),
                "n/N retain the search and navigate matches")
         live.key(s, "3", delay=2)
-        capture(s, "search-other-view", "Search retained while switching to live workloads", "matching line")
-        exported(s, "searched-workloads", ("THE WHOLE WORKLOADS VIEW", "app-server", "# end of export"),
-                 "Quick export includes the screen and every workload line")
-        live.key(s, "Escape", "1", "/")
+        capture(s, "search-other-view", "Row filter retained while switching to live workloads", "matching row")
+        exported(s, "searched-workloads", ("THE WHOLE WORKLOADS VIEW", "app-server", "rows matching /app-server", "# end of export"),
+                 "Quick export records the row filter and keeps the matching workload lines")
+        live.key(s, "1", delay=2)
+        live.key(s, "/", delay=1)
+        live.key(s, "Tab", delay=2)
+        body = live.screen(s)
+        record("dashboard-search-find-mode", "every row stays" in body and "matching line" in body and "completed-check" in body,
+               "Tab switches to find only: matches are counted and every row stays")
+        capture(s, "search-find-mode", "Tab switches the search box to find only; every row stays", "every row stays")
+        live.key(s, "Escape", delay=1)
+        live.key(s, "/")
         live.text(s, "[", enter=False, delay=1)
-        capture(s, "invalid-search", "Invalid search expressions remain editable", "not a valid pattern")
+        capture(s, "invalid-search", "Invalid search expressions remain editable and hide no row", "not a valid pattern")
         live.key(s, "C-u")
         live.text(s, "no-such-kdash-pod-4370", enter=False)
-        capture(s, "search-no-match", "A valid unmatched search reports zero matching lines", "0 matching lines")
-        live.key(s, "Escape", "/", "Tab")
+        capture(s, "search-no-match", "A valid unmatched search says that no row matches", "no matching row")
+        live.key(s, "Escape", delay=1)
+        live.key(s, "/", delay=1)
+        live.key(s, "Tab", delay=1)
+        live.key(s, "Tab", delay=1)
         live.text(s, "app-server", delay=2)
         exported(s, "pod-filter", ("app-server", "pod filter app-server"))
-        live.key(s, "/", "Tab")
+        live.key(s, "/", delay=1)
+        live.key(s, "Tab", delay=1)
+        live.key(s, "Tab", delay=1)
         live.text(s, "", delay=2)
         live.key(s, "Q")
 
@@ -165,9 +190,9 @@ def main():
         live.tm("send-keys", "-l", "-t", s, "v")
         live.key(s, "End", "Enter", delay=2)
         body = live.screen(s)
-        record("line-editor-insert-arrow", "app-server" in body and "matching line" in body,
+        record("line-editor-insert-arrow", "app-server" in body and "matching row" in body,
                "Left inserts a missing character inside the live search")
-        exported(s, "editor-insertion", ("search /app-server", "app-server"))
+        exported(s, "editor-insertion", ("rows matching /app-server", "app-server"))
         # Pace the keys: one write containing Esc followed by other keys can be
         # decoded as an Alt sequence by the terminal editor, and cursor keys sent
         # in the same write can be consumed before the repaint that follows them.
@@ -182,7 +207,7 @@ def main():
         live.key(s, "BSpace", delay=1)
         capture(s, "search-editor-delete", "Cursor Home/Delete/End/Backspace leaves the intended search text", "app-server")
         live.key(s, "Enter", delay=1)
-        exported(s, "editor-delete", ("search /app-server", "app-server"))
+        exported(s, "editor-delete", ("rows matching /app-server", "app-server"))
         live.key(s, "Escape", "Q")
 
     def dashboard_exports():

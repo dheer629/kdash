@@ -1,0 +1,250 @@
+Context: kdash-local | Namespace: kdash-e2e | Pod: app-server-678fc869dd-5klc9
+
+2026-12-16T17:32:25.286219276+05:30 2026-12-16T12:02:25+00:00 INFO request=1452 service=app-server healthy=true
+2026-12-16T17:32:25.286457164+05:30 2026-12-16T12:02:25+00:00 WARN request=1452 demonstration warning from live workload
+2026-12-16T17:32:27.287094180+05:30 2026-12-16T12:02:27+00:00 INFO request=1453 service=app-server healthy=true
+2026-12-16T17:32:27.287544698+05:30 2026-12-16T12:02:27+00:00 WARN request=1453 demonstration warning from live workload
+2026-12-16T17:32:29.289853421+05:30 2026-12-16T12:02:29+00:00 INFO request=1454 service=app-server healthy=true
+2026-12-16T17:32:29.290911694+05:30 2026-12-16T12:02:29+00:00 WARN request=1454 demonstration warning from live workload
+2026-12-16T17:32:31.291462101+05:30 2026-12-16T12:02:31+00:00 INFO request=1455 service=app-server healthy=true
+2026-12-16T17:32:31.291823334+05:30 2026-12-16T12:02:31+00:00 WARN request=1455 demonstration warning from live workload
+2026-12-16T17:32:33.292333291+05:30 2026-12-16T12:02:33+00:00 INFO request=1456 service=app-server healthy=true
+2026-12-16T17:32:33.292709398+05:30 2026-12-16T12:02:33+00:00 WARN request=1456 demonstration warning from live workload
+2026-12-16T17:32:35.294318754+05:30 2026-12-16T12:02:35+00:00 INFO request=1457 service=app-server healthy=true
+2026-12-16T17:32:35.294448571+05:30 2026-12-16T12:02:35+00:00 WARN request=1457 demonstration warning from live workload
+2026-12-16T17:32:37.294987280+05:30 2026-12-16T12:02:37+00:00 INFO request=1458 service=app-server healthy=true
+2026-12-16T17:32:37.295320831+05:30 2026-12-16T12:02:37+00:00 WARN request=1458 demonstration warning from live workload
+2026-12-16T17:32:39.295913308+05:30 2026-12-16T12:02:39+00:00 INFO request=1459 service=app-server healthy=true
+2026-12-16T17:32:39.296323226+05:30 2026-12-16T12:02:39+00:00 WARN request=1459 demonstration warning from live workload
+2026-12-16T17:32:41.299253450+05:30 2026-12-16T12:02:41+00:00 INFO request=1460 service=app-server healthy=true
+2026-12-16T17:32:41.299582073+05:30 2026-12-16T12:02:41+00:00 WARN request=1460 demonstration warning from live workload
+2026-12-16T17:32:43.300455942+05:30 2026-12-16T12:02:43+00:00 INFO request=1461 service=app-server healthy=true
+2026-12-16T17:32:43.300796275+05:30 2026-12-16T12:02:43+00:00 WARN request=1461 demonstration warning from live workload
+2026-12-16T17:32:45.305950099+05:30 2026-12-16T12:02:45+00:00 INFO request=1462 service=app-server healthy=true
+2026-12-16T17:32:45.305965180+05:30 2026-12-16T12:02:45+00:00 WARN request=1462 demonstration warning from live workload
+2026-12-16T17:32:47.303950416+05:30 2026-12-16T12:02:47+00:00 INFO request=1463 service=app-server healthy=true
+2026-12-16T17:32:47.303968113+05:30 2026-12-16T12:02:47+00:00 WARN request=1463 demonstration warning from live workload
+2026-12-16T17:32:49.304633832+05:30 2026-12-16T12:02:49+00:00 INFO request=1464 service=app-server healthy=true
+2026-12-16T17:32:49.304951348+05:30 2026-12-16T12:02:49+00:00 WARN request=1464 demonstration warning from live workload
+2026-12-16T17:32:51.306193849+05:30 2026-12-16T12:02:51+00:00 INFO request=1465 service=app-server healthy=true
+2026-12-16T17:32:51.306536277+05:30 2026-12-16T12:02:51+00:00 WARN request=1465 demonstration warning from live workload
+2026-12-16T17:32:53.307222306+05:30 2026-12-16T12:02:53+00:00 INFO request=1466 service=app-server healthy=true
+2026-12-16T17:32:53.307575411+05:30 2026-12-16T12:02:53+00:00 WARN request=1466 demonstration warning from live workload
+2026-12-16T17:32:55.308301249+05:30 2026-12-16T12:02:55+00:00 INFO request=1467 service=app-server healthy=true
+2026-12-16T17:32:55.308893537+05:30 2026-12-16T12:02:55+00:00 WARN request=1467 demonstration warning from live workload
+2026-12-16T17:32:57.309570274+05:30 2026-12-16T12:02:57+00:00 INFO request=1468 service=app-server healthy=true
+2026-12-16T17:32:57.309865321+05:30 2026-12-16T12:02:57+00:00 WARN request=1468 demonstration warning from live workload
+2026-12-16T17:32:59.312854598+05:30 2026-12-16T12:02:59+00:00 INFO request=1469 service=app-server healthy=true
+2026-12-16T17:32:59.312864729+05:30 2026-12-16T12:02:59+00:00 WARN request=1469 demonstration warning from live workload
+2026-12-16T17:33:01.313253901+05:30 2026-12-16T12:03:01+00:00 INFO request=1470 service=app-server healthy=true
+2026-12-16T17:33:01.313451901+05:30 2026-12-16T12:03:01+00:00 WARN request=1470 demonstration warning from live workload
+2026-12-16T17:33:03.314211564+05:30 2026-12-16T12:03:03+00:00 INFO request=1471 service=app-server healthy=true
+2026-12-16T17:33:03.314613818+05:30 2026-12-16T12:03:03+00:00 WARN request=1471 demonstration warning from live workload
+2026-12-16T17:33:05.315263707+05:30 2026-12-16T12:03:05+00:00 INFO request=1472 service=app-server healthy=true
+2026-12-16T17:33:05.315588660+05:30 2026-12-16T12:03:05+00:00 WARN request=1472 demonstration warning from live workload
+2026-12-16T17:33:07.316119493+05:30 2026-12-16T12:03:07+00:00 INFO request=1473 service=app-server healthy=true
+2026-12-16T17:33:07.316376571+05:30 2026-12-16T12:03:07+00:00 WARN request=1473 demonstration warning from live workload
+2026-12-16T17:33:09.317140855+05:30 2026-12-16T12:03:09+00:00 INFO request=1474 service=app-server healthy=true
+2026-12-16T17:33:09.317544751+05:30 2026-12-16T12:03:09+00:00 WARN request=1474 demonstration warning from live workload
+2026-12-16T17:33:11.317971635+05:30 2026-12-16T12:03:11+00:00 INFO request=1475 service=app-server healthy=true
+2026-12-16T17:33:11.318871770+05:30 2026-12-16T12:03:11+00:00 WARN request=1475 demonstration warning from live workload
+2026-12-16T17:33:13.319451207+05:30 2026-12-16T12:03:13+00:00 INFO request=1476 service=app-server healthy=true
+2026-12-16T17:33:13.319613404+05:30 2026-12-16T12:03:13+00:00 WARN request=1476 demonstration warning from live workload
+2026-12-16T17:33:15.320296396+05:30 2026-12-16T12:03:15+00:00 INFO request=1477 service=app-server healthy=true
+2026-12-16T17:33:15.320576684+05:30 2026-12-16T12:03:15+00:00 WARN request=1477 demonstration warning from live workload
+2026-12-16T17:33:17.323137682+05:30 2026-12-16T12:03:17+00:00 INFO request=1478 service=app-server healthy=true
+2026-12-16T17:33:17.326286628+05:30 2026-12-16T12:03:17+00:00 WARN request=1478 demonstration warning from live workload
+2026-12-16T17:33:19.327425314+05:30 2026-12-16T12:03:19+00:00 INFO request=1479 service=app-server healthy=true
+2026-12-16T17:33:19.328064410+05:30 2026-12-16T12:03:19+00:00 WARN request=1479 demonstration warning from live workload
+2026-12-16T17:33:21.328627822+05:30 2026-12-16T12:03:21+00:00 INFO request=1480 service=app-server healthy=true
+2026-12-16T17:33:21.328984937+05:30 2026-12-16T12:03:21+00:00 WARN request=1480 demonstration warning from live workload
+2026-12-16T17:33:23.331217119+05:30 2026-12-16T12:03:23+00:00 INFO request=1481 service=app-server healthy=true
+2026-12-16T17:33:23.331229395+05:30 2026-12-16T12:03:23+00:00 WARN request=1481 demonstration warning from live workload
+2026-12-16T17:33:25.334563359+05:30 2026-12-16T12:03:25+00:00 INFO request=1482 service=app-server healthy=true
+2026-12-16T17:33:25.335512366+05:30 2026-12-16T12:03:25+00:00 WARN request=1482 demonstration warning from live workload
+2026-12-16T17:33:27.335657217+05:30 2026-12-16T12:03:27+00:00 INFO request=1483 service=app-server healthy=true
+2026-12-16T17:33:27.335981511+05:30 2026-12-16T12:03:27+00:00 WARN request=1483 demonstration warning from live workload
+2026-12-16T17:33:29.336400052+05:30 2026-12-16T12:03:29+00:00 INFO request=1484 service=app-server healthy=true
+2026-12-16T17:33:29.336746267+05:30 2026-12-16T12:03:29+00:00 WARN request=1484 demonstration warning from live workload
+2026-12-16T17:33:31.337167590+05:30 2026-12-16T12:03:31+00:00 INFO request=1485 service=app-server healthy=true
+2026-12-16T17:33:31.337376458+05:30 2026-12-16T12:03:31+00:00 WARN request=1485 demonstration warning from live workload
+2026-12-16T17:33:33.338017835+05:30 2026-12-16T12:03:33+00:00 INFO request=1486 service=app-server healthy=true
+2026-12-16T17:33:33.338300601+05:30 2026-12-16T12:03:33+00:00 WARN request=1486 demonstration warning from live workload
+2026-12-16T17:33:35.339137820+05:30 2026-12-16T12:03:35+00:00 INFO request=1487 service=app-server healthy=true
+2026-12-16T17:33:35.340185832+05:30 2026-12-16T12:03:35+00:00 WARN request=1487 demonstration warning from live workload
+2026-12-16T17:33:37.342669227+05:30 2026-12-16T12:03:37+00:00 INFO request=1488 service=app-server healthy=true
+2026-12-16T17:33:37.343300959+05:30 2026-12-16T12:03:37+00:00 WARN request=1488 demonstration warning from live workload
+2026-12-16T17:33:39.344036683+05:30 2026-12-16T12:03:39+00:00 INFO request=1489 service=app-server healthy=true
+2026-12-16T17:33:39.344505633+05:30 2026-12-16T12:03:39+00:00 WARN request=1489 demonstration warning from live workload
+2026-12-16T17:33:41.344955765+05:30 2026-12-16T12:03:41+00:00 INFO request=1490 service=app-server healthy=true
+2026-12-16T17:33:41.345256456+05:30 2026-12-16T12:03:41+00:00 WARN request=1490 demonstration warning from live workload
+2026-12-16T17:33:43.345882447+05:30 2026-12-16T12:03:43+00:00 INFO request=1491 service=app-server healthy=true
+2026-12-16T17:33:43.346132895+05:30 2026-12-16T12:03:43+00:00 WARN request=1491 demonstration warning from live workload
+2026-12-16T17:33:45.346882421+05:30 2026-12-16T12:03:45+00:00 INFO request=1492 service=app-server healthy=true
+2026-12-16T17:33:45.347263817+05:30 2026-12-16T12:03:45+00:00 WARN request=1492 demonstration warning from live workload
+2026-12-16T17:33:47.348932403+05:30 2026-12-16T12:03:47+00:00 INFO request=1493 service=app-server healthy=true
+2026-12-16T17:33:47.349159379+05:30 2026-12-16T12:03:47+00:00 WARN request=1493 demonstration warning from live workload
+2026-12-16T17:33:49.350986709+05:30 2026-12-16T12:03:49+00:00 INFO request=1494 service=app-server healthy=true
+2026-12-16T17:33:49.350999606+05:30 2026-12-16T12:03:49+00:00 WARN request=1494 demonstration warning from live workload
+2026-12-16T17:33:51.351566815+05:30 2026-12-16T12:03:51+00:00 INFO request=1495 service=app-server healthy=true
+2026-12-16T17:33:51.351937672+05:30 2026-12-16T12:03:51+00:00 WARN request=1495 demonstration warning from live workload
+2026-12-16T17:33:53.359201130+05:30 2026-12-16T12:03:53+00:00 INFO request=1496 service=app-server healthy=true
+2026-12-16T17:33:53.359463109+05:30 2026-12-16T12:03:53+00:00 WARN request=1496 demonstration warning from live workload
+2026-12-16T17:33:55.360004023+05:30 2026-12-16T12:03:55+00:00 INFO request=1497 service=app-server healthy=true
+2026-12-16T17:33:55.360242661+05:30 2026-12-16T12:03:55+00:00 WARN request=1497 demonstration warning from live workload
+2026-12-16T17:33:57.361128835+05:30 2026-12-16T12:03:57+00:00 INFO request=1498 service=app-server healthy=true
+2026-12-16T17:33:57.361353660+05:30 2026-12-16T12:03:57+00:00 WARN request=1498 demonstration warning from live workload
+2026-12-16T17:33:59.362775575+05:30 2026-12-16T12:03:59+00:00 INFO request=1499 service=app-server healthy=true
+2026-12-16T17:33:59.362788485+05:30 2026-12-16T12:03:59+00:00 WARN request=1499 demonstration warning from live workload
+2026-12-16T17:34:01.366800907+05:30 2026-12-16T12:04:01+00:00 INFO request=1500 service=app-server healthy=true
+2026-12-16T17:34:01.366815840+05:30 2026-12-16T12:04:01+00:00 WARN request=1500 demonstration warning from live workload
+2026-12-16T17:34:03.363418607+05:30 2026-12-16T12:04:03+00:00 INFO request=1501 service=app-server healthy=true
+2026-12-16T17:34:03.363658107+05:30 2026-12-16T12:04:03+00:00 WARN request=1501 demonstration warning from live workload
+2026-12-16T17:34:05.364465108+05:30 2026-12-16T12:04:05+00:00 INFO request=1502 service=app-server healthy=true
+2026-12-16T17:34:05.364903871+05:30 2026-12-16T12:04:05+00:00 WARN request=1502 demonstration warning from live workload
+2026-12-16T17:34:07.365772568+05:30 2026-12-16T12:04:07+00:00 INFO request=1503 service=app-server healthy=true
+2026-12-16T17:34:07.366919918+05:30 2026-12-16T12:04:07+00:00 WARN request=1503 demonstration warning from live workload
+2026-12-16T17:34:09.370603783+05:30 2026-12-16T12:04:09+00:00 INFO request=1504 service=app-server healthy=true
+2026-12-16T17:34:09.371144499+05:30 2026-12-16T12:04:09+00:00 WARN request=1504 demonstration warning from live workload
+2026-12-16T17:34:11.371856764+05:30 2026-12-16T12:04:11+00:00 INFO request=1505 service=app-server healthy=true
+2026-12-16T17:34:11.372242162+05:30 2026-12-16T12:04:11+00:00 WARN request=1505 demonstration warning from live workload
+2026-12-16T17:34:13.378799321+05:30 2026-12-16T12:04:13+00:00 INFO request=1506 service=app-server healthy=true
+2026-12-16T17:34:13.378812771+05:30 2026-12-16T12:04:13+00:00 WARN request=1506 demonstration warning from live workload
+2026-12-16T17:34:15.375387196+05:30 2026-12-16T12:04:15+00:00 INFO request=1507 service=app-server healthy=true
+2026-12-16T17:34:15.375445389+05:30 2026-12-16T12:04:15+00:00 WARN request=1507 demonstration warning from live workload
+2026-12-16T17:34:17.376034362+05:30 2026-12-16T12:04:17+00:00 INFO request=1508 service=app-server healthy=true
+2026-12-16T17:34:17.376388187+05:30 2026-12-16T12:04:17+00:00 WARN request=1508 demonstration warning from live workload
+2026-12-16T17:34:19.379350264+05:30 2026-12-16T12:04:19+00:00 INFO request=1509 service=app-server healthy=true
+2026-12-16T17:34:19.379362785+05:30 2026-12-16T12:04:19+00:00 WARN request=1509 demonstration warning from live workload
+2026-12-16T17:34:21.383004148+05:30 2026-12-16T12:04:21+00:00 INFO request=1510 service=app-server healthy=true
+2026-12-16T17:34:21.383276370+05:30 2026-12-16T12:04:21+00:00 WARN request=1510 demonstration warning from live workload
+2026-12-16T17:34:23.383958341+05:30 2026-12-16T12:04:23+00:00 INFO request=1511 service=app-server healthy=true
+2026-12-16T17:34:23.384137465+05:30 2026-12-16T12:04:23+00:00 WARN request=1511 demonstration warning from live workload
+2026-12-16T17:34:25.385832792+05:30 2026-12-16T12:04:25+00:00 INFO request=1512 service=app-server healthy=true
+2026-12-16T17:34:25.385845521+05:30 2026-12-16T12:04:25+00:00 WARN request=1512 demonstration warning from live workload
+2026-12-16T17:34:27.385926331+05:30 2026-12-16T12:04:27+00:00 INFO request=1513 service=app-server healthy=true
+2026-12-16T17:34:27.386348914+05:30 2026-12-16T12:04:27+00:00 WARN request=1513 demonstration warning from live workload
+2026-12-16T17:34:29.387202982+05:30 2026-12-16T12:04:29+00:00 INFO request=1514 service=app-server healthy=true
+2026-12-16T17:34:29.387548282+05:30 2026-12-16T12:04:29+00:00 WARN request=1514 demonstration warning from live workload
+2026-12-16T17:34:31.388349434+05:30 2026-12-16T12:04:31+00:00 INFO request=1515 service=app-server healthy=true
+2026-12-16T17:34:31.389308891+05:30 2026-12-16T12:04:31+00:00 WARN request=1515 demonstration warning from live workload
+2026-12-16T17:34:33.403068410+05:30 2026-12-16T12:04:33+00:00 INFO request=1516 service=app-server healthy=true
+2026-12-16T17:34:33.403078403+05:30 2026-12-16T12:04:33+00:00 WARN request=1516 demonstration warning from live workload
+2026-12-16T17:34:35.401677633+05:30 2026-12-16T12:04:35+00:00 INFO request=1517 service=app-server healthy=true
+2026-12-16T17:34:35.403235586+05:30 2026-12-16T12:04:35+00:00 WARN request=1517 demonstration warning from live workload
+2026-12-16T17:34:37.407539271+05:30 2026-12-16T12:04:37+00:00 INFO request=1518 service=app-server healthy=true
+2026-12-16T17:34:37.407868379+05:30 2026-12-16T12:04:37+00:00 WARN request=1518 demonstration warning from live workload
+2026-12-16T17:34:39.408440092+05:30 2026-12-16T12:04:39+00:00 INFO request=1519 service=app-server healthy=true
+2026-12-16T17:34:39.409198527+05:30 2026-12-16T12:04:39+00:00 WARN request=1519 demonstration warning from live workload
+2026-12-16T17:34:41.409441977+05:30 2026-12-16T12:04:41+00:00 INFO request=1520 service=app-server healthy=true
+2026-12-16T17:34:41.409452879+05:30 2026-12-16T12:04:41+00:00 WARN request=1520 demonstration warning from live workload
+2026-12-16T17:34:43.410141188+05:30 2026-12-16T12:04:43+00:00 INFO request=1521 service=app-server healthy=true
+2026-12-16T17:34:43.410778103+05:30 2026-12-16T12:04:43+00:00 WARN request=1521 demonstration warning from live workload
+2026-12-16T17:34:45.411216211+05:30 2026-12-16T12:04:45+00:00 INFO request=1522 service=app-server healthy=true
+2026-12-16T17:34:45.411430726+05:30 2026-12-16T12:04:45+00:00 WARN request=1522 demonstration warning from live workload
+2026-12-16T17:34:47.415424089+05:30 2026-12-16T12:04:47+00:00 INFO request=1523 service=app-server healthy=true
+2026-12-16T17:34:47.415656541+05:30 2026-12-16T12:04:47+00:00 WARN request=1523 demonstration warning from live workload
+2026-12-16T17:34:49.416458673+05:30 2026-12-16T12:04:49+00:00 INFO request=1524 service=app-server healthy=true
+2026-12-16T17:34:49.416764294+05:30 2026-12-16T12:04:49+00:00 WARN request=1524 demonstration warning from live workload
+2026-12-16T17:34:51.417867623+05:30 2026-12-16T12:04:51+00:00 INFO request=1525 service=app-server healthy=true
+2026-12-16T17:34:51.418117853+05:30 2026-12-16T12:04:51+00:00 WARN request=1525 demonstration warning from live workload
+2026-12-16T17:34:53.430862068+05:30 2026-12-16T12:04:53+00:00 INFO request=1526 service=app-server healthy=true
+2026-12-16T17:34:53.430877086+05:30 2026-12-16T12:04:53+00:00 WARN request=1526 demonstration warning from live workload
+2026-12-16T17:34:55.430858844+05:30 2026-12-16T12:04:55+00:00 INFO request=1527 service=app-server healthy=true
+2026-12-16T17:34:55.430872478+05:30 2026-12-16T12:04:55+00:00 WARN request=1527 demonstration warning from live workload
+2026-12-16T17:34:57.428811244+05:30 2026-12-16T12:04:57+00:00 INFO request=1528 service=app-server healthy=true
+2026-12-16T17:34:57.428824803+05:30 2026-12-16T12:04:57+00:00 WARN request=1528 demonstration warning from live workload
+2026-12-16T17:34:59.429655293+05:30 2026-12-16T12:04:59+00:00 INFO request=1529 service=app-server healthy=true
+2026-12-16T17:34:59.429673493+05:30 2026-12-16T12:04:59+00:00 WARN request=1529 demonstration warning from live workload
+2026-12-16T17:35:01.431153254+05:30 2026-12-16T12:05:01+00:00 INFO request=1530 service=app-server healthy=true
+2026-12-16T17:35:01.431478962+05:30 2026-12-16T12:05:01+00:00 WARN request=1530 demonstration warning from live workload
+2026-12-16T17:35:03.432802797+05:30 2026-12-16T12:05:03+00:00 INFO request=1531 service=app-server healthy=true
+2026-12-16T17:35:03.433397366+05:30 2026-12-16T12:05:03+00:00 WARN request=1531 demonstration warning from live workload
+2026-12-16T17:35:05.433613032+05:30 2026-12-16T12:05:05+00:00 INFO request=1532 service=app-server healthy=true
+2026-12-16T17:35:05.435027621+05:30 2026-12-16T12:05:05+00:00 WARN request=1532 demonstration warning from live workload
+2026-12-16T17:35:07.435670636+05:30 2026-12-16T12:05:07+00:00 INFO request=1533 service=app-server healthy=true
+2026-12-16T17:35:07.436793999+05:30 2026-12-16T12:05:07+00:00 WARN request=1533 demonstration warning from live workload
+2026-12-16T17:35:09.437178599+05:30 2026-12-16T12:05:09+00:00 INFO request=1534 service=app-server healthy=true
+2026-12-16T17:35:09.438617890+05:30 2026-12-16T12:05:09+00:00 WARN request=1534 demonstration warning from live workload
+2026-12-16T17:35:11.440142555+05:30 2026-12-16T12:05:11+00:00 INFO request=1535 service=app-server healthy=true
+2026-12-16T17:35:11.440516832+05:30 2026-12-16T12:05:11+00:00 WARN request=1535 demonstration warning from live workload
+2026-12-16T17:35:13.439886235+05:30 2026-12-16T12:05:13+00:00 INFO request=1536 service=app-server healthy=true
+2026-12-16T17:35:13.439889823+05:30 2026-12-16T12:05:13+00:00 WARN request=1536 demonstration warning from live workload
+2026-12-16T17:35:15.447215220+05:30 2026-12-16T12:05:15+00:00 INFO request=1537 service=app-server healthy=true
+2026-12-16T17:35:15.447223985+05:30 2026-12-16T12:05:15+00:00 WARN request=1537 demonstration warning from live workload
+2026-12-16T17:35:17.451419881+05:30 2026-12-16T12:05:17+00:00 INFO request=1538 service=app-server healthy=true
+2026-12-16T17:35:17.451692481+05:30 2026-12-16T12:05:17+00:00 WARN request=1538 demonstration warning from live workload
+2026-12-16T17:35:19.452836800+05:30 2026-12-16T12:05:19+00:00 INFO request=1539 service=app-server healthy=true
+2026-12-16T17:35:19.452850987+05:30 2026-12-16T12:05:19+00:00 WARN request=1539 demonstration warning from live workload
+2026-12-16T17:35:21.470940322+05:30 2026-12-16T12:05:21+00:00 INFO request=1540 service=app-server healthy=true
+2026-12-16T17:35:21.470960256+05:30 2026-12-16T12:05:21+00:00 WARN request=1540 demonstration warning from live workload
+2026-12-16T17:35:23.459546066+05:30 2026-12-16T12:05:23+00:00 INFO request=1541 service=app-server healthy=true
+2026-12-16T17:35:23.459581186+05:30 2026-12-16T12:05:23+00:00 WARN request=1541 demonstration warning from live workload
+2026-12-16T17:35:25.460087273+05:30 2026-12-16T12:05:25+00:00 INFO request=1542 service=app-server healthy=true
+2026-12-16T17:35:25.460434742+05:30 2026-12-16T12:05:25+00:00 WARN request=1542 demonstration warning from live workload
+2026-12-16T17:35:27.461164830+05:30 2026-12-16T12:05:27+00:00 INFO request=1543 service=app-server healthy=true
+2026-12-16T17:35:27.461188781+05:30 2026-12-16T12:05:27+00:00 WARN request=1543 demonstration warning from live workload
+2026-12-16T17:35:29.462061262+05:30 2026-12-16T12:05:29+00:00 INFO request=1544 service=app-server healthy=true
+2026-12-16T17:35:29.462255100+05:30 2026-12-16T12:05:29+00:00 WARN request=1544 demonstration warning from live workload
+2026-12-16T17:35:31.463235009+05:30 2026-12-16T12:05:31+00:00 INFO request=1545 service=app-server healthy=true
+2026-12-16T17:35:31.463491518+05:30 2026-12-16T12:05:31+00:00 WARN request=1545 demonstration warning from live workload
+2026-12-16T17:35:33.467607192+05:30 2026-12-16T12:05:33+00:00 INFO request=1546 service=app-server healthy=true
+2026-12-16T17:35:33.467610848+05:30 2026-12-16T12:05:33+00:00 WARN request=1546 demonstration warning from live workload
+2026-12-16T17:35:35.467267316+05:30 2026-12-16T12:05:35+00:00 INFO request=1547 service=app-server healthy=true
+2026-12-16T17:35:35.467558496+05:30 2026-12-16T12:05:35+00:00 WARN request=1547 demonstration warning from live workload
+2026-12-16T17:35:37.469546523+05:30 2026-12-16T12:05:37+00:00 INFO request=1548 service=app-server healthy=true
+2026-12-16T17:35:37.469562866+05:30 2026-12-16T12:05:37+00:00 WARN request=1548 demonstration warning from live workload
+2026-12-16T17:35:39.470301716+05:30 2026-12-16T12:05:39+00:00 INFO request=1549 service=app-server healthy=true
+2026-12-16T17:35:39.470320191+05:30 2026-12-16T12:05:39+00:00 WARN request=1549 demonstration warning from live workload
+2026-12-16T17:35:41.470963339+05:30 2026-12-16T12:05:41+00:00 INFO request=1550 service=app-server healthy=true
+2026-12-16T17:35:41.471296911+05:30 2026-12-16T12:05:41+00:00 WARN request=1550 demonstration warning from live workload
+2026-12-16T17:35:43.478573447+05:30 2026-12-16T12:05:43+00:00 INFO request=1551 service=app-server healthy=true
+2026-12-16T17:35:43.478694803+05:30 2026-12-16T12:05:43+00:00 WARN request=1551 demonstration warning from live workload
+2026-12-16T17:35:45.481939716+05:30 2026-12-16T12:05:45+00:00 INFO request=1552 service=app-server healthy=true
+2026-12-16T17:35:45.481952093+05:30 2026-12-16T12:05:45+00:00 WARN request=1552 demonstration warning from live workload
+2026-12-16T17:35:47.483269133+05:30 2026-12-16T12:05:47+00:00 INFO request=1553 service=app-server healthy=true
+2026-12-16T17:35:47.483600669+05:30 2026-12-16T12:05:47+00:00 WARN request=1553 demonstration warning from live workload
+2026-12-16T17:35:49.484216576+05:30 2026-12-16T12:05:49+00:00 INFO request=1554 service=app-server healthy=true
+2026-12-16T17:35:49.484433760+05:30 2026-12-16T12:05:49+00:00 WARN request=1554 demonstration warning from live workload
+2026-12-16T17:35:51.485035545+05:30 2026-12-16T12:05:51+00:00 INFO request=1555 service=app-server healthy=true
+2026-12-16T17:35:51.487374223+05:30 2026-12-16T12:05:51+00:00 WARN request=1555 demonstration warning from live workload
+2026-12-16T17:35:53.489037899+05:30 2026-12-16T12:05:53+00:00 INFO request=1556 service=app-server healthy=true
+2026-12-16T17:35:53.492066548+05:30 2026-12-16T12:05:53+00:00 WARN request=1556 demonstration warning from live workload
+2026-12-16T17:35:55.493336319+05:30 2026-12-16T12:05:55+00:00 INFO request=1557 service=app-server healthy=true
+2026-12-16T17:35:55.493703453+05:30 2026-12-16T12:05:55+00:00 WARN request=1557 demonstration warning from live workload
+2026-12-16T17:35:57.495330600+05:30 2026-12-16T12:05:57+00:00 INFO request=1558 service=app-server healthy=true
+2026-12-16T17:35:57.495343393+05:30 2026-12-16T12:05:57+00:00 WARN request=1558 demonstration warning from live workload
+2026-12-16T17:35:59.495785569+05:30 2026-12-16T12:05:59+00:00 INFO request=1559 service=app-server healthy=true
+2026-12-16T17:35:59.496326590+05:30 2026-12-16T12:05:59+00:00 WARN request=1559 demonstration warning from live workload
+2026-12-16T17:36:01.497192448+05:30 2026-12-16T12:06:01+00:00 INFO request=1560 service=app-server healthy=true
+2026-12-16T17:36:01.497437038+05:30 2026-12-16T12:06:01+00:00 WARN request=1560 demonstration warning from live workload
+2026-12-16T17:36:03.502976416+05:30 2026-12-16T12:06:03+00:00 INFO request=1561 service=app-server healthy=true
+2026-12-16T17:36:03.502996414+05:30 2026-12-16T12:06:03+00:00 WARN request=1561 demonstration warning from live workload
+2026-12-16T17:36:05.500853531+05:30 2026-12-16T12:06:05+00:00 INFO request=1562 service=app-server healthy=true
+2026-12-16T17:36:05.501307473+05:30 2026-12-16T12:06:05+00:00 WARN request=1562 demonstration warning from live workload
+2026-12-16T17:36:07.506605219+05:30 2026-12-16T12:06:07+00:00 INFO request=1563 service=app-server healthy=true
+2026-12-16T17:36:07.507023368+05:30 2026-12-16T12:06:07+00:00 WARN request=1563 demonstration warning from live workload
+2026-12-16T17:36:09.511988995+05:30 2026-12-16T12:06:09+00:00 INFO request=1564 service=app-server healthy=true
+2026-12-16T17:36:09.512870382+05:30 2026-12-16T12:06:09+00:00 WARN request=1564 demonstration warning from live workload
+2026-12-16T17:36:11.513982326+05:30 2026-12-16T12:06:11+00:00 INFO request=1565 service=app-server healthy=true
+2026-12-16T17:36:11.514001194+05:30 2026-12-16T12:06:11+00:00 WARN request=1565 demonstration warning from live workload
+2026-12-16T17:36:13.518316507+05:30 2026-12-16T12:06:13+00:00 INFO request=1566 service=app-server healthy=true
+2026-12-16T17:36:13.518331807+05:30 2026-12-16T12:06:13+00:00 WARN request=1566 demonstration warning from live workload
+2026-12-16T17:36:15.519107063+05:30 2026-12-16T12:06:15+00:00 INFO request=1567 service=app-server healthy=true
+2026-12-16T17:36:15.519119603+05:30 2026-12-16T12:06:15+00:00 WARN request=1567 demonstration warning from live workload
+2026-12-16T17:36:17.519391626+05:30 2026-12-16T12:06:17+00:00 INFO request=1568 service=app-server healthy=true
+2026-12-16T17:36:17.519608424+05:30 2026-12-16T12:06:17+00:00 WARN request=1568 demonstration warning from live workload
+2026-12-16T17:36:19.520889267+05:30 2026-12-16T12:06:19+00:00 INFO request=1569 service=app-server healthy=true
+2026-12-16T17:36:19.524234557+05:30 2026-12-16T12:06:19+00:00 WARN request=1569 demonstration warning from live workload
+2026-12-16T17:36:21.524459279+05:30 2026-12-16T12:06:21+00:00 INFO request=1570 service=app-server healthy=true
+2026-12-16T17:36:21.524622553+05:30 2026-12-16T12:06:21+00:00 WARN request=1570 demonstration warning from live workload
+2026-12-16T17:36:23.525278817+05:30 2026-12-16T12:06:23+00:00 INFO request=1571 service=app-server healthy=true
+2026-12-16T17:36:23.525288674+05:30 2026-12-16T12:06:23+00:00 WARN request=1571 demonstration warning from live workload
+2026-12-16T17:36:25.525886315+05:30 2026-12-16T12:06:25+00:00 INFO request=1572 service=app-server healthy=true
+2026-12-16T17:36:25.526138733+05:30 2026-12-16T12:06:25+00:00 WARN request=1572 demonstration warning from live workload
+2026-12-16T17:36:27.527537116+05:30 2026-12-16T12:06:27+00:00 INFO request=1573 service=app-server healthy=true
+2026-12-16T17:36:27.527547874+05:30 2026-12-16T12:06:27+00:00 WARN request=1573 demonstration warning from live workload
+2026-12-16T17:36:29.536518191+05:30 2026-12-16T12:06:29+00:00 INFO request=1574 service=app-server healthy=true
+2026-12-16T17:36:29.542901713+05:30 2026-12-16T12:06:29+00:00 WARN request=1574 demonstration warning from live workload
+2026-12-16T17:36:31.548159137+05:30 2026-12-16T12:06:31+00:00 INFO request=1575 service=app-server healthy=true
+2026-12-16T17:36:31.548361003+05:30 2026-12-16T12:06:31+00:00 WARN request=1575 demonstration warning from live workload

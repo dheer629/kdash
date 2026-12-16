@@ -1,0 +1,50 @@
+[1;7m KDASH │ POD DETAIL │ kdash-local │ kdash-e2e                                                                                                                        LOGS
+[0m[38;5;243m┌─[39m [1mLOGS[0m [38;5;243m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m [38;5;243mREAD-ONLY / audited[39m [38;5;243m─┐[39m
+[38;5;243m│[39m [38;5;243mPOD      [39m  [1mapp-server-678fc869dd-5klc9[0m                                                                                                                                [38;5;243m│[39m
+[38;5;243m│[39m [38;5;243mCONTAINER[39m  [1mapp[0m   [38;5;29m● Running[39m   [38;5;243mready[39m   [38;5;243mrestarts[39m 0   [38;5;243mbusybox:1.36[39m                                                                                                        [38;5;243m│[39m
+[38;5;243m└─[39m [1mrows 1-38 / 586 · 586 lines 66.7 KiB since 2026-12-16 17:32:25, current file (/ and A also read the rotated ones)[0m [38;5;243m───────────────────────────────────────────────────┘[39m
+[38;5;243m2026-12-16T17:32:25.286219276+05:30[39m 2026-12-16T12:02:25+00:00 INFO request=1452 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:25.286457164+05:30[39m 2026-12-16T12:02:25+00:00 [38;5;163mWARN[39m request=1452 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:27.287094180+05:30[39m 2026-12-16T12:02:27+00:00 INFO request=1453 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:27.287544698+05:30[39m 2026-12-16T12:02:27+00:00 [38;5;163mWARN[39m request=1453 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:29.289853421+05:30[39m 2026-12-16T12:02:29+00:00 INFO request=1454 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:29.290911694+05:30[39m 2026-12-16T12:02:29+00:00 [38;5;163mWARN[39m request=1454 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:31.291462101+05:30[39m 2026-12-16T12:02:31+00:00 INFO request=1455 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:31.291823334+05:30[39m 2026-12-16T12:02:31+00:00 [38;5;163mWARN[39m request=1455 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:33.292333291+05:30[39m 2026-12-16T12:02:33+00:00 INFO request=1456 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:33.292709398+05:30[39m 2026-12-16T12:02:33+00:00 [38;5;163mWARN[39m request=1456 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:35.294318754+05:30[39m 2026-12-16T12:02:35+00:00 INFO request=1457 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:35.294448571+05:30[39m 2026-12-16T12:02:35+00:00 [38;5;163mWARN[39m request=1457 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:37.294987280+05:30[39m 2026-12-16T12:02:37+00:00 INFO request=1458 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:37.295320831+05:30[39m 2026-12-16T12:02:37+00:00 [38;5;163mWARN[39m request=1458 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:39.295913308+05:30[39m 2026-12-16T12:02:39+00:00 INFO request=1459 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:39.296323226+05:30[39m 2026-12-16T12:02:39+00:00 [38;5;163mWARN[39m request=1459 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:41.299253450+05:30[39m 2026-12-16T12:02:41+00:00 INFO request=1460 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:41.299582073+05:30[39m 2026-12-16T12:02:41+00:00 [38;5;163mWARN[39m request=1460 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:43.300455942+05:30[39m 2026-12-16T12:02:43+00:00 INFO request=1461 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:43.300796275+05:30[39m 2026-12-16T12:02:43+00:00 [38;5;163mWARN[39m request=1461 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:45.305950099+05:30[39m 2026-12-16T12:02:45+00:00 INFO request=1462 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:45.305965180+05:30[39m 2026-12-16T12:02:45+00:00 [38;5;163mWARN[39m request=1462 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:47.303950416+05:30[39m 2026-12-16T12:02:47+00:00 INFO request=1463 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:47.303968113+05:30[39m 2026-12-16T12:02:47+00:00 [38;5;163mWARN[39m request=1463 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:49.304633832+05:30[39m 2026-12-16T12:02:49+00:00 INFO request=1464 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:49.304951348+05:30[39m 2026-12-16T12:02:49+00:00 [38;5;163mWARN[39m request=1464 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:51.306193849+05:30[39m 2026-12-16T12:02:51+00:00 INFO request=1465 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:51.306536277+05:30[39m 2026-12-16T12:02:51+00:00 [38;5;163mWARN[39m request=1465 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:53.307222306+05:30[39m 2026-12-16T12:02:53+00:00 INFO request=1466 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:53.307575411+05:30[39m 2026-12-16T12:02:53+00:00 [38;5;163mWARN[39m request=1466 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:55.308301249+05:30[39m 2026-12-16T12:02:55+00:00 INFO request=1467 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:55.308893537+05:30[39m 2026-12-16T12:02:55+00:00 [38;5;163mWARN[39m request=1467 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:57.309570274+05:30[39m 2026-12-16T12:02:57+00:00 INFO request=1468 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:57.309865321+05:30[39m 2026-12-16T12:02:57+00:00 [38;5;163mWARN[39m request=1468 demonstration warning from live workload
+[38;5;243m2026-12-16T17:32:59.312854598+05:30[39m 2026-12-16T12:02:59+00:00 INFO request=1469 service=app-server healthy=true
+[38;5;243m2026-12-16T17:32:59.312864729+05:30[39m 2026-12-16T12:02:59+00:00 [38;5;163mWARN[39m request=1469 demonstration warning from live workload
+[38;5;243m2026-12-16T17:33:01.313253901+05:30[39m 2026-12-16T12:03:01+00:00 INFO request=1470 service=app-server healthy=true
+[38;5;243m2026-12-16T17:33:01.313451901+05:30[39m 2026-12-16T12:03:01+00:00 [38;5;163mWARN[39m request=1470 demonstration warning from live workload
+[38;5;243m┌─[39m [1mPANES[0m [38;5;243m─────┬─[39m [1mLOGS[0m [38;5;243m────────┬─[39m [1mATTACH[0m [38;5;243m──────┬─[39m [1mREAD[0m [38;5;243m───────┬─[39m [1mMOVE[0m [38;5;243m────────────────┬─[39m [1mFIND[0m [38;5;243m──────────────┬─[39m [1mOTHER[0m [38;5;243m────────────────────────────────────────────────────┐[39m
+[38;5;243m│[39m [1ms[0m  summary  [38;5;243m│[39m [1ml[0m  logs       [38;5;243m│[39m [1mS[0m  shell      [38;5;243m│[39m [1mW[0m  wrap on   [38;5;243m│[39m [1mj/k[0m         scroll    [38;5;243m│[39m [1m/[0m    find           [38;5;243m│[39m [1mr[0m  reload                                                  [38;5;243m│[39m
+[38;5;243m│[39m [1md[0m  describe [38;5;243m│[39m [1mp[0m  prev logs  [38;5;243m│[39m [1mU[0m  upload     [38;5;243m│[39m [1mJ[0m  JSON off  [38;5;243m│[39m [1mg/G[0m         top / end [38;5;243m│[39m [1m&[0m    only matches   [38;5;243m│[39m [1m?[0m  keys                                                    [38;5;243m│[39m
+[38;5;243m│[39m [1me[0m  events   [38;5;243m│[39m [1mc[0m  container  [38;5;243m│[39m [1mD[0m  download   [38;5;243m│[39m [1mL[0m  level all [38;5;243m│[39m [1mleft/right[0m  pan       [38;5;243m│[39m [1mn/N[0m  next / prev    [38;5;243m│[39m [1mq[0m  back                                                    [38;5;243m│[39m
+[38;5;243m│[39m [1m![0m  why      [38;5;243m│[39m [1mf[0m  follow off [38;5;243m│[39m [1m>[0m  export log [38;5;243m│[39m [1m+[0m  4x lines  [38;5;243m│[39m [1mA[0m           all lines [38;5;243m│[39m [1mF[0m    all pods' logs [38;5;243m│[39m [1mQ[0m  quit                                                    [38;5;243m│[39m
+[38;5;243m└─────────────┴───────────────┴───────────────┴──────────────┴───────────────────────┴─────────────────────┴────────────────────────────────────────────────────────────┘[39m
+

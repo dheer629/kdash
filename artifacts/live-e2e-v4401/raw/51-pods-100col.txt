@@ -1,0 +1,40 @@
+ KDASH 4.40.1 │ KUBERNETES RESOURCES │ context kdash-local │ namespace kdash-e2e            audited
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   2026-12-16 17:47:55 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 28 oom 0 oomk 0 nolim 1 cpu 6m 1% lim mem 0Mi 0% lim wl 5 ev15m ! 0 ^ 0
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 service›
+ POD / CONTAINER RESOURCES   actual usage vs requests and limits, grouped by workload (w = flat lis›
+                                       │   ACTUAL (live)    │    ASSIGNED (req / limit)     │ UTILI›
+WORKLOAD / POD / CONTAINER     RDY RST │   CPUm T  MEM Mi T │ CPUreq CPUlim  MEMreq  MEMlim │ c%REQ›
+► Deployment app-server  (2 p~ 2/2   0 │      6 ·       0 · │     50    500      24     192 │  12.0›
+  app-server-678fc869dd-5klc9  2/2   0 │      4 ·       0 · │     25    250      12      96 │  16.0›
+      node kdash-node   pool role:control-plane   ip 10.42.0.35   qos Burstable   status Running
+    ├─ app                     Y     0 │      3 ·       0 · │     20    200       8      64 │  15.0›
+    └─ sidecar                 Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0›
+  app-server-678fc869dd-vtr2x  2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0›
+      node kdash-node   pool role:control-plane   ip 10.42.0.34   qos Burstable   status Running
+    ├─ app                     Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0›
+    └─ sidecar                 Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0›
+....................................................................................................
+► Pod kdash-secrets-live-cons~ 1/1   0 │      0 ·       0 · │      -      -       -       - │     -›
+  kdash-secrets-live-consumer  1/1   0 │      0 ·       0 · │      -      -       -       - │     -›
+      node kdash-node   pool role:control-plane   ip 10.42.0.43   qos BestEffort   status Running
+    └─ consumer                Y     0 │      0 ·       0 · │      -      -       -       - │     -›
+....................................................................................................
+► Job completed-check  (1 pod) 0/1   0 │      - ·       - · │      5     50       4      32 │     -›
+  completed-check-vxjp9        0/1   0 │      - ·       - · │      5     50       4      32 │     -›
+      node kdash-node   pool role:control-plane   ip -   qos Burstable   status Succeeded
+    └─ check                   N     0 │      - ·       - · │      5     50       4      32 │     -›
+....................................................................................................
+► Pod z-crash  (1 pod)         0/1  28 │      - ·       - · │      5     50       4      32 │     -›
+  z-crash                      0/1  28 │      - ·       - · │      5     50       4      32 │     -›
+      node kdash-node   pool role:control-plane   ip 10.42.0.36   qos Burstable   status CrashLoopB›
+    └─ crash                   N    28 │      - ·       - · │      5     50       4      32 │     -›
+        waiting CrashLoopBackOff   last-exit Error
+....................................................................................................
+► Pod z-pending  (1 pod)       0/1   0 │      - ·       - · │      5     50       4      32 │     -›
+  z-pending                    0/1   0 │      - ·       - · │      5     50       4      32 │     -›
+────────────────────────────────────────────────────────────────────────────────────────────────────
+TOTAL (6 pods, 5 workloads)         28 │      6 ·       - · │     65    650      36     288 │   9.2›
+ legend cpu millicores, mem MiB.  T: ▲ up  ▼ down  · flat since last poll.  >=90%LIM = throttle / O›
+ AUDITED session 20261216-174752-27254 - every action is logged; use is your responsibility (kdash >

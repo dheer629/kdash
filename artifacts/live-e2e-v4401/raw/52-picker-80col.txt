@@ -1,0 +1,30 @@
+ KDASH │ SELECT POD │ READ-ONLY │ context kdash-local │ namespace kdash-e2e
+ pods    ● CrashLoopBackOff 1  ● Pending 1  ● Running 3  ● Succeeded 1
+ / search   view all (u)   X enables shell / upload / download   sort name
+┌──────────────────────────┬─────────┬───────┬─────┬────────┬─────────┬───────┐
+│ POD                      │ STATUS  │ READY │ RST │    CPU │     MEM │  %LIM │
+├──────────────────────────┼─────────┼───────┼─────┼────────┼─────────┼───────┤
+│ app-server-6~869dd-5klc9 │ Running │ 2/2   │   0 │     2m │     0Mi │    0% │
+│ app-server-6~869dd-vtr2x │ Running │ 2/2   │   0 │     2m │     0Mi │    0% │
+│ completed-check-vxjp9    │ Succeed │ 0/1   │   0 │      - │       - │     - │
+│ kdash-secret~ve-consumer │ Running │ 1/1   │   0 │     0m │     0Mi │     - │
+│ z-crash                  │ CrashLo │ 0/1   │  28 │      - │       - │     - │
+│ z-pending                │ Pending │ 0/1   │   0 │      - │       - │     - │
+└──────────────────────────┴─────────┴───────┴─────┴────────┴─────────┴───────┘
+
+
+
+
+
+
+
+
+
+
+── 1 / 6   1 failing   1 pending / starting ────────────── live · refresh 2s ──
+┌─ MOVE ───────┬─ FIND ───────┬─ INSPECT ─────┬─ SHELL ───────┬─ LEAVE ───────┐
+│ j/k ↑↓ move  │ /  search    │ Enter summary │ S  shell      │ q / Q back /~ │
+│ PgUp/PgDn p~ │ u  needs at~ │ l / p logs /~ │ U  upload     │ >     export~ │
+│ g / G first~ │ s  sort: na~ │ d / e descri~ │ D  download   │ r     refres~ │
+│ 12   go to ~ │ F  filters   │ w / c why / ~ │ X  enable S ~ │ ?     all ke~ │
+└──────────────┴──────────────┴───────────────┴───────────────┴───────────────┘

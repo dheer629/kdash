@@ -1,0 +1,9 @@
+EPOCH	SEVERITY	KIND	OBJECT	MESSAGE
+1797423007	info	SESSION	kdash-e2e	kdash 4.40.1 started on vm by kdtest - filter .*
+1797423183	info	FILTER	kdash-e2e	pod filter changed to .*
+1797423254	bad	STATUS	z-crash	CrashLoopBackOff -> NotReady on kdash-node
+1797423254	warn	RESTART	z-crash	restarts +1 (now 28), last exit Error
+1797423315	bad	STATUS	z-crash	NotReady -> CrashLoopBackOff on kdash-node
+1797423555	bad	STATUS	z-crash	CrashLoopBackOff -> NotReady on kdash-node
+1797423555	warn	RESTART	z-crash	restarts +1 (now 29), last exit Error
+1797423588	info	SESSION	kdash-e2e	kdash stopped after 581s

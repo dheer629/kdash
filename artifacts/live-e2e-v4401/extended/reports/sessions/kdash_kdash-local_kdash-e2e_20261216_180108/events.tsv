@@ -1,0 +1,5 @@
+EPOCH	SEVERITY	KIND	OBJECT	MESSAGE
+1797424269	info	SESSION	kdash-e2e	kdash 4.40.1 started on vm by kdtest - filter .*
+1797424300	info	FILTER	kdash-e2e	pod filter changed to app-server
+1797424308	info	FILTER	kdash-e2e	pod filter changed to .*
+1797424310	info	SESSION	kdash-e2e	kdash stopped after 42s

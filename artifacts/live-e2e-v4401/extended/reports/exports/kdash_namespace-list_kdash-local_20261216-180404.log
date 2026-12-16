@@ -1,0 +1,71 @@
+# kdash 4.40.1 - quick export (key >)
+# screen   : namespace list | 6 of 6
+# context  : kdash-local    namespace: kdash-e2e
+# taken    : 2026-12-16 18:04:04 +0530 by kdtest on vm (session 20261216-180216-16684)
+# a copy of what kdash showed - nothing was run against the cluster to make it
+
+================================================================================
+ ON THE SCREEN (49 rows, as you saw it)
+================================================================================
+ KDASH │ SELECT NAMESPACE │ context kdash-local                                                                                                   6 of 6 │ now: kdash-e2e
+ namespaces from the API   ● 6 you can open   ● 0 no access
+ / filters by name   recent namespaces are listed first
+┌─────┬────────────────────────────┬─────────────┬───────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│   # │ NAMESPACE                  │ ACCESS      │  PODS │ NOTE                                                                                                         │
+├─────┼────────────────────────────┼─────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│   1 │ kdash-e2e                  │ open        │     5 │ current, recent                                                                                              │
+│   2 │ default                    │ open        │     - │                                                                                                              │
+│   3 │ kdash-e2e-secrets-keycheck │ open        │     - │                                                                                                              │
+│   4 │ kube-node-lease            │ open        │     - │                                                                                                              │
+│   5 │ kube-public                │ open        │     - │                                                                                                              │
+│   6 │ kube-system                │ open        │     3 │                                                                                                              │
+└─────┴────────────────────────────┴─────────────┴───────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+── choose a namespace ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 1 / 6 · audited ──
+┌─ MOVE ──────────────────┬─ FIND ────────────────────┬─ LEAVE ────────────────────────────┬─ CHOOSE ───────────────────────────────────────────────────────────────────┐
+│ j/k ↑↓     move         │ /  filter by name         │ q / Esc  cancel, stay on kdash-e2e │ Enter  open kdash-e2e                                                      │
+│ PgUp/PgDn  page         │ t  type a name not listed │ Q        quit kdash                │ A      all namespaces at once                                              │
+│ g / G      first / last │ r  re-check access        │ >        export to a log           │ d      open kdash-e2e + always use it for kdash-local                      │
+│ 12         go to row 12 │    6 namespaces           │          n reopens this list       │ x      forget the default (none saved)                                     │
+└─────────────────────────┴───────────────────────────┴────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+ THE WHOLE NAMESPACE LIST (7 lines, every line and column - nothing cut)
+================================================================================
+#  NAMESPACE                   ACCESS  PODS  NOTE
+1  kdash-e2e                   open    5     current, recent
+2  default                     open    -
+3  kdash-e2e-secrets-keycheck  open    -
+4  kube-node-lease             open    -
+5  kube-public                 open    -
+6  kube-system                 open    3
+
+# end of export

@@ -1,0 +1,50 @@
+ KDASH │ POD DETAIL │ kdash-local │ kdash-e2e                                                                                                                        LOGS
+┌─ LOGS ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── READ-ONLY / audited ─┐
+│ POD        app-server-678fc869dd-5klc9                                                                                                                                │
+│ CONTAINER  app   ● Running   ready   restarts 0   busybox:1.36                                                                                                        │
+└─ rows 1-38 / 586 · 586 lines 66.7 KiB since 2026-12-16 17:32:25, current file (/ and A also read the rotated ones) ───────────────────────────────────────────────────┘
+2026-12-16T17:32:25.286219276+05:30 2026-12-16T12:02:25+00:00 INFO request=1452 service=app-server healthy=true
+2026-12-16T17:32:25.286457164+05:30 2026-12-16T12:02:25+00:00 WARN request=1452 demonstration warning from live workload
+2026-12-16T17:32:27.287094180+05:30 2026-12-16T12:02:27+00:00 INFO request=1453 service=app-server healthy=true
+2026-12-16T17:32:27.287544698+05:30 2026-12-16T12:02:27+00:00 WARN request=1453 demonstration warning from live workload
+2026-12-16T17:32:29.289853421+05:30 2026-12-16T12:02:29+00:00 INFO request=1454 service=app-server healthy=true
+2026-12-16T17:32:29.290911694+05:30 2026-12-16T12:02:29+00:00 WARN request=1454 demonstration warning from live workload
+2026-12-16T17:32:31.291462101+05:30 2026-12-16T12:02:31+00:00 INFO request=1455 service=app-server healthy=true
+2026-12-16T17:32:31.291823334+05:30 2026-12-16T12:02:31+00:00 WARN request=1455 demonstration warning from live workload
+2026-12-16T17:32:33.292333291+05:30 2026-12-16T12:02:33+00:00 INFO request=1456 service=app-server healthy=true
+2026-12-16T17:32:33.292709398+05:30 2026-12-16T12:02:33+00:00 WARN request=1456 demonstration warning from live workload
+2026-12-16T17:32:35.294318754+05:30 2026-12-16T12:02:35+00:00 INFO request=1457 service=app-server healthy=true
+2026-12-16T17:32:35.294448571+05:30 2026-12-16T12:02:35+00:00 WARN request=1457 demonstration warning from live workload
+2026-12-16T17:32:37.294987280+05:30 2026-12-16T12:02:37+00:00 INFO request=1458 service=app-server healthy=true
+2026-12-16T17:32:37.295320831+05:30 2026-12-16T12:02:37+00:00 WARN request=1458 demonstration warning from live workload
+2026-12-16T17:32:39.295913308+05:30 2026-12-16T12:02:39+00:00 INFO request=1459 service=app-server healthy=true
+2026-12-16T17:32:39.296323226+05:30 2026-12-16T12:02:39+00:00 WARN request=1459 demonstration warning from live workload
+2026-12-16T17:32:41.299253450+05:30 2026-12-16T12:02:41+00:00 INFO request=1460 service=app-server healthy=true
+2026-12-16T17:32:41.299582073+05:30 2026-12-16T12:02:41+00:00 WARN request=1460 demonstration warning from live workload
+2026-12-16T17:32:43.300455942+05:30 2026-12-16T12:02:43+00:00 INFO request=1461 service=app-server healthy=true
+2026-12-16T17:32:43.300796275+05:30 2026-12-16T12:02:43+00:00 WARN request=1461 demonstration warning from live workload
+2026-12-16T17:32:45.305950099+05:30 2026-12-16T12:02:45+00:00 INFO request=1462 service=app-server healthy=true
+2026-12-16T17:32:45.305965180+05:30 2026-12-16T12:02:45+00:00 WARN request=1462 demonstration warning from live workload
+2026-12-16T17:32:47.303950416+05:30 2026-12-16T12:02:47+00:00 INFO request=1463 service=app-server healthy=true
+2026-12-16T17:32:47.303968113+05:30 2026-12-16T12:02:47+00:00 WARN request=1463 demonstration warning from live workload
+2026-12-16T17:32:49.304633832+05:30 2026-12-16T12:02:49+00:00 INFO request=1464 service=app-server healthy=true
+2026-12-16T17:32:49.304951348+05:30 2026-12-16T12:02:49+00:00 WARN request=1464 demonstration warning from live workload
+2026-12-16T17:32:51.306193849+05:30 2026-12-16T12:02:51+00:00 INFO request=1465 service=app-server healthy=true
+2026-12-16T17:32:51.306536277+05:30 2026-12-16T12:02:51+00:00 WARN request=1465 demonstration warning from live workload
+2026-12-16T17:32:53.307222306+05:30 2026-12-16T12:02:53+00:00 INFO request=1466 service=app-server healthy=true
+2026-12-16T17:32:53.307575411+05:30 2026-12-16T12:02:53+00:00 WARN request=1466 demonstration warning from live workload
+2026-12-16T17:32:55.308301249+05:30 2026-12-16T12:02:55+00:00 INFO request=1467 service=app-server healthy=true
+2026-12-16T17:32:55.308893537+05:30 2026-12-16T12:02:55+00:00 WARN request=1467 demonstration warning from live workload
+2026-12-16T17:32:57.309570274+05:30 2026-12-16T12:02:57+00:00 INFO request=1468 service=app-server healthy=true
+2026-12-16T17:32:57.309865321+05:30 2026-12-16T12:02:57+00:00 WARN request=1468 demonstration warning from live workload
+2026-12-16T17:32:59.312854598+05:30 2026-12-16T12:02:59+00:00 INFO request=1469 service=app-server healthy=true
+2026-12-16T17:32:59.312864729+05:30 2026-12-16T12:02:59+00:00 WARN request=1469 demonstration warning from live workload
+2026-12-16T17:33:01.313253901+05:30 2026-12-16T12:03:01+00:00 INFO request=1470 service=app-server healthy=true
+2026-12-16T17:33:01.313451901+05:30 2026-12-16T12:03:01+00:00 WARN request=1470 demonstration warning from live workload
+┌─ PANES ─────┬─ LOGS ────────┬─ ATTACH ──────┬─ READ ───────┬─ MOVE ────────────────┬─ FIND ──────────────┬─ OTHER ────────────────────────────────────────────────────┐
+│ s  summary  │ l  logs       │ S  shell      │ W  wrap on   │ j/k         scroll    │ /    find           │ r  reload                                                  │
+│ d  describe │ p  prev logs  │ U  upload     │ J  JSON off  │ g/G         top / end │ &    only matches   │ ?  keys                                                    │
+│ e  events   │ c  container  │ D  download   │ L  level all │ left/right  pan       │ n/N  next / prev    │ q  back                                                    │
+│ !  why      │ f  follow off │ >  export log │ +  4x lines  │ A           all lines │ F    all pods' logs │ Q  quit                                                    │
+└─────────────┴───────────────┴───────────────┴──────────────┴───────────────────────┴─────────────────────┴────────────────────────────────────────────────────────────┘
+

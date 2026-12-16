@@ -1,0 +1,50 @@
+ KDASH │ POD DETAIL │ kdash-local │ kdash-e2e                                                                                                                FIND IN LOGS
+┌─ FIND IN LOGS ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── READ-ONLY / audited ─┐
+│ POD        app-server-678fc869dd-5klc9                                                                                                                                │
+│ CONTAINER  app   ● Running   ready   restarts 0   busybox:1.36                                                                                                        │
+└─ rows 15-52 / 9071 · /INFO|WARN|ERROR in namespace kdash-e2e: 9 of 9 logs read, 9057 lines, 9057 matching ────────────────────────────────────────────────────────────┘
+2026-12-16T16:43:58.391844387+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:13:58+00:00 INFO sidecar heartbeat
+2026-12-16T16:43:58.394200722+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:13:58+00:00 INFO sidecar heartbeat
+2026-12-16T16:43:58.962979223+05:30 [completed-check-vxjp9/check] INFO completed live validation job
+2026-12-16T16:44:01.392184804+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:01+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:01.394693395+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:01+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:04.392767432+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:04+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:04.394511992+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:04+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:07.393437475+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:07+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:07.395194247+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:07+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:10.393945867+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:10+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:10.3957792+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:10+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:13.396609565+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:13+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:13.396915527+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:13+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:16.396705178+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:16+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:16.397298286+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:16+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:19.397229214+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:19+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:19.397605736+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:19+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:22.397566803+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:22+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:22.397940457+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:22+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:25.398906254+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:25+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:25.398946498+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:25+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:28.398841135+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:28+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:28.399195462+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:28+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:31.399919316+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:31+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:31.399922359+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:31+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:34.400349273+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:34+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:34.402662069+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:34+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:37.400836541+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:37+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:37.403094667+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:37+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:40.401546518+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:40+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:40.403655034+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:40+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:43.401834117+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:43+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:43.404089861+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:43+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:46.402407051+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:46+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:46.407210143+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:46+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:49.402812+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:49+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:49.408139038+05:30 [app-server-678fc869dd-5klc9/sidecar] 2026-12-16T11:14:49+00:00 INFO sidecar heartbeat
+2026-12-16T16:44:52.403163677+05:30 [app-server-678fc869dd-vtr2x/sidecar] 2026-12-16T11:14:52+00:00 INFO sidecar heartbeat
+┌─ PANES ─────┬─ LOGS ────────┬─ ATTACH ──────┬─ READ ───────┬─ MOVE ────────────────┬─ FIND ──────────────┬─ OTHER ────────────────────────────────────────────────────┐
+│ s  summary  │ l  logs       │ S  shell      │ W  wrap on   │ j/k         scroll    │ /    find           │ r  reload                                                  │
+│ d  describe │ p  prev logs  │ U  upload     │ J  JSON off  │ g/G         top / end │ &    only matches   │ ?  keys                                                    │
+│ e  events   │ c  container  │ D  download   │ L  level all │ left/right  pan       │ n/N  next / prev    │ q  back                                                    │
+│ !  why      │ f  follow off │ >  export log │ +  4x lines  │ A           all lines │ F    all pods' logs │ Q  quit                                                    │
+└─────────────┴───────────────┴───────────────┴──────────────┴───────────────────────┴─────────────────────┴────────────────────────────────────────────────────────────┘
+ match 1/9057

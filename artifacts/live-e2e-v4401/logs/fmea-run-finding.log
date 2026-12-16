@@ -1,0 +1,66 @@
+kdash instant check - finding #4 - context kdash-local - 2026-12-16 17:40:06 IST
+read-only commands, run now through the audited kubectl guard
+
+$ kubectl --context kdash-local -n kdash-e2e describe pod z-pending
+Name:             z-pending
+Namespace:        kdash-e2e
+Priority:         0
+Service Account:  default
+Node:             <none>
+Labels:           app=kdash-e2e
+                  role=pending
+Annotations:      <none>
+Status:           Pending
+IP:               
+IPs:              <none>
+Containers:
+  pending:
+    Image:      busybox:1.36
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      sh
+      -c
+      sleep 86400
+    Limits:
+      cpu:     50m
+      memory:  32Mi
+    Requests:
+      cpu:        5m
+      memory:     4Mi
+    Environment:  <none>
+    Mounts:
+      /data from missing (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-ns8mt (ro)
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:
+  missing:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  z-unbound
+    ReadOnly:   false
+  kube-api-access-ns8mt:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age                    From               Message
+  ----     ------            ----                   ----               -------
+  Warning  FailedScheduling  56m                    default-scheduler  0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+  Warning  FailedScheduling  49m (x2 over 54m)      default-scheduler  0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+  Warning  FailedScheduling  31m (x2 over 36m)      default-scheduler  0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+  Warning  FailedScheduling  2m42s (x2 over 7m42s)  default-scheduler  0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+(0s)
+
+$ kubectl --context kdash-local -n kdash-e2e get pvc
+NAME        STATUS    VOLUME           CAPACITY   ACCESS MODES   STORAGECLASS                      VOLUMEATTRIBUTESCLASS   AGE
+app-data    Bound     kdash-e2e-data   64Mi       RWX                                              <unset>                 56m
+z-unbound   Pending                                              kdash-e2e-intentionally-missing   <unset>                 56m
+(0s)

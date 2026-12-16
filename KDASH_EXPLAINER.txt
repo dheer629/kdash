@@ -8,13 +8,12 @@ exercise in this repository produced. It explains what every view answers, how t
 read the numbers without over-claiming, where the proof of each statement lives,
 and which limitations must be stated whenever this output is shared. It is
 deliberately plain text: it can be read in the same terminal as the dashboard.
-The source version is 4.40.1. Recorded WSL validation is indexed by
+The source version is 4.40.1. Recorded live validation is indexed by
 artifacts/latest-e2e.txt, with the live screen manifest, results and cluster
-inventory in that run. The latest live run used 4.39.0: its screens are in
-samples/cli_4390/ and the reports are in samples/html4390/. See
-docs/VALIDATION-4.39.0.md for feature coverage and docs/VALIDATION-4.40.1.md for
-the 4.40.1 checks and its pending live run.
-The 4.37.0 and 4.32.0 galleries are indexed in samples/README.md.
+inventory in that run. The 4.40.1 screens are in samples/cli_4401/ and the
+reports are in samples/html4401/. See docs/VALIDATION-4.40.1.md for feature
+coverage. The 4.39.0, 4.37.0 and 4.32.0 galleries are indexed in
+samples/README.md.
 The release-time 4.27.4 captures remain in
 samples/cli_4274/ and samples/html4274/, with their original results in
 artifacts/live-e2e-20261107-083145/results.json. The earlier 4.27.3 samples
@@ -242,8 +241,8 @@ for both the installed copy and the repository file.
 artifacts/   the run itself: step logs, per-namespace live terminal capture, the
              recorded session, the reports and the audit log, plus run-metadata.json,
              controller-actions.json and RUN_INVENTORY.md
-samples/     the shareable result: the 4.39.0 screens in samples/cli_4390/
-             and reports in samples/html4390/; historical 4.19.2 screens and the
+samples/     the shareable result: the 4.40.1 screens in samples/cli_4401/
+             and reports in samples/html4401/; historical 4.19.2 screens and the
              views of the 4.12.0 run and the 4.13.1 views and inspector
              (samples/cli_413/), the 4.19.2 HTML reports (samples/html419/) and
              the older HTML reports with checksums (samples/html/)
@@ -365,8 +364,8 @@ capacity planning, for a weekly pattern, or for a memory-leak verdict. Say so.
   * The live terminal capture (tmux capture-pane, .ansi and .txt) is the exact
     screen at one moment, including colours and the pinned header/footer. It is
     viewport evidence: a long table continues below the visible 50 rows.
-  * samples/cli_4390/native/ contains native captures of the live xterm window.
-    The companion PNGs in samples/cli_4390/,
+  * samples/cli_4401/native/ contains native captures of the live xterm window.
+    The companion PNGs in samples/cli_4401/,
     samples/cli/ (4.12.0 run) and samples/cli_413/ (4.13.1: services, storage, events,
     explanations, doctor, inspector) replay those captures cell by cell. They are a
     faithful render of the captured screen. The capture manifests record the

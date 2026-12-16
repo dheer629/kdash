@@ -1,27 +1,14 @@
 # kdash validation artifacts
 
 <!-- CURRENT_LIVE_RESULT -->
-Run `live-e2e-v4390` records **324 passed live checks**, **33 passed browser checks** and **136 CLI terminal screenshots**, with companion ANSI replays, from the installed kdash 4.39.0 in namespace `kdash-e2e`.
-[Inspect the recorded checks](live-e2e-v4390/checks.tsv).
+Run `live-e2e-v4401` records **327 passed live checks**, **33 passed browser checks** and **137 CLI terminal screenshots**, with companion ANSI replays, from the installed kdash 4.40.1 in namespace `kdash-e2e`.
+[Inspect the recorded checks](live-e2e-v4401/checks.tsv).
 <!-- END_CURRENT_LIVE_RESULT -->
 
-
-
-
-
-
-
-
-
-
-
-The latest live validation, of **4.39.0**, uses the installed utility against the
-local WSL Kubernetes cluster in the dedicated `kdash-e2e` namespace.
-[Run pointer](latest-e2e.txt) · [Feature checklist](../docs/VALIDATION-4.39.0.md)
-
-The source is now **4.40.1**. Its fixture checks are recorded in the
-[4.40.1 checklist](../docs/VALIDATION-4.40.1.md); its live run is added here, and
-`latest-e2e.txt` moves to it, before `v4.40.1` is tagged.
+The current **4.40.1** validation uses the installed utility against a
+single-node k3s cluster in the release build workspace (context `kdash-local`),
+in the dedicated `kdash-e2e` namespace.
+[Run pointer](latest-e2e.txt) · [Feature checklist](../docs/VALIDATION-4.40.1.md)
 
 | File | Evidence |
 |---|---|
@@ -39,19 +26,21 @@ The source is now **4.40.1**. Its fixture checks are recorded in the
 | `REDACTION.md`, `audit-verify.txt` | publication substitutions and the audit-chain result after publication |
 
 The current screenshots are in
-[`../samples/cli_4390/`](../samples/cli_4390/README.md) and report samples in
-[`../samples/html4390/`](../samples/html4390/README.md). The terminal gallery
+[`../samples/cli_4401/`](../samples/cli_4401/README.md) and report samples in
+[`../samples/html4401/`](../samples/html4401/README.md). The terminal gallery
 publishes live xterm screenshots alongside ANSI replays of the
 captured screens. Their SHA-256 hashes and the installed CLI hash are recorded
-in `results.json`. Actual cluster context, workload and namespace names, metrics,
-addresses and timestamps are preserved. Personal workstation paths are removed
-where needed; the isolated test configuration (consent record, default namespace
-and recent namespaces) is not published. The operator identity in published text
-is replaced with `operator@validation-host` as recorded in `REDACTION.md`; the
-audit chain is untouched and `audit-verify.txt` records that it still verifies.
+in `results.json`. Cluster context, workload and namespace names, metrics,
+addresses and timestamps are preserved. The isolated test configuration
+(consent record, default namespace and recent namespaces) is not published.
+The run used a dedicated test account, so no text was rewritten;
+`REDACTION.md` records that and the cluster settings. The audit chains are
+untouched and `audit-verify.txt` records that they verify.
 Missing metrics or denied reads remain visible as unavailable.
 
-Earlier versions include the [4.37.0 live run](live-e2e-v4370/results.json),
+Earlier versions include the [4.39.0 live run](live-e2e-v4390/results.json),
+[4.39.0 terminal gallery](../samples/cli_4390/README.md),
+[4.39.0 HTML reports](../samples/html4390/README.md), the [4.37.0 live run](live-e2e-v4370/results.json),
 [4.37.0 terminal gallery](../samples/cli_4370/README.md),
 [4.37.0 HTML reports](../samples/html4370/README.md),
 [4.32.0 terminal gallery](../samples/cli_4320/README.md) and

@@ -1,0 +1,260 @@
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:22 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ POD / CONTAINER RESOURCES   actual usage vs requests and limits, grouped by workload (w = flat list)
+                                       │   ACTUAL (live)    │    ASSIGNED (req / limit)     │ UTILISATION (used vs req
+WORKLOAD / POD / CONTAINER     RDY RST │   CPUm T  MEM Mi T │ CPUreq CPUlim  MEMreq  MEMlim │ c%REQ c%LIM  m%REQ m%LIM
+► Deployment app-server  (2 p~ 2/2   0 │      4 ·       0 · │     50    500      24     192 │   8.0   0.8   0.0   0.0
+  app-server-678fc869dd-5klc9  2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8   0.0   0.0
+      node kdash-node   pool role:control-plane   ip 10.42.0.35   qos Burstable   status Running
+    ├─ app                     Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5   0.0   0.0
+    └─ sidecar                 Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0   0.0   0.0
+  app-server-678fc869dd-vtr2x  2/2   0 │      2 ·       0 · │     25    250      12      96 │   8.0   0.8   0.0   0.0
+      node kdash-node   pool role:control-plane   ip 10.42.0.34   qos Burstable   status Running
+    ├─ app                     Y     0 │      1 ·       0 · │     20    200       8      64 │   5.0   0.5   0.0   0.0
+    └─ sidecar                 Y     0 │      1 ·       0 · │      5     50       4      32 │  20.0   2.0   0.0   0.0
+................................................................................
+► Pod kdash-secrets-live-cons~ 1/1   0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+  kdash-secrets-live-consumer  1/1   0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+      node kdash-node   pool role:control-plane   ip 10.42.0.43   qos BestEffort   status Running
+    └─ consumer                Y     0 │      0 ·       0 · │      -      -       -       - │     -     -     -     -
+................................................................................
+► Job completed-check  (1 pod) 0/1   0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+  completed-check-vxjp9        0/1   0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+      node kdash-node   pool role:control-plane   ip -   qos Burstable   status Succeeded
+    └─ check                   N     0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+................................................................................
+► Pod z-crash  (1 pod)         0/1  26 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+  z-crash                      0/1  26 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+      node kdash-node   pool role:control-plane   ip 10.42.0.36   qos Burstable   status NotReady   last-exit Error
+    └─ crash                   N    26 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+        last-exit Error
+................................................................................
+► Pod z-pending  (1 pod)       0/1   0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+  z-pending                    0/1   0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+      node (unscheduled)   pool (none)   ip -   qos Burstable   status Pending
+    └─ pending                 -     0 │      - ·       - · │      5     50       4      32 │     -     -     -     -
+────────────────────────────────────────────────────────────────────────────────
+TOTAL (6 pods, 5 workloads)         26 │      4 ·       - · │     65    650      36     288 │   6.2   0.6     -     -
+ legend cpu millicores, mem MiB.  T: ▲ up  ▼ down  · flat since last poll.  >=90%LIM = throttle / OOMKill risk.  s = sort key, o = order, w = group.
+
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:22 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ NODE POOLS   this namespace vs the whole cluster, per pool and worker node
+ namespace  6 pods on 1 of 1 nodes   mem used 0Mi  req 36Mi  lim 288Mi   cpu used 4m  req 65m  lim 650m
+ cluster    1 nodes  2 pools   alloc mem 8024Mi  cpu 2000m   used mem 1261Mi (15.7%)  cpu 1667m (83.3%)
+ requests   9 pods in 2 namespaces   requested mem 182Mi (2.3% of cluster)  cpu 360m (18.0%)   used mem 39Mi  cpu 10m (pod metrics)
+            namespace share of cluster   mem used 0.0%  req 0.4%   cpu used 0.2%  req 3.2%   pool label node-role
+────────────────────────────────────────────────────────────────────────────────
+► NAMESPACE vs CLUSTER  share of pool allocatable:   █ used   ▒ requested, not used   ░ free    zoom x20  left bars magnified, % values true - Z: true scale
+POOL [ns nodes/all]                 ALLOC │ THIS NA~     used / req  │ WHOLE C~     used / req
+role:control-plane [1/1]    mem    8024Mi │ ▒░░░░░░░   0.0% /  0.4% │ █░░░░░░░  15.7% /  2.2%
+                            cpu     2000m │ █▒▒▒▒░░░   0.2% /  3.0% │ ███████░  83.3% / 17.8%
+────────────────────────────────────────────────────────────────────────────────
+CLUSTER TOTAL               mem    8024Mi │ ▒░░░░░░░   0.0% /  0.4% │ █░░░░░░░  15.7% /  2.3%
+                            cpu     2000m │ █▒▒▒▒░░░   0.2% /  3.2% │ ███████░  83.3% / 18.0%
+
+► WORKER NODES RUNNING THIS NAMESPACE  grouped by pool ───────────────────────
+                                             │       CPU millicores       │                   MEMORY GiB                  
+POOL [ns nodes/all] /~ STATUS    PODS ns/all │ nsUsed  nsReq  alloc   %al │  nsUsed   nsReq   nsLim   alloc   %al node% clReq%
+► role:control-plane ~                   5/8 │      4     60   2000   0.2 │     0.0     0.0     0.2     7.8   0.0  15.7    2.2
+  kdash-node           Ready             5/8 │      4     60   2000   0.2 │     0.0     0.0     0.2     7.8   0.0  15.7    2.2
+      ip 192.0.2.2   podCIDR 10.42.0.0/24   roles control-plane   ns-ready 4/5   ns-restarts 26   namespaces 2   cluster-req mem 178Mi cpu 355m   node-cpu 1667m (83%)   node-mem 1261Mi of 8024Mi
+
+► unscheduled pods                       1/1 │      -      5      -     - │       -     0.0     0.0       -     -     -      -
+  (unscheduled)        -                 1/1 │      -      5      -     - │       -     0.0     0.0       -     -     -      -
+      ip -   podCIDR -   roles -   ns-ready 0/1   ns-restarts 0   namespaces 1   cluster-req mem 4Mi cpu 5m
+
+► NAMESPACES  usage and requests of each namespace in the cluster (top 20 by sort key) - bar: share of the memory used by all of them
+  NAMESPACE                           PODS rdy  WKLD NODES  CPU used   CPU req  MEM used   MEM req   MEM lim   %used  %clMem │ share of memory used
+  kube-system                              4/4     4     1        8m      300m      39Mi     150Mi    30.0Gi   100.0     1.9 │ ██████████████████████████████
+  ► kdash-e2e                              3/5     4     1        2m       60m       0Mi      32Mi     256Mi     0.0     0.4 │ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+────────────────────────────────────────────────────────────────────────────────
+NAMESPACE (1 nodes)                        6 │      4     65   2000   0.2 │     0.0     0.0     0.3     7.8   0.0  15.7      -
+ legend nsUsed/nsReq/nsLim = this namespace.  alloc = allocatable.  %al = namespace share.  node% = whole node used.  clReq% = requested by all namespaces.
+
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:22 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ WORKLOADS   what runs in the namespace, replicas vs desired, its pods, and how they spread over worker nodes
+ workloads 5: Deployment 1  Job 1  Pod 3   pods 6 (4 ready)   0 degraded  0 rolling out  1 HA risk  0 skewed  1 unscheduled
+────────────────────────────────────────────────────────────────────────────────
+► WORKLOADS   READY = ready / desired replicas (pods ready / pods when the workload object is not readable)   UPD = updated to the latest spec
+  KIND        WORKLOAD               READY  UPD  PODS NODES  CPU used / req       MEM used / req / lim  RST STATUS
+  Deployment  app-server               2/2    2     2     1     4m / 50m        0Mi /    24Mi / 192Mi      0 HA_RISK
+      ├─ app-server-678fc869dd-5~ Running              2/2 kdash-node                   cpu     2m  mem     0Mi  rst 0  10.42.0.35
+      ├─ app-server-678fc869dd-v~ Running              2/2 kdash-node                   cpu     2m  mem     0Mi  rst 0  10.42.0.34
+      └─ image busybox:1.36 busybox:1.36
+  Pod         kdash-secrets-live-~     1/1    -     1     1     0m / -          0Mi /       - / -          0 N/A
+      └─ kdash-secrets-live-cons~ Running              1/1 kdash-node                   cpu     0m  mem     0Mi  rst 0  10.42.0.43
+  Job         completed-check          1/1    -     1     1      - / 5m           - /     4Mi / 32Mi       0 N/A
+      └─ completed-check-vxjp9    Succeeded            0/1 kdash-node                   cpu      -  mem       -  rst 0  -
+  Pod         z-crash                  0/1    -     1     1      - / 5m           - /     4Mi / 32Mi      26 N/A
+      └─ z-crash                  NotReady             0/1 kdash-node                   cpu      -  mem       -  rst 26  10.42.0.36
+  Pod         z-pending                0/1    -     1     0      - / 5m           - /     4Mi / 32Mi       0 N/A+UNSCHEDULED+NOT_READY
+      └─ z-pending                Pending              0/1 (unscheduled)                cpu      -  mem       -  rst 0  -
+
+► SPREAD OVER WORKER NODES   pods per node (N1.. = nodes listed below)   HA_RISK = all replicas on one node
+  KIND        WORKLOAD               N1  N2  VERDICT                            
+  Deployment  app-server              2   .  HA_RISK
+  Pod         kdash-secrets-live-~    1   .  N/A
+  Job         completed-check         1   .  N/A
+  Pod         z-crash                 1   .  N/A
+  Pod         z-pending               .   1  N/A+UNSCHEDULED+NOT_READY
+              pods on node            5   1
+  N1   kdash-node                               pool role:control-plane   pods 5
+  N2   (unscheduled)                            pool (none)   pods 1
+────────────────────────────────────────────────────────────────────────────────
+ legend DEGRADED = fewer ready than desired.  ROLLING = new spec rolling out.  HA_RISK = 2+ replicas on one node.  SKEWED = uneven spread.  PER_NODE = DaemonSet.  d = hide pods.
+
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:22 IST
+ match .*   sorted by IP address
+ ! pods 4/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ IP POOL   namespace pod IPs, node IP blocks, subnets and service addresses
+ pod IPs 4 in use   no IP 2   host-network 0   duplicate 0   subnets 1
+ services 3   ClusterIP 3   headless 0   NodePort 0   LoadBalancer 0   external addresses 0
+────────────────────────────────────────────────────────────────────────────────
+► POD SUBNETS (observed, /24) ────────────────────────────────────────────────
+  SUBNET                 PODS  NODES                                            
+  10.42.0.0/24              4  kdash-node
+
+► NODE IP BLOCKS (per worker node) ───────────────────────────────────────────
+  NODE                           POOL           NODE IP          POD CIDR            CIDR# NSIPS  HOST CIDR USE    IP BLOCKS (observed /26)
+  kdash-node                     role:control-~ 192.0.2.2        10.42.0.0/24          254     4     0 ░░░░░░░░░░  10.42.0.0/26
+
+► SERVICES ───────────────────────────────────────────────────────────────────
+  SERVICE                              TYPE                   CLUSTER IP       EXTERNAL / LB            PORTS
+  app-server                           ClusterIP              10.43.241.91     -                        80/TCP
+  kdash-secrets-live                   ClusterIP              10.43.19.114     -                        80/TCP
+  missing-backend                      ClusterIP              10.43.180.253    -                        80/TCP
+
+► POD IP ASSIGNMENTS ─────────────────────────────────────────────────────────
+  POD IP           POD                                          NODE                       HOST IP          WORKLOAD                     NOTE
+  10.42.0.34       app-server-678fc869dd-vtr2x                  kdash-node                 192.0.2.2        app-server                   
+  10.42.0.35       app-server-678fc869dd-5klc9                  kdash-node                 192.0.2.2        app-server                   
+  10.42.0.36       z-crash                                      kdash-node                 192.0.2.2        z-crash                      NotReady
+  10.42.0.43       kdash-secrets-live-consumer                  kdash-node                 192.0.2.2        kdash-secrets-live-consumer  
+  -                completed-check-vxjp9                        kdash-node                 192.0.2.2        completed-check              NO_IP
+  -                z-pending                                    (unscheduled)              -                z-pending                    NO_IP
+────────────────────────────────────────────────────────────────────────────────
+ legend IP blocks are derived from live pod IPs (Calico-style /26 per node).  CIDR# = node podCIDR addresses, NSIPS = this namespace uses.  HOST_NETWORK pods share the node IP.  DUPLICATE = same IP on 2+ pods.
+
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:22 IST
+ match .*   sort mem ▼ high first
+ ! pods 4/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ MEMORY   live namespace memory dashboard
+ MEMORY used      0Mi  req     36Mi  lim    288Mi   used/req    0.0%  used/lim    0.0%  ░░░░░░░░░░░░░░░░░░░░░░░░
+ window 17:36:21 -> 17:36:22 IST (UTC+05:30)   1s, all since kdash started   samples 1 (polls)   z: 15m 1h 6h 24h all
+ CPU    used       4m  req      65m  lim     650m   used/req    6.2%  used/lim    0.6%  ░
+ risk  >=90% of limit 0   no limit 1   over request 0   OOMKilled before 0   restarts 26
+────────────────────────────────────────────────────────────────────────────────
+► TIMELINE  17:36:21 -> 17:36:22 IST  (all since kdash started, host clock) ──
+   MEMORY used - namespace                                                      
+         one sample so far - the chart starts with the 2nd (run kdash live)     
+
+   CPU used - namespace                                                         
+         one sample so far - the chart starts with the 2nd (run kdash live)     
+  events: recorded in live mode (session history)
+
+► POD MEMORY HEATMAP  % of each pod memory limit over time (live sessions) ───
+  builds from the session samples while kdash runs live (no samples yet)
+
+► MEMORY BY WORKER NODE ──────────────────────────────────────────────────────
+  NODE                         POOL          NS USED    ALLOC   NS% NODE%  node memory  ns trend
+  kdash-node                   role:contro~      0Mi   8024Mi   0.0  15.7  ▓▓░░░░░░░░  ░
+
+► PODS BY MEMORY USED ────────────────────────────────────────────────────────
+  POD                      NODE                           USED      REQ      LIM  %REQ  %LIM MEM/LIM  RST  RISK
+  app-server-678fc869dd-5~ kdash-node                      0Mi     12Mi     96Mi   0.0   0.0 ░░░░░░░░   0  
+  app-server-678fc869dd-v~ kdash-node                      0Mi     12Mi     96Mi   0.0   0.0 ░░░░░░░░   0  
+  kdash-secrets-live-cons~ kdash-node                      0Mi        -        -     -     - n/a        0  NO_LIMIT
+  completed-check-vxjp9    kdash-node                        -      4Mi     32Mi     -     - n/a        0  
+  z-crash                  kdash-node                        -      4Mi     32Mi     -     - n/a       26  
+  z-pending                (unscheduled)                     -      4Mi     32Mi     -     - n/a        0  
+
+► OOM RISK  (>= 90% of memory limit) ─────────────────────────────────────────
+  none
+
+► MEMORY GROWTH FORECAST  (linear trend of the last 30m, a restart starts the trend again)
+  needs a live session with 2m of samples (every 2s) - the forecast appears here
+
+► RECENT OOMKilled  (last container termination) ─────────────────────────────
+  none
+
+► NO MEMORY LIMIT  (unbounded containers) ────────────────────────────────────
+  kdash-secrets-live-consumer
+
+► MEMORY BY WORKLOAD ─────────────────────────────────────────────────────────
+  KIND        WORKLOAD                    PODS     USED      REQ      LIM  %LIM MEM/LIM 
+  Deployment  app-server                     2      0Mi     24Mi    192Mi   0.0 ░░░░░░░░
+  Pod         kdash-secrets-live-consum~     1      0Mi        -        -     - n/a     
+  Job         completed-check                1        -      4Mi     32Mi     - n/a     
+  Pod         z-crash                        1        -      4Mi     32Mi     - n/a     
+  Pod         z-pending                      1        -      4Mi     32Mi     - n/a     
+────────────────────────────────────────────────────────────────────────────────
+ legend node bar: █ this namespace  ▓ other ns used  ▒ other ns requested  ░ free allocatable.  trend: last 1 polls.  metrics refresh about every 15 s.
+
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:22 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ NETWORK & DISK IO   ingress (in = received) and egress (out = sent), disk read / write and IOPS, per worker node and pod
+ ! IO is sampled in live mode (or with --io-wait SEC in one-shot modes) - rates need two samples
+────────────────────────────────────────────────────────────────────────────────
+ nothing to show yet
+────────────────────────────────────────────────────────────────────────────────
+
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:36:22 IST
+ match .*   sort cpu ▼ high first
+ ! pods 4/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ ALERTS   live critical summary of every section, with the action for each signal
+   CRITICAL    1 critical   4 warning   0 new   0 cleared in 5 min   rules run every refresh (2s) on live data  │  thresholds mem 90%  net 100MiB/s  iops 3000
+────────────────────────────────────────────────────────────────────────────────
+► SECTIONS ───────────────────────────────────────────────────────────────────
+  ● PODS       4/6 ready  rst 26  0 crit 1 warn                               
+  ● MEMORY     0Mi / 288Mi lim  0.0%  0 >=90%  1 no-limit  ░                  
+  ● NODES      1 hosting  0 NotReady  max node mem 15.7% kdash-node           
+  ● WORKLOADS  5  0 degraded  1 HA risk  0 rolling                            
+  ● IP         4 pod IPs  2 no IP  0 duplicate  3 svc                         
+  ● TRAFFIC    no IO source (not-sampled)                                     
+
+► ACTIVE ALERTS  5 (1 critical, 4 warning)   critical first, NEW first, action under each
+    AGE    SECTION   OBJECT                         SIGNAL             LIVE VALUE       
+  ! -      WORKLOADS Pod/z-pending                  UNSCHEDULED        1 pod(s) not pl~ 
+                   ↳ kubectl -n kdash-e2e get events --field-selector reason=FailedScheduling
+  ^ -      PODS      z-pending                      Pending            node (unschedul~ 
+                   ↳ kubectl -n kdash-e2e get events --field-selector involvedObject.name=z-pending
+  ^ -      MEMORY    1 pod(s)                       NO_MEM_LIMIT       can grow until ~ 
+                   ↳ kubectl -n kdash-e2e get pods -o custom-columns=POD:.metadata.name,LIM:.spec.containers[*].resources.limits.memory
+  ^ -      WORKLOADS Deployment/app-server          HA_RISK            2 replicas on 1~ 
+                   ↳ kubectl -n kdash-e2e get pods -o wide | grep app-server   (topologySpreadConstraints)
+  ^ -      IP        z-pending                      NO_IP              status Pending   
+                   ↳ kubectl -n kdash-e2e describe pod z-pending
+
+► LIVE TOP CONSUMERS ─────────────────────────────────────────────────────────
+  memory % of limit                                                           
+    0.0 app-server-678fc869dd-5klc9
+    0.0 app-server-678fc869dd-vtr2x
+  CPU % of limit                                                              
+    0.8 app-server-678fc869dd-5klc9
+    0.8 app-server-678fc869dd-vtr2x
+  traffic in+out
+
+► EVENTS  last hour ──────────────────────────────────────────────────────────
+  events: recorded in live mode (session history)
+────────────────────────────────────────────────────────────────────────────────
+ legend ! critical  ^ warning  NEW = first seen in the last 30 s, AGE = active for.  ↳ = action.  Thresholds: KDASH_ALERT_MEM (%), KDASH_ALERT_NET_MBPS, KDASH_ALERT_IOPS.  x = HTML report.

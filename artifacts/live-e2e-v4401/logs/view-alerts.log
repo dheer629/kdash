@@ -1,0 +1,42 @@
+ KDASH 4.40.1 │ context kdash-local │ namespace kdash-e2e               audited 
+  1 PODS   2 NODES   3 WLOADS   4 IP   5 MEM   6 IO   7 ALERTS   17:35:35 IST
+ match .*   sort cpu ▼ high first
+ ! pods 5/6 ready rst 26 oom 0 oomk 0 nolim 1 cpu 4m 1% lim mem 0Mi 0% lim wl 5
+ DATA ● pods fresh 1s old  metrics available │ C certs │ / search │ K check │ i inspect │ 8 services  9 storage  E events  ! explain │ : commands
+ ALERTS   live critical summary of every section, with the action for each signal
+   CRITICAL    1 critical   4 warning   0 new   0 cleared in 5 min   rules run every refresh (2s) on live data  │  thresholds mem 90%  net 100MiB/s  iops 3000
+────────────────────────────────────────────────────────────────────────────────
+► SECTIONS ───────────────────────────────────────────────────────────────────
+  ● PODS       5/6 ready  rst 26  0 crit 1 warn                               
+  ● MEMORY     0Mi / 288Mi lim  0.0%  0 >=90%  1 no-limit  ░                  
+  ● NODES      1 hosting  0 NotReady  max node mem 15.2% kdash-node           
+  ● WORKLOADS  5  0 degraded  1 HA risk  0 rolling                            
+  ● IP         4 pod IPs  2 no IP  0 duplicate  3 svc                         
+  ● TRAFFIC    no IO source (not-sampled)                                     
+
+► ACTIVE ALERTS  5 (1 critical, 4 warning)   critical first, NEW first, action under each
+    AGE    SECTION   OBJECT                         SIGNAL             LIVE VALUE       
+  ! -      WORKLOADS Pod/z-pending                  UNSCHEDULED        1 pod(s) not pl~ 
+                   ↳ kubectl -n kdash-e2e get events --field-selector reason=FailedScheduling
+  ^ -      PODS      z-pending                      Pending            node (unschedul~ 
+                   ↳ kubectl -n kdash-e2e get events --field-selector involvedObject.name=z-pending
+  ^ -      MEMORY    1 pod(s)                       NO_MEM_LIMIT       can grow until ~ 
+                   ↳ kubectl -n kdash-e2e get pods -o custom-columns=POD:.metadata.name,LIM:.spec.containers[*].resources.limits.memory
+  ^ -      WORKLOADS Deployment/app-server          HA_RISK            2 replicas on 1~ 
+                   ↳ kubectl -n kdash-e2e get pods -o wide | grep app-server   (topologySpreadConstraints)
+  ^ -      IP        z-pending                      NO_IP              status Pending   
+                   ↳ kubectl -n kdash-e2e describe pod z-pending
+
+► LIVE TOP CONSUMERS ─────────────────────────────────────────────────────────
+  memory % of limit                                                           
+    0.0 app-server-678fc869dd-5klc9
+    0.0 app-server-678fc869dd-vtr2x
+  CPU % of limit                                                              
+    0.8 app-server-678fc869dd-5klc9
+    0.8 app-server-678fc869dd-vtr2x
+  traffic in+out
+
+► EVENTS  last hour ──────────────────────────────────────────────────────────
+  events: recorded in live mode (session history)
+────────────────────────────────────────────────────────────────────────────────
+ legend ! critical  ^ warning  NEW = first seen in the last 30 s, AGE = active for.  ↳ = action.  Thresholds: KDASH_ALERT_MEM (%), KDASH_ALERT_NET_MBPS, KDASH_ALERT_IOPS.  x = HTML report.

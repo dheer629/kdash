@@ -1,0 +1,7 @@
+POD	POD_IP	NODE	POOL	HOST_IP	KIND	WORKLOAD	STATUS	NOTE
+app-server-678fc869dd-vtr2x	10.42.0.34	kdash-node	role:control-plane	192.0.2.2	Deployment	app-server	Running	-
+app-server-678fc869dd-5klc9	10.42.0.35	kdash-node	role:control-plane	192.0.2.2	Deployment	app-server	Running	-
+z-crash	10.42.0.36	kdash-node	role:control-plane	192.0.2.2	Pod	z-crash	NotReady	-
+kdash-secrets-live-consumer	10.42.0.43	kdash-node	role:control-plane	192.0.2.2	Pod	kdash-secrets-live-consumer	Running	-
+completed-check-vxjp9	-	kdash-node	role:control-plane	192.0.2.2	Job	completed-check	Succeeded	NO_IP
+z-pending	-	(unscheduled)	(none)	-	Pod	z-pending	Pending	NO_IP
